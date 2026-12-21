@@ -1,20 +1,33 @@
 /* ============================================================
-   LYDIA — card pull data
-   A curated pool inspired by three decks Lydia works with:
-     • The Sacred Rebels Oracle — Alana Fairchild & Autumn Sky Morrison
-     • The Angel Guide Oracle — Kyle Gray
-     • The Priestess Oracle — EarthMoon Magic
-   Titles & messages here are written in the spirit of each deck's
-   published themes (they are paraphrases, not the guidebook text).
-   Lydia: swap in your deck's exact card titles & messages freely —
-   the pull experience reads whatever is in this file.
+   LYDIA — deck & card data
+   Three decks Lydia works with, credited in full:
+     • The Sacred Rebels Oracle — Alana Fairchild & Autumn Skye
+       Morrison, Blue Angel Publishing, 44 cards
+     • The Angel Guide Oracle — Kyle Gray, artwork by Jennifer
+       Hawkvard, Hay House, 2020, 44 cards
+     • The Priestess Oracle — channeled by Earth Moon Magick,
+       52 cards
+   The Angel Guide card titles & faces are shown with the
+   rights-holder's permission. Card meanings & "life" lines on
+   this site are Lydia's own readings, paraphrased in the spirit
+   of each deck — they are NOT the publishers' guidebook text.
+   Lydia: swap in licensed guidebook text or your own readings
+   freely — the site reads whatever is in this file.
    ============================================================ */
 
 window.LYDIA_CARDS = [
   {
     id: "rebels",
     name: "Sacred Rebels Oracle",
-    author: "Alana Fairchild & Autumn Sky Morrison",
+    author: "Alana Fairchild & Autumn Skye Morrison",
+    publisher: "Blue Angel Publishing",
+    year: 2014,
+    count: 44,
+    buy: "https://blueangelonline.com/shop/card-decks/oracle-cards/sacred-rebels-oracle/",
+    blurb:
+      "Fierce, tender permission to live your own life — for everyone done performing for rooms that were never meant to hold them.",
+    credit:
+      "The Sacred Rebels Oracle © 2014 Alana Fairchild & Autumn Skye Morrison · Blue Angel Publishing",
     cards: [
       {
         title: "The Mask You Outgrew",
@@ -70,61 +83,86 @@ window.LYDIA_CARDS = [
     id: "angels",
     name: "The Angel Guide Oracle",
     author: "Kyle Gray",
+    artist: "Jennifer Hawkvard",
+    publisher: "Hay House",
+    year: 2020,
+    count: 44,
+    art: "images/ag-cover.webp",
+    buy: "https://www.hayhouse.com/the-angel-guide-oracle-card-deck",
+    blurb:
+      "Quiet, luminous guidance from the angel side — messages of love, protection and steadiness for hard seasons.",
+    credit:
+      "The Angel Guide Oracle © Kyle Gray · artwork by Jennifer Hawkvard · Hay House, 2020. Card faces shown with the rights-holder's permission.",
     cards: [
       {
-        title: "Wrapped in Love",
+        title: "Angelic Protection",
+        art: "images/ag-angelic-protection.webp",
         meaning:
-          "You are held more tightly than you can feel right now. Love is not waiting for you to fix yourself.",
-        life: "Today, let one good thing happen to you without earning it."
+          "Protection has already arrived ahead of you. It does not always look like a wall — sometimes it is the door that did not open, the person who was not there.",
+        life: "Name one thing that went right for you this week when it should not have. That is protection."
       },
       {
-        title: "Whisper, Not Storm",
+        title: "Compassion",
+        art: "images/ag-compassion.webp",
         meaning:
-          "The guidance arriving for you is quiet. It will not shout over your fear — it will wait for you to settle.",
-        life: "The answer you are looking for will sound like a thought you already had."
+          "The kindness you keep offering everyone else is meant for the version of you that is struggling first. Compassion includes you.",
+        life: "Speak to yourself today the way you would speak to a friend in the waiting room."
       },
       {
-        title: "The Open Door",
+        title: "Holy Love",
+        art: "images/ag-holy-love.webp",
         meaning:
-          "A door you assumed was closed has been ajar for months. Your part is only to push, gently.",
-        life: "Send the message. Make the call. The hinge is already turned."
+          "Love is not something you earn your way up to. It is the ground under the struggle, even in the seasons you cannot feel it.",
+        life: "Let one person love you imperfectly this week. Stay anyway."
       },
       {
-        title: "Shoulder to Shoulder",
+        title: "Opportunity and Change",
+        art: "images/ag-opportunity-and-change.webp",
         meaning:
-          "You are not walking this part alone. Help is being arranged in places you cannot see yet.",
-        life: "There is a person ready to carry half of this. Ask them."
+          "Change is knocking in the disguise of uncertainty. What you fear losing is often the thing keeping you small.",
+        life: "Say yes to one thing that frightens you a little. Growth rarely shouts."
       },
       {
-        title: "Light Before You",
+        title: "Signs and Reminders",
+        art: "images/ag-signs-and-reminders.webp",
         meaning:
-          "The path is lit only far enough for the next step. That is deliberate — trust travels one step at a time.",
-        life: "Do not read the whole day. Read the next hour."
+          "You are being spoken to in the language of repetition. The song, the number, the stranger's words — they are not noise; they are addressed to you.",
+        life: "Write down what keeps repeating. By the third time you will see the message."
       },
       {
-        title: "Quiet Help",
+        title: "Surrender",
+        art: "images/ag-surrender.webp",
         meaning:
-          "Small coincidences are not accidents. A name, a song, a stranger's words — they are addressed to you.",
-        life: "Write down what keeps repeating. The pattern is the message."
+          "Surrender is not giving up. It is putting down the exhaustion of controlling what was never yours to control.",
+        life: "Choose one thing you have been gripping and set it down, consciously, for tonight."
       },
       {
-        title: "Called by Name",
+        title: "Take a Step Back",
+        art: "images/ag-take-a-step-back.webp",
         meaning:
-          "You matter to the unseen the way you matter to the seen. Your name is known in more places than one.",
-        life: "Say your own name tonight, kindly. Someone out there is saying it too."
+          "The view you need is not available from inside the storm. Stepping back is not stepping away from the people who love you.",
+        life: "Sleep on it once before you answer. The view is clearer from a distance."
       },
       {
-        title: "The Softened Heart",
+        title: "Vulnerability and Freedom",
+        art: "images/ag-vulnerability-and-freedom.webp",
         meaning:
-          "Grief and love share the same doorway. What you are feeling is evidence of how much you opened.",
-        life: "Let the tear that is due be the one that frees you."
+          "The wall you built to keep the pain out was also keeping the love out. Courage is not armor; it is an open hand.",
+        life: "Tell one trusted person the true thing you have been editing. Freedom is on the other side."
       }
     ]
   },
   {
     id: "priestess",
     name: "The Priestess Oracle",
-    author: "EarthMoon Magic",
+    author: "Earth Moon Magick",
+    publisher: "Earth Moon Magick",
+    year: null,
+    count: 52,
+    buy: "https://earthmoonmagick.com/products/priestess-oracle-deck",
+    blurb:
+      "Divine-feminine intuition and night-wisdom for thresholds, reckonings and returns.",
+    credit: "The Priestess Oracle · channeled by Earth Moon Magick",
     cards: [
       {
         title: "The Key",

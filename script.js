@@ -225,3 +225,90 @@ drawStartBtn.addEventListener("click", () => {
   dealHand();
   drawFan.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+
+/* ---------- Deck library ---------- */
+(function renderDeckLibrary() {
+  const lib = document.getElementById("deckLibrary");
+  if (!lib || !window.LYDIA_CARDS) return;
+  const esc = (s) =>
+    String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+  lib.innerHTML = LYDIA_CARDS.map((deck) => {
+    const meta = [
+      deck.author,
+      deck.artist && `artwork by ${deck.artist}`,
+      deck.publisher && deck.publisher !== deck.author && deck.publisher,
+      deck.year,
+      `${deck.count} cards`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const art = deck.art || "images/oracle-card-back.webp";
+    return `
+    <article class="deck-panel reveal" data-deck="${deck.id}">
+      <div class="deck-head">
+        <img class="deck-art" src="${art}" alt="${esc(deck.name)} — deck cover" loading="lazy" />
+        <div class="deck-meta">
+          <h3>${esc(deck.name)}</h3>
+          <p class="deck-by">${esc(meta)}</p>
+          <p class="deck-blurb">${esc(deck.blurb)}</p>
+          <a class="btn btn-ghost" href="${deck.buy}" target="_blank" rel="noopener">Get the real deck</a>
+        </div>
+      </div>
+      <div class="deck-cards">
+        ${deck.cards
+          .map(
+            (c, i) => `
+          <button class="deck-card" type="button" data-deck="${deck.id}" data-card="${i}">
+            ${c.art ? `<img src="${c.art}" alt="" loading="lazy" />` : ""}
+            <span>${esc(c.title)}</span>
+          </button>`
+          )
+          .join("")}
+      </div>
+      <div class="deck-break" id="break-${deck.id}" hidden aria-live="polite"></div>
+      <p class="deck-credit">${esc(deck.credit)} · Card meanings on this site are Lydia's own readings, paraphrased in the spirit of the deck.</p>
+    </article>`;
+  }).join("");
+
+  // Panels are injected after the page's reveal observer ran — observe them too
+  lib.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  lib.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest(".deck-break-close");
+    if (closeBtn) {
+      closeBtn.closest(".deck-break").hidden = true;
+      const panel = closeBtn.closest(".deck-panel");
+      panel.querySelectorAll(".deck-card.sel").forEach((b) => b.classList.remove("sel"));
+      return;
+    }
+    const btn = e.target.closest(".deck-card");
+    if (!btn) return;
+    const deck = LYDIA_CARDS.find((d) => d.id === btn.dataset.deck);
+    const card = deck.cards[Number(btn.dataset.card)];
+    const panel = btn.closest(".deck-panel");
+    const box = panel.querySelector(".deck-break");
+    panel.querySelectorAll(".deck-card").forEach((b) =>
+      b.classList.toggle("sel", b === btn)
+    );
+    box.innerHTML = `
+      <div class="deck-break-grid">
+        <img class="deck-break-art" src="${card.art || "images/oracle-card-back.webp"}" alt="${card.art ? "Card face: " + esc(card.title) : ""}" />
+        <div class="deck-break-text">
+          <p class="deck-break-deck">${esc(deck.name)}</p>
+          <h4>${esc(card.title)}</h4>
+          <p class="deck-break-meaning">${esc(card.meaning)}</p>
+          <p class="deck-break-life"><span>where this meets you</span>${esc(card.life)}</p>
+          <div class="draw-actions">
+            <a class="btn btn-invert" href="#contact">Bring this card into a session</a>
+            <button class="btn btn-ghost deck-break-close" type="button">Close</button>
+          </div>
+        </div>
+      </div>`;
+    box.hidden = false;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+})();
