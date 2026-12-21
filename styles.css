@@ -2464,3 +2464,31 @@ body::after {
 @media (max-width: 640px) {
   .brand { font-size: 0.92rem; letter-spacing: 0.18em; }
 }
+
+
+/* ---------- 404 ---------- */
+.lost-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: 1.1rem;
+  justify-items: center;
+  padding: 3rem 0 4rem;
+}
+
+.lost-mark {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--olive);
+}
+
+.lost-inner h2 { font-size: clamp(2rem, 4.4vw, 2.8rem); }
+
+.lost-copy { color: var(--on-surface-variant); max-width: 44ch; }
+
+.lost-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.6rem; }
+
+.lost-actions .draw-btn { border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary); }
