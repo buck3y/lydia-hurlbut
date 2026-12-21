@@ -264,8 +264,8 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; margin-bottom: 1re
   background-clip: text;
   color: transparent;
 }
-.stat { position: relative; }
-.stat-suffix { position: absolute; top: 0.2rem; }
+.stat-line { display: flex; align-items: baseline; }
+.stat-suffix { font-size: 0.65em; }
 .stat-label { color: var(--text-dim); font-size: 0.88rem; margin-top: 0.2rem; }
 
 .scroll-hint {
