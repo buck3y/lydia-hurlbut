@@ -8,9 +8,21 @@
   <meta property="og:title" content="LYDIA — Oracle Readings, Reiki Healing &amp; Intuitive Clarity" />
   <meta property="og:description" content="Clarity when you're too close to see it. Oracle readings and Reiki healing for body, emotions, mind, and spirit." />
   <meta property="og:type" content="website" />
+  <script>
+    // Lumina Quartz theme — apply before first paint (no flash).
+    // Saved choice wins; otherwise follow the OS preference; light is the default.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("lydia-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
 </head>
@@ -29,8 +41,12 @@
         <a href="#pricing">Pricing</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact" class="btn btn-small btn-glow">Book a Session</a>
+        <a href="#contact" class="btn btn-small btn-primary">Book a session</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+        <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
+      </button>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -41,13 +57,12 @@
   <section class="hero">
     <div class="hero-glow glow-1" aria-hidden="true"></div>
     <div class="hero-glow glow-2" aria-hidden="true"></div>
-    <div class="stars" aria-hidden="true"></div>
 
     <div class="hero-inner">
-      <p class="hero-kicker reveal">Intuitive Clarity &bull; Reiki Healing &bull; Oracle Readings</p>
+      <p class="hero-kicker reveal">Intuitive clarity &bull; Reiki healing &bull; Oracle readings</p>
       <h1 class="reveal">
         Clarity When<br />
-        <span class="gradient-text">You're Too Close to See It.</span>
+        <span class="accent">You&rsquo;re Too Close to See It.</span>
       </h1>
       <p class="hero-sub reveal">
         We are physical, emotional, mental, and spiritual beings. Through
@@ -58,8 +73,8 @@
         unconditional self-love.
       </p>
       <div class="hero-cta reveal">
-        <a href="#contact" class="btn btn-glow">Book an Oracle Reading</a>
-        <a href="#services" class="btn btn-ghost">Explore Services</a>
+        <a href="#contact" class="btn btn-primary">Book an oracle reading</a>
+        <a href="#services" class="btn btn-ghost">Explore services</a>
       </div>
       <div class="hero-stats reveal">
         <div class="stat">
@@ -128,7 +143,7 @@
       </div>
       <div class="about-copy">
         <p class="section-kicker reveal">About Lydia</p>
-        <h2 class="reveal">A conduit for <span class="gradient-text">clarity</span> and <span class="gradient-text-alt">healing</span>.</h2>
+        <h2 class="reveal">A conduit for <span class="accent">clarity</span> and <span class="accent-warm">healing</span>.</h2>
         <p class="reveal">
           For over fifteen years, I've walked alongside people standing at
           crossroads — the heartbreakers, the dreamers, the ones ready for a
@@ -145,7 +160,7 @@
           <li><span>✦</span> Remote sessions available worldwide</li>
           <li><span>✦</span> A safe, judgment-free space for all questions</li>
         </ul>
-        <a href="#contact" class="btn btn-glow reveal">Work With Me</a>
+        <a href="#contact" class="btn btn-primary reveal">Work with me</a>
       </div>
     </div>
   </section>
@@ -154,11 +169,17 @@
   <section class="section services" id="services">
     <div class="container">
       <p class="section-kicker center reveal">What I Offer</p>
-      <h2 class="center reveal">Three paths to <span class="gradient-text">your clarity</span></h2>
+      <h2 class="center reveal">Three paths to <span class="accent">your clarity</span></h2>
 
       <div class="service-grid">
         <article class="service-card reveal">
-          <div class="service-icon">🂠</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="17" y="10" width="18" height="26" rx="3" transform="rotate(8 26 23)"/>
+              <rect x="12" y="12" width="18" height="26" rx="3" transform="rotate(-8 21 25)"/>
+              <circle cx="21" cy="25" r="3.5"/>
+            </svg>
+          </div>
           <h3>Oracle Card Readings</h3>
           <p>
             Intuitive guidance drawn from oracle decks that speak to your exact
@@ -170,12 +191,18 @@
             <li>Spreads for life path &amp; direction</li>
             <li>Recorded summary available</li>
           </ul>
-          <a href="#contact" class="service-link">Book this →</a>
+          <a href="#contact" class="service-link">Book this</a>
         </article>
 
         <article class="service-card featured reveal">
           <div class="featured-tag">Most Requested</div>
-          <div class="service-icon">👁</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 24c5.5-8.5 11.5-12.75 18-12.75S36.5 15.5 42 24c-5.5 8.5-11.5 12.75-18 12.75S11.5 32.5 6 24Z"/>
+              <circle cx="24" cy="24" r="5.5"/>
+              <path d="M24 6.5v3M37.5 10.5l-2 2.2M10.5 10.5l2 2.2"/>
+            </svg>
+          </div>
           <h3>Spiritual Clairvoyance</h3>
           <p>
             Clear inner seeing. I channel messages and imagery about the people,
@@ -187,11 +214,16 @@
             <li>Insight into relationships &amp; blocks</li>
             <li>In-person or remote</li>
           </ul>
-          <a href="#contact" class="service-link">Book this →</a>
+          <a href="#contact" class="service-link">Book this</a>
         </article>
 
         <article class="service-card reveal">
-          <div class="service-icon">✋</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="7"/>
+              <path d="M24 8v5M24 35v5M8 24h5M35 24h5M12.7 12.7l3.5 3.5M31.8 31.8l3.5 3.5M35.3 12.7l-3.5 3.5M16.2 31.8l-3.5 3.5"/>
+            </svg>
+          </div>
           <h3>Reiki Energy Healing</h3>
           <p>
             Gentle, hands-on (or distance) Reiki that releases stuck energy,
@@ -203,7 +235,7 @@
             <li>Stress, grief &amp; burnout recovery</li>
             <li>Distance Reiki for anywhere</li>
           </ul>
-          <a href="#contact" class="service-link">Book this →</a>
+          <a href="#contact" class="service-link">Book this</a>
         </article>
       </div>
     </div>
@@ -213,7 +245,7 @@
   <section class="section process">
     <div class="container">
       <p class="section-kicker center reveal">How It Works</p>
-      <h2 class="center reveal">Simple as <span class="gradient-text">1 · 2 · 3</span></h2>
+      <h2 class="center reveal">Simple as <span class="accent">1 · 2 · 3</span></h2>
       <div class="process-grid">
         <div class="process-step reveal">
           <span class="step-num">01</span>
@@ -238,7 +270,7 @@
   <section class="section pricing" id="pricing">
     <div class="container">
       <p class="section-kicker center reveal">Investment</p>
-      <h2 class="center reveal">Honest, transparent <span class="gradient-text">pricing</span></h2>
+      <h2 class="center reveal">Honest, transparent <span class="accent">pricing</span></h2>
 
       <div class="pricing-grid">
         <div class="price-card reveal">
@@ -264,7 +296,7 @@
             <li>Reiki mini-healing included</li>
             <li>Written summary after</li>
           </ul>
-          <a href="#contact" class="btn btn-glow btn-block">Choose</a>
+          <a href="#contact" class="btn btn-invert btn-block">Choose</a>
         </div>
 
         <div class="price-card reveal">
@@ -290,7 +322,7 @@
   <section class="section testimonials" id="testimonials">
     <div class="container">
       <p class="section-kicker center reveal">Kind Words</p>
-      <h2 class="center reveal">What clients <span class="gradient-text">say</span></h2>
+      <h2 class="center reveal">What clients <span class="accent">say</span></h2>
 
       <div class="testimonial-grid">
         <blockquote class="testimonial reveal">
@@ -313,7 +345,7 @@
   <section class="section faq" id="faq">
     <div class="container narrow">
       <p class="section-kicker center reveal">Questions</p>
-      <h2 class="center reveal">Before you <span class="gradient-text">book</span></h2>
+      <h2 class="center reveal">Before you <span class="accent">book</span></h2>
 
       <div class="faq-list reveal">
         <details>
@@ -345,7 +377,7 @@
     <div class="container contact-grid">
       <div class="contact-copy">
         <p class="section-kicker reveal">Book a Session</p>
-        <h2 class="reveal">Ready for your <span class="gradient-text">clarity</span>?</h2>
+        <h2 class="reveal">Ready for your <span class="accent">clarity</span>?</h2>
         <p class="reveal">
           Tell me what's calling you. I read every message personally and
           usually reply within 24–48 hours.
@@ -397,7 +429,7 @@
           <label for="message">What's on your heart?</label>
           <textarea id="message" name="message" rows="4" placeholder="Share as much or as little as you like…"></textarea>
         </div>
-        <button type="submit" class="btn btn-glow btn-block">Send Request ✦</button>
+        <button type="submit" class="btn btn-primary btn-block">Send request</button>
         <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         <!--
           To make the form live without a backend, sign up for a form service

@@ -27,6 +27,24 @@ links.querySelectorAll("a").forEach((a) =>
   })
 );
 
+// Lumina Quartz light/dark theme toggle (initial theme is applied in <head>)
+const themeToggle = document.getElementById("themeToggle");
+const syncThemeLabel = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  themeToggle.setAttribute(
+    "aria-label",
+    dark ? "Switch to light theme" : "Switch to dark theme"
+  );
+};
+syncThemeLabel();
+themeToggle.addEventListener("click", () => {
+  const next =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("lydia-theme", next); } catch (e) {}
+  syncThemeLabel();
+});
+
 // Reveal-on-scroll animations
 const revealables = document.querySelectorAll(".reveal");
 const io = new IntersectionObserver(
@@ -53,7 +71,7 @@ const countIo = new IntersectionObserver(
       const duration = 1600;
       const start = performance.now();
       const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
+        const p = Math.min(Math.max((now - start) / duration, 0), 1);
         const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(target * eased).toLocaleString();
         if (p < 1) requestAnimationFrame(tick);
