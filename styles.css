@@ -9,7 +9,6 @@
   color-scheme: light;
 
   /* Aura accents (mode-agnostic mineral tints) */
-  --rose-gold: #c48b82;
   --amethyst-glow: #a485bb;
   --quartz-mist: #faecff;
   --blush-aura: #ffedea;
@@ -18,7 +17,7 @@
   --topaz: #b7862c;
   --emerald: #1f6b4a;
   --tigereye: #96662d;
-  --topaz-ink: #8a6215; /* topaz for small text on pale bands */
+  --topaz-ink: #e0955a; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
   --wash-amethyst: #e9ebf0;
@@ -41,7 +40,7 @@
   --primary-hover: #2e3f63;
   --primary-container: #2c3a5c;
   --on-primary-container: #dfe6f2;
-  --secondary: #7a5c1e;
+  --secondary: #e0955a;
   --on-secondary: #ffffff;
   --secondary-container: #f3e3bd;
   --on-secondary-container: #5d4514;
@@ -70,9 +69,9 @@
   --outline-variant: #d5d1c3;
   --inverse-surface: #232c4a;
   --inverse-on-surface: #eef0f4;
-  --inverse-primary: #d8b45a;
+  --inverse-primary: #d98b4a;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
-  --gold: #a07d2c;
+  --gold: #d98b4a;
 
   /* Aura glows (hero + decorative washes) */
   --glow-quartz: rgba(232, 236, 244, 0.85);
@@ -82,9 +81,9 @@
   --portrait-wash: linear-gradient(155deg, #f2f1ea 0%, #e7eaf2 55%, #efe9dc 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-body: "Karla", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-hand: "Newsreader", Georgia, serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-hand: "Fraunces", Georgia, serif;
 
   /* Spacing — 8px base rhythm */
   --nav-h: 72px;
@@ -113,9 +112,9 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #d8b45a;
+  --primary: #d98b4a;
   --on-primary: #1c2438;
-  --primary-hover: #e3c476;
+  --primary-hover: #e2a066;
   --primary-container: #3c4a68;
   --on-primary-container: #e3c1fb;
   --secondary: #e0bc66;
@@ -149,7 +148,7 @@
   --inverse-on-surface: #1c2438;
   --inverse-primary: #3c4a68;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
-  --gold: #d8b45a;
+  --gold: #d98b4a;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
      dark surface, .deck-credit inherits it, and .deck-by (--secondary #f6b7ae)
@@ -246,7 +245,7 @@ body::after {
   color: var(--on-surface-variant);
 }
 figure .hand-note { margin-top: 0.7rem; padding-left: 0.4rem; }
-.footer-sign { margin-top: 0.7rem; font-size: 1.25rem; font-family: var(--font-display); font-style: italic; color: var(--rose-gold); }
+.footer-sign { margin-top: 0.7rem; font-size: 1.25rem; font-family: var(--font-hand); font-style: italic; color: var(--gold); }
 
 .spark::before {
   content: "*";
@@ -254,7 +253,7 @@ figure .hand-note { margin-top: 0.7rem; padding-left: 0.4rem; }
   font-weight: 600;
   font-size: 1.3rem;
   line-height: 1;
-  color: var(--rose-gold);
+  color: var(--gold);
 }
 
 img { max-width: 100%; display: block; }
@@ -498,7 +497,7 @@ h2 {
   bottom: -6px;
   height: 2px;
   border-radius: 2px;
-  background: var(--rose-gold);
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform var(--dur-hover) var(--ease-hover);
@@ -763,7 +762,7 @@ h2 {
 
 .marquee-track i {
   font-style: normal;
-  color: var(--rose-gold);
+  color: var(--gold);
   font-size: 0.8rem;
 }
 
@@ -905,7 +904,7 @@ h2 {
 
 .about-points { list-style: none; margin: 1.6rem 0 2.2rem; display: grid; gap: 0.7rem; }
 .about-points li { display: flex; gap: 0.8rem; align-items: baseline; color: var(--on-surface); }
-.about-points li span { color: var(--rose-gold); }
+.about-points li span { color: var(--gold); }
 
 /* ---------- Services ---------- */
 .service-grid {
@@ -995,7 +994,7 @@ h2 {
   width: 12px;
   height: 2px;
   border-radius: 2px;
-  background: var(--rose-gold);
+  background: var(--gold);
   transform: rotate(-4deg);
 }
 
@@ -1127,7 +1126,7 @@ h2 {
   width: 12px;
   height: 2px;
   border-radius: 2px;
-  background: var(--rose-gold);
+  background: var(--gold);
   transform: rotate(-4deg);
 }
 .price-card.featured ul li::before { color: var(--inverse-primary); }
@@ -1231,7 +1230,7 @@ h2 {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 1.5rem;
-  color: var(--rose-gold);
+  color: var(--gold);
   transition: transform var(--dur-state) var(--ease-state);
   line-height: 1;
 }
@@ -1260,7 +1259,7 @@ h2 {
 
 .contact-info { list-style: none; display: grid; gap: 0.9rem; margin-bottom: 2rem; }
 .contact-info li { display: flex; gap: 0.9rem; align-items: baseline; color: var(--on-surface); }
-.contact-info li > span { color: var(--rose-gold); }
+.contact-info li > span { color: var(--gold); }
 .contact-info a {
   color: var(--on-surface);
   text-decoration: none;
@@ -2109,22 +2108,49 @@ h2 {
   background: linear-gradient(180deg, #1a2134 0%, #151b2b 100%);
   color: #e8eaf0;
 }
-.draw .section-kicker { color: #d8b45a; }
+.draw .section-kicker { color: #d98b4a; }
 .draw h2 { color: #f4f2ea; }
-.draw .accent { color: #d8b45a; }
+.draw .accent { color: #d98b4a; }
 .draw-intro { color: #b6bdcd; }
-.draw-label { color: #d8b45a; }
+.draw-label { color: #d98b4a; }
 .draw-intention-row input {
   background: #101626;
   border: 1px solid #35405c;
   color: #e8eaf0;
 }
 .draw-intention-row input::placeholder { color: #76809a; }
-.draw-intention-row input:focus { border-color: #d8b45a; outline: none; }
-.draw .btn-primary { background: #d8b45a; color: #1c2438; }
-.draw .btn-primary:hover { background: #e3c476; }
+.draw-intention-row input:focus { border-color: #d98b4a; outline: none; }
+.draw .btn-primary { background: #d98b4a; color: #1c2438; }
+.draw .btn-primary:hover { background: #e2a066; }
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
-.draw-again:hover { color: #d8b45a; }
+.draw-again:hover { color: #d98b4a; }
 .draw-bg span { opacity: 0.16; }
 .draw-bg span { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Editorial type pass ---------- */
+/* Optical tighten for the display face; headings balance their wraps */
+h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Pricing, FAQ and Decks get left-set headers with a gold hairline —
+   the centred kicker/headline/sub stack is the template look we're leaving */
+.section.pricing .section-kicker,
+.section.faq .section-kicker,
+.section.decks .section-kicker { text-align: left; }
+.section.pricing h2,
+.section.faq h2,
+.section.decks h2 { text-align: left; }
+.section.pricing .section-kicker::before,
+.section.faq .section-kicker::before,
+.section.decks .section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 2.6rem;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 0.8rem;
+}
+/* the gold mark needs to lift on the navy footer */
+.footer .brand-mark { color: #d98b4a; }
