@@ -13,7 +13,6 @@
   --amethyst-glow: #a485bb;
   --quartz-mist: #faecff;
   --blush-aura: #ffedea;
-  --fuchsia: #9e4e93; /* the blend note — ties rose and amethyst together */
 
   /* Gem family — topaz, emerald, tiger's eye */
   --topaz: #b7862c;
@@ -22,7 +21,7 @@
   --topaz-ink: #8a6215; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
-  --wash-amethyst: #ebe9f1;
+  --wash-amethyst: #e9ebf0;
   --wash-quartz: #f1f0ea;
   --wash-blush: #f0ece1;
   --wash-rose: #efece3;
@@ -79,7 +78,7 @@
   --glow-quartz: rgba(232, 236, 244, 0.85);
   --glow-blush: rgba(242, 236, 220, 0.8);
   --glow-rose: rgba(122, 92, 30, 0.12);
-  --glow-amethyst: rgba(125, 74, 143, 0.14);
+  --glow-amethyst: rgba(34, 48, 78, 0.1);
   --portrait-wash: linear-gradient(155deg, #f2f1ea 0%, #e7eaf2 55%, #efe9dc 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
@@ -157,7 +156,6 @@
      measures ≈11:1 on card fills — body text stays well past 4.5:1, so the
      jewel palette is kept as-is. */
 
-  --fuchsia: #d79ad0;
 
   /* Gem family — dark: lit facets */
   --topaz: #e2c06d;
@@ -308,14 +306,14 @@ h2 {
   width: 15px;
   height: 17px;
   margin: 0.5rem auto 0;
-  background-color: var(--fuchsia);
+  background-color: var(--gold);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 17.5 7.5 15 24 9 24 6.5 7.5Z'/%3E%3Cpath d='M6.5 7.5h11M12 2l-2 5.5L12 24l2-16.5L12 2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 17.5 7.5 15 24 9 24 6.5 7.5Z'/%3E%3Cpath d='M6.5 7.5h11M12 2l-2 5.5L12 24l2-16.5L12 2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Accent = colour only. The old italic + hand-drawn swoosh read as
    template-y, so it's gone everywhere .accent is used. */
-.accent { color: var(--fuchsia); }
+.accent { color: var(--secondary); }
 .accent-warm { color: var(--secondary); }
 
 /* ---------- Skip link (contract hook — styled here, markup added by another agent) ---------- */
@@ -578,7 +576,7 @@ h2 {
   text-align: center;
   background:
     radial-gradient(ellipse 42% 36% at 26% 92%, color-mix(in srgb, var(--navy) 9%, transparent), transparent 62%),
-    radial-gradient(ellipse 55% 45% at 60% 24%, color-mix(in srgb, var(--fuchsia) 8%, transparent), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 60% 24%, color-mix(in srgb, var(--secondary) 7%, transparent), transparent 62%),
     radial-gradient(ellipse 45% 38% at 84% 10%, color-mix(in srgb, var(--topaz) 7%, transparent), transparent 60%),
     radial-gradient(ellipse 45% 38% at 16% 84%, color-mix(in srgb, var(--emerald) 6%, transparent), transparent 60%),
     radial-gradient(ellipse 70% 55% at 16% 6%, var(--glow-quartz), transparent 62%),
@@ -862,7 +860,7 @@ h2 {
   gap: 0.7rem;
 }
 
-.portrait-moon { font-size: 4rem; color: var(--amethyst-glow); line-height: 1; }
+.portrait-moon { font-size: 4rem; color: var(--gold); line-height: 1; }
 
 .portrait-initials {
   font-family: var(--font-display);
@@ -1456,7 +1454,7 @@ h2 {
 }
 
 /* Deck accents — each pull carries its stone's colour */
-[data-deck="rebels"] { --deck: var(--fuchsia); }
+[data-deck="rebels"] { --deck: var(--topaz); }
 [data-deck="angels"] { --deck: var(--topaz); }
 [data-deck="priestess"] { --deck: var(--emerald); }
 
@@ -1866,9 +1864,9 @@ h2 {
 .about .section-kicker { color: var(--secondary); }
 .services .section-kicker { color: var(--navy-soft); }
 .decks .section-kicker { color: var(--topaz-ink); }
-.draw .section-kicker { color: var(--fuchsia); }
+.draw .section-kicker { color: var(--topaz-ink); }
 .pricing .section-kicker { color: var(--navy-soft); }
-.contact .section-kicker { color: var(--fuchsia); }
+.contact .section-kicker { color: var(--topaz-ink); }
 
 /* Cards keep a gem-set look on the washes: hairline outline, deeper shadow */
 .section .service-card, .section .price-card, .section .deck-panel,
