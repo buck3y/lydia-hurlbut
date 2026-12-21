@@ -13,6 +13,12 @@
   --amethyst-glow: #a485bb;
   --quartz-mist: #faecff;
   --blush-aura: #ffedea;
+  --fuchsia: #9e4e93; /* the blend note — ties rose and amethyst together */
+
+  /* Gem family — topaz, emerald, tiger's eye */
+  --topaz: #b7862c;
+  --emerald: #1f6b4a;
+  --tigereye: #96662d;
 
   /* Light scheme */
   --primary: #503565;
@@ -24,10 +30,10 @@
   --on-secondary: #ffffff;
   --secondary-container: #ffc0b6;
   --on-secondary-container: #7b4b44;
-  --tertiary: #404303;
+  --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
-  --tertiary-container: #575b1b;
-  --on-tertiary-container: #ced385;
+  --tertiary-container: #2c7a58;
+  --on-tertiary-container: #cfe8db;
   --error: #ba1a1a;
   --on-error: #ffffff;
   --error-container: #ffdad6;
@@ -44,7 +50,7 @@
   --surface-highest: #e3e2e5;
   --on-surface: #1b1b1e;
   --surface-variant: #e9dfeb;
-  --on-surface-variant: #4b454e;
+  --on-surface-variant: #453e49;
   --outline: #7c757e;
   --outline-variant: #cdc3ce;
   --inverse-surface: #303033;
@@ -59,10 +65,10 @@
   --glow-amethyst: rgba(164, 133, 187, 0.15);
   --portrait-wash: linear-gradient(155deg, #faecff 0%, #ffedea 55%, #f3e3ee 100%);
 
-  /* Typography — Lumina Quartz */
-  --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
-  --font-body: "Commissioner", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "Source Code Pro", "SF Mono", Consolas, monospace;
+  /* Typography — Fraunces display, Karla body, Caveat hand notes */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Karla", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
 
   /* Spacing — 8px base rhythm */
   --nav-h: 72px;
@@ -100,10 +106,10 @@
   --on-secondary: #4c251f;
   --secondary-container: #6a3d36;
   --on-secondary-container: #e7aaa0;
-  --tertiary: #c7cc7f;
-  --on-tertiary: #303300;
-  --tertiary-container: #575b1b;
-  --on-tertiary-container: #ced385;
+  --tertiary: #8cc9a8;
+  --on-tertiary: #10301f;
+  --tertiary-container: #2c5a41;
+  --on-tertiary-container: #cfe8db;
   --error: #ffb4ab;
   --on-error: #690005;
   --error-container: #93000a;
@@ -127,6 +133,13 @@
   --inverse-on-surface: #303033;
   --inverse-primary: #6f5385;
   --featured-tag-ink: #ffffff; /* ink for the tag on an inverse-primary pill (dark) */
+
+  --fuchsia: #d79ad0;
+
+  /* Gem family — dark: lit facets */
+  --topaz: #e2c06d;
+  --emerald: #8cc9a8;
+  --tigereye: #d2a260;
 
   --glow-quartz: rgba(250, 236, 255, 0.06);
   --glow-blush: rgba(255, 237, 234, 0.05);
@@ -156,6 +169,38 @@ body {
 }
 
 ::selection { background: var(--secondary-container); color: var(--on-secondary-container); }
+
+/* Paper grain — a faint tooth so surfaces read as stock, not glass */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::after { opacity: 0.07; }
+
+/* Handwritten margin notes & ticks */
+.hand-note {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  transform: rotate(-0.8deg);
+}
+figure .hand-note { margin-top: 0.7rem; padding-left: 0.4rem; }
+.footer-sign { margin-top: 0.7rem; font-size: 1.45rem; color: var(--rose-gold); }
+
+.spark::before {
+  content: "*";
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--rose-gold);
+}
 
 img { max-width: 100%; display: block; }
 
@@ -190,17 +235,36 @@ h2 {
 .center { text-align: center; }
 
 .section-kicker {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
   color: var(--secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  transform: rotate(-0.5deg);
 }
 
-/* Editorial italic accents in headings */
-.accent { color: var(--primary); font-style: italic; }
+/* Engraved crystal point under centred kickers */
+.center .section-kicker::after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 17px;
+  margin: 0.5rem auto 0;
+  background-color: var(--fuchsia);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 17.5 7.5 15 24 9 24 6.5 7.5Z'/%3E%3Cpath d='M6.5 7.5h11M12 2l-2 5.5L12 24l2-16.5L12 2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 17.5 7.5 15 24 9 24 6.5 7.5Z'/%3E%3Cpath d='M6.5 7.5h11M12 2l-2 5.5L12 24l2-16.5L12 2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Italic accents with a hand-drawn underline stroke */
+.accent {
+  color: var(--primary);
+  font-style: italic;
+  padding-bottom: 0.16em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C22 2.5 42 6.5 62 4.5S100 2.5 118 5' fill='none' stroke='%239e4e93' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.14em;
+}
+:root[data-theme="dark"] .accent {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C22 2.5 42 6.5 62 4.5S100 2.5 118 5' fill='none' stroke='%23d79ad0' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
 .accent-warm { color: var(--secondary); font-style: italic; }
 
 /* ---------- Buttons — pill, sentence case ---------- */
@@ -225,7 +289,8 @@ h2 {
 .btn-primary {
   background: var(--primary);
   color: var(--on-primary);
-  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow: 2px 3px 0 -1px color-mix(in srgb, var(--primary) 28%, transparent),
+              0 8px 24px -10px color-mix(in srgb, var(--primary) 55%, transparent);
 }
 .btn-primary:hover {
   background: var(--primary-hover);
@@ -363,6 +428,9 @@ h2 {
   padding: calc(var(--nav-h) + 4rem) 0 4.5rem;
   text-align: center;
   background:
+    radial-gradient(ellipse 55% 45% at 60% 24%, color-mix(in srgb, var(--fuchsia) 8%, transparent), transparent 62%),
+    radial-gradient(ellipse 45% 38% at 84% 10%, color-mix(in srgb, var(--topaz) 7%, transparent), transparent 60%),
+    radial-gradient(ellipse 45% 38% at 16% 84%, color-mix(in srgb, var(--emerald) 6%, transparent), transparent 60%),
     radial-gradient(ellipse 70% 55% at 16% 6%, var(--glow-quartz), transparent 62%),
     radial-gradient(ellipse 55% 45% at 88% 16%, var(--glow-amethyst), transparent 60%),
     radial-gradient(ellipse 60% 50% at 74% 96%, var(--glow-blush), transparent 65%),
@@ -415,7 +483,7 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-2xl);
+  border-radius: 26px 12px 22px 14px / 14px 22px 12px 26px;
   box-shadow: var(--shadow-lift);
 }
 
@@ -434,13 +502,12 @@ h2 {
 .hero-copy .stat { align-items: flex-start; }
 
 .hero-kicker {
-  font-family: var(--font-body);
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  font-size: 0.72rem;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
   font-weight: 600;
   color: var(--secondary);
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.4rem;
+  transform: rotate(-0.6deg);
 }
 
 .hero-sub {
@@ -470,8 +537,8 @@ h2 {
 .stat-line { display: flex; align-items: baseline; }
 
 .stat-num, .stat-suffix {
-  font-family: var(--font-mono); /* index numerals */
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: clamp(1.5rem, 2.6vw, 1.9rem);
   letter-spacing: -0.02em;
   color: var(--primary);
@@ -550,19 +617,22 @@ h2 {
 }
 
 .statement-quote::before {
-  content: "✦";
+  content: "*";
+  font-family: var(--font-hand);
+  font-weight: 600;
   position: absolute;
-  top: 0;
+  top: -0.35rem;
   left: 0;
-  color: var(--rose-gold);
-  font-size: 1.1rem;
+  color: var(--tigereye);
+  font-size: 2rem;
+  line-height: 1;
 }
 
 .statement-visual img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-2xl);
+  border-radius: 26px 12px 22px 14px / 14px 22px 12px 26px;
   box-shadow: var(--shadow-ambient);
 }
 
@@ -610,6 +680,7 @@ h2 {
   position: absolute;
   bottom: -22px;
   right: -10px;
+  transform: rotate(2deg);
   background: var(--surface-lowest);
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
@@ -626,7 +697,14 @@ h2 {
   line-height: 1.5;
   color: var(--on-surface-variant);
 }
-.badge-icon { font-size: 1.15rem; color: var(--rose-gold); }
+.badge-icon::before {
+  content: "*";
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--topaz);
+}
 
 .about-copy p { color: var(--on-surface-variant); margin-bottom: 1.2rem; }
 
@@ -668,16 +746,17 @@ h2 {
   position: absolute;
   top: -14px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) rotate(-2deg);
   background: var(--primary);
   color: var(--on-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-hand);
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  padding: 0.3rem 1rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  padding: 0.15rem 1.1rem 0.25rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
+  box-shadow: 1px 2px 0 color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
 .service-media {
@@ -712,12 +791,15 @@ h2 {
   position: relative;
 }
 .service-list li::before {
-  content: "✦";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0.1em;
-  font-size: 0.72rem;
-  color: var(--rose-gold);
+  top: 0.62em;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rose-gold);
+  transform: rotate(-4deg);
 }
 
 .service-link {
@@ -751,14 +833,17 @@ h2 {
 }
 
 .step-num {
-  font-family: var(--font-mono); /* crystal frequencies & index numerals */
-  font-weight: 500;
-  font-size: 1.7rem;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 2.1rem;
   letter-spacing: 0.02em;
-  color: var(--amethyst-glow);
+  color: var(--primary); /* amethyst */
   display: block;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
+  transform: rotate(-1deg);
 }
+.process-step:nth-child(2) .step-num { color: var(--topaz); }
+.process-step:nth-child(3) .step-num { color: var(--emerald); }
 
 .process-step h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.6rem; }
 .process-step p { color: var(--on-surface-variant); font-size: 0.95rem; }
@@ -837,12 +922,15 @@ h2 {
 }
 .price-card.featured ul li { color: var(--on-primary); }
 .price-card ul li::before {
-  content: "✦";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0.15em;
-  font-size: 0.7rem;
-  color: var(--rose-gold);
+  top: 0.62em;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rose-gold);
+  transform: rotate(-4deg);
 }
 .price-card.featured ul li::before { color: var(--inverse-primary); }
 

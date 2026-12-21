@@ -98,7 +98,7 @@ form.addEventListener("submit", (e) => {
   }
 
   const name = form.name.value.trim().split(" ")[0] || "friend";
-  note.textContent = `Thank you, ${name} ✦ Your request has been noted — Lydia will reply within 24–48 hours.`;
+  note.textContent = `Thank you, ${name}. Your request has been noted — Lydia will reply within 24–48 hours.`;
   form.reset();
 });
 
