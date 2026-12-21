@@ -145,8 +145,8 @@
   --on-surface-variant: #a8bdba;
   --outline: #6e8582;
   --outline-variant: #24494d;
-  --inverse-surface: #e9efec;
-  --inverse-on-surface: #0e343b;
+  --inverse-surface: #081d20;
+  --inverse-on-surface: #dfe9e6;
   --inverse-primary: #62b3ac;
   --featured-tag-ink: #0b2428; /* ink for the tag on an inverse-primary pill (dark) */
   --gold: #62b3ac;
@@ -167,9 +167,9 @@
   /* Section washes — dark: deep mineral bands */
   --wash-amethyst: #123135;
   --wash-quartz: #0c2629;
-  --wash-blush: #241a12;
-  --wash-rose: #221812;
-  --wash-topaz: #201a10;
+  --wash-blush: #11282b;
+  --wash-rose: #132a26;
+  --wash-topaz: #122b2f;
   --wash-emerald: #142a22;
   --wash-dusk: linear-gradient(180deg, #123438 0%, #0c2629 100%);
 
@@ -2414,3 +2414,8 @@ body::after {
 }
 
 .book-status a { color: #0e6b52; }
+
+
+@media (max-width: 640px) {
+  .brand { font-size: 0.92rem; letter-spacing: 0.18em; }
+}
