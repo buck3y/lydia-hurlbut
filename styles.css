@@ -2019,3 +2019,27 @@ h2 {
 .home-card:hover .home-arrow { transform: translateX(4px); }
 @media (max-width: 900px) { .home-links-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .home-links-grid { grid-template-columns: 1fr; } }
+
+/* Home-card refinement: the anchor wraps the whole card, so kill the
+   inherited link underline and give each card a jewel accent bar */
+.home-card {
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+.home-card, .home-card h3, .home-card p, .home-card span { text-decoration: none; }
+.home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--card-jewel, var(--primary));
+}
+.home-card:nth-child(1) { --card-jewel: var(--primary); }
+.home-card:nth-child(2) { --card-jewel: var(--gold); }
+.home-card:nth-child(3) { --card-jewel: var(--emerald); }
+.home-card:nth-child(4) { --card-jewel: var(--navy); }
+[data-theme="dark"] .home-card:nth-child(4) { --card-jewel: #93a0c4; }
+.home-card h3 { transition: color var(--dur-hover) var(--ease-hover); }
+.home-card:hover h3 { color: var(--primary); }
+.home-arrow { font-size: 1.15rem; line-height: 1; }
