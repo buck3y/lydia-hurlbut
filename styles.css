@@ -17,33 +17,33 @@
   --topaz: #b7862c;
   --emerald: #1f6b4a;
   --tigereye: #96662d;
-  --topaz-ink: #8a6712; /* topaz for small text on pale bands */
+  --topaz-ink: #8a6a24; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
-  --wash-amethyst: #e8e9db;
-  --wash-quartz: #f3efe4;
-  --wash-blush: #f1e9db;
-  --wash-rose: #eee6d6;
-  --wash-topaz: #ece0c6;
-  --wash-emerald: #e4e8da;
-  --wash-dusk: linear-gradient(180deg, #e7dcf0 0%, #ddcfe8 100%);
+  --wash-amethyst: #e2ebe7;
+  --wash-quartz: #efece1;
+  --wash-blush: #f0e7da;
+  --wash-rose: #ede4d6;
+  --wash-topaz: #efe6cf;
+  --wash-emerald: #e4ead9;
+  --wash-dusk: linear-gradient(180deg, #dde9e6 0%, #cfdfdc 100%);
 
   /* Navy — the cool anchor that keeps the purples from pooling */
   --navy: #232c4a;
   --navy-soft: #4a5578;
-  --wash-indigo: #e7eaf3;
-  --wash-indigo-dusk: linear-gradient(180deg, #e2e6f0 0%, #d6dbe8 100%);
+  --wash-indigo: #dfe9e9;
+  --wash-indigo-dusk: linear-gradient(180deg, #dfe9e7 0%, #cfdcd9 100%);
 
   /* Light scheme */
-  --primary: #22304e;
-  --on-primary: #f8f7f2;
-  --primary-hover: #2e3f63;
-  --primary-container: #2c3a5c;
-  --on-primary-container: #dfe6f2;
-  --secondary: #9c4a1a;
+  --primary: #14545c;
+  --on-primary: #f3f0e7;
+  --primary-hover: #1b6670;
+  --primary-container: #14545c;
+  --on-primary-container: #cfe5e2;
+  --secondary: #c05a2e;
   --on-secondary: #ffffff;
-  --secondary-container: #f3e3bd;
-  --on-secondary-container: #5d4514;
+  --secondary-container: #f4d9c4;
+  --on-secondary-container: #6e3418;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
   --tertiary-container: #2c7a58;
@@ -52,34 +52,34 @@
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
-  --background: #f5f1e6;
+  --background: #f3f0e7;
   --on-background: #23283a;
-  --surface: #f5f1e6;
+  --surface: #f3f0e7;
   --surface-dim: #d5d2c6;
   --surface-bright: #fbfaf5;
-  --surface-lowest: #fbf8ef;
-  --surface-low: #edeade;
-  --surface-container: #e7e2d2;
-  --surface-high: #ded8c6;
-  --surface-highest: #d5cfba;
-  --on-surface: #23283a;
-  --surface-variant: #ddd7c4;
-  --on-surface-variant: #4e4a3e;
-  --outline: #6f7486;
-  --outline-variant: #d8d2c0;
-  --inverse-surface: #232c4a;
-  --inverse-on-surface: #eef0f4;
-  --inverse-primary: #d98b4a;
+  --surface-lowest: #fbf9f2;
+  --surface-low: #ebe7db;
+  --surface-container: #e3dfd1;
+  --surface-high: #dad5c5;
+  --surface-highest: #d0cbb9;
+  --on-surface: #14343b;
+  --surface-variant: #dcd8ca;
+  --on-surface-variant: #46565a;
+  --outline: #64777a;
+  --outline-variant: #d3cec0;
+  --inverse-surface: #0e343b;
+  --inverse-on-surface: #e9efec;
+  --inverse-primary: #e08a5e;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
-  --gold: #9c4a1a;
-  --olive: #55603a;
+  --gold: #a9762f;
+  --olive: #5c6b3c;
 
   /* Aura glows (hero + decorative washes) */
-  --glow-quartz: rgba(232, 236, 244, 0.85);
-  --glow-blush: rgba(242, 236, 220, 0.8);
-  --glow-rose: rgba(122, 92, 30, 0.12);
-  --glow-amethyst: rgba(34, 48, 78, 0.1);
-  --portrait-wash: linear-gradient(155deg, #f2f1ea 0%, #e7eaf2 55%, #efe9dc 100%);
+  --glow-quartz: rgba(214, 232, 228, 0.8);
+  --glow-blush: rgba(240, 231, 214, 0.8);
+  --glow-rose: rgba(192, 90, 46, 0.12);
+  --glow-amethyst: rgba(20, 84, 92, 0.1);
+  --portrait-wash: linear-gradient(155deg, #f1efe6 0%, #dfeae7 55%, #efe7d8 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -98,8 +98,8 @@
   --radius-full: 999px;
 
   /* Elevation — diffused amethyst ambience */
-  --shadow-ambient: 0 16px 40px -12px rgba(29, 39, 64, 0.1);
-  --shadow-lift: 0 24px 56px -16px rgba(29, 39, 64, 0.18);
+  --shadow-ambient: 0 16px 40px -12px rgba(12, 42, 46, 0.1);
+  --shadow-lift: 0 24px 56px -16px rgba(12, 42, 46, 0.18);
 
   /* Motion — unhurried, fluid, calming */
   --ease-state: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -113,11 +113,11 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #d98b4a;
+  --primary: #e08a5e;
   --on-primary: #1c2438;
-  --primary-hover: #e2a066;
-  --primary-container: #3c4a68;
-  --on-primary-container: #e3c1fb;
+  --primary-hover: #eba070;
+  --primary-container: #1b6670;
+  --on-primary-container: #cfe5e2;
   --secondary: #e0955a;
   --on-secondary: #241a06;
   --secondary-container: #4a3a17;
@@ -130,26 +130,26 @@
   --on-error: #690005;
   --error-container: #93000a;
   --on-error-container: #ffdad6;
-  --background: #131722;
-  --on-background: #e6e8ee;
-  --surface: #131722;
-  --surface-dim: #131722;
-  --surface-bright: #2a3140;
-  --surface-lowest: #0e1119;
-  --surface-low: #181d29;
-  --surface-container: #1d2331;
-  --surface-high: #232a3a;
-  --surface-highest: #2a3244;
-  --on-surface: #e6e8ee;
-  --surface-variant: #2a3244;
-  --on-surface-variant: #b9c0cf;
-  --outline: #8d95a8;
-  --outline-variant: #2e3648;
-  --inverse-surface: #eceae2;
-  --inverse-on-surface: #1c2438;
-  --inverse-primary: #3c4a68;
+  --background: #0b2428;
+  --on-background: #e4edea;
+  --surface: #0e2a2e;
+  --surface-dim: #0b2428;
+  --surface-bright: #1c4246;
+  --surface-lowest: #081b1e;
+  --surface-low: #123135;
+  --surface-container: #16383c;
+  --surface-high: #1c4246;
+  --surface-highest: #224c50;
+  --on-surface: #e4edea;
+  --surface-variant: #1c4246;
+  --on-surface-variant: #a8bdba;
+  --outline: #6e8582;
+  --outline-variant: #24494d;
+  --inverse-surface: #e9efec;
+  --inverse-on-surface: #0e343b;
+  --inverse-primary: #d97e4e;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
-  --gold: #d98b4a;
+  --gold: #e08a5e;
   --olive: #a9b784;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
@@ -165,25 +165,25 @@
   --topaz-ink: #e0955a;
 
   /* Section washes — dark: deep mineral bands */
-  --wash-amethyst: #161a12;
-  --wash-quartz: #141722;
-  --wash-blush: #1c1712;
-  --wash-rose: #1b1610;
-  --wash-topaz: #1c1a14;
-  --wash-emerald: #141a12;
-  --wash-dusk: linear-gradient(180deg, #1a2030 0%, #151a26 100%);
+  --wash-amethyst: #123135;
+  --wash-quartz: #0c2629;
+  --wash-blush: #241a12;
+  --wash-rose: #221812;
+  --wash-topaz: #201a10;
+  --wash-emerald: #142a22;
+  --wash-dusk: linear-gradient(180deg, #123438 0%, #0c2629 100%);
 
   /* Navy — dark: deep indigo anchor */
   --navy: #171d33;
   --navy-soft: #a9b4d6;
-  --wash-indigo: #151a2a;
-  --wash-indigo-dusk: linear-gradient(180deg, #1a2033 0%, #141a28 100%);
+  --wash-indigo: #0f2e33;
+  --wash-indigo-dusk: linear-gradient(180deg, #0f343a 0%, #0a262b 100%);
 
-  --glow-quartz: rgba(250, 236, 255, 0.06);
-  --glow-blush: rgba(255, 237, 234, 0.05);
-  --glow-rose: rgba(196, 139, 130, 0.1);
-  --glow-amethyst: rgba(164, 133, 187, 0.13);
-  --portrait-wash: linear-gradient(155deg, #2a2135 0%, #35242a 55%, #241f2b 100%);
+  --glow-quartz: rgba(111, 191, 199, 0.06);
+  --glow-blush: rgba(224, 138, 94, 0.05);
+  --glow-rose: rgba(224, 138, 94, 0.08);
+  --glow-amethyst: rgba(20, 84, 92, 0.16);
+  --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #123a3e 55%, #1c2a22 100%);
 
   --shadow-ambient: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 24px 56px -16px rgba(0, 0, 0, 0.6);
@@ -2111,26 +2111,26 @@ h2 {
 /* The draw band is a fixed dark island in both themes: navy felt, gold ink,
    so the table reads the same at midnight and at noon. */
 .section.draw {
-  background: linear-gradient(180deg, #1a2134 0%, #151b2b 100%);
+  background: linear-gradient(180deg, #0f343a 0%, #0b2a2f 100%);
   color: #e8eaf0;
 }
-.draw .section-kicker { color: #d98b4a; }
+.draw .section-kicker { color: #e08a5e; }
 .draw h2 { color: #f4f2ea; }
-.draw .accent { color: #d98b4a; }
+.draw .accent { color: #e08a5e; }
 .draw-intro { color: #b6bdcd; }
-.draw-label { color: #d98b4a; }
+.draw-label { color: #e08a5e; }
 .draw-intention-row input {
   background: #101626;
   border: 1px solid #35405c;
   color: #e8eaf0;
 }
 .draw-intention-row input::placeholder { color: #76809a; }
-.draw-intention-row input:focus { border-color: #d98b4a; outline: none; }
-.draw .btn-primary { background: #d98b4a; color: #1c2438; }
-.draw .btn-primary:hover { background: #e2a066; }
+.draw-intention-row input:focus { border-color: #e08a5e; outline: none; }
+.draw .btn-primary { background: #e08a5e; color: #1c2438; }
+.draw .btn-primary:hover { background: #eba070; }
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
-.draw-again:hover { color: #d98b4a; }
+.draw-again:hover { color: #e08a5e; }
 
 /* ---------- Editorial type pass ---------- */
 /* Optical tighten for the display face; headings balance their wraps */
@@ -2158,4 +2158,4 @@ p { text-wrap: pretty; }
   margin-right: 0.8rem;
 }
 /* the gold mark needs to lift on the navy footer */
-.footer .brand-mark { color: #d98b4a; }
+.footer .brand-mark { color: #e08a5e; }
