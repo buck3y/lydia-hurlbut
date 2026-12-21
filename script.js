@@ -105,6 +105,14 @@ form.addEventListener("submit", (e) => {
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// LYDIA brand always returns to the top (the fixed nav can't anchor-scroll)
+document.querySelectorAll('a[href="#top"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
 // ---- Card pull ----
 // Data lives in cards.js (window.LYDIA_CARDS). The fan is dealt at random;
 // the visitor chooses two face-down cards; the reading ties back to their
