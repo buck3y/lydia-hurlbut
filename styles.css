@@ -29,8 +29,8 @@
   --wash-dusk: linear-gradient(180deg, #dde9e6 0%, #cfdfdc 100%);
 
   /* Navy — the cool anchor that keeps the purples from pooling */
-  --navy: #232c4a;
-  --navy-soft: #4a5578;
+  --navy: #24474a;
+  --navy-soft: #4a6a68;
   --wash-indigo: #dfe9e9;
   --wash-indigo-dusk: linear-gradient(180deg, #dfe9e7 0%, #cfdcd9 100%);
 
@@ -119,9 +119,9 @@
   --primary-container: #1b6670;
   --on-primary-container: #cfe5e2;
   --secondary: #62b3ac;
-  --on-secondary: #241a06;
-  --secondary-container: #4a3a17;
-  --on-secondary-container: #e8cf8f;
+  --on-secondary: #0b2428;
+  --secondary-container: #1d4a44;
+  --on-secondary-container: #a5d8d2;
   --tertiary: #8cc9a8;
   --on-tertiary: #10301f;
   --tertiary-container: #2c5a41;
@@ -174,8 +174,8 @@
   --wash-dusk: linear-gradient(180deg, #123438 0%, #0c2629 100%);
 
   /* Navy — dark: deep indigo anchor */
-  --navy: #171d33;
-  --navy-soft: #a9b4d6;
+  --navy: #10343a;
+  --navy-soft: #9fc4c0;
   --wash-indigo: #0f2e33;
   --wash-indigo-dusk: linear-gradient(180deg, #0f343a 0%, #0a262b 100%);
 
@@ -1737,7 +1737,8 @@ h2 {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    background: color-mix(in srgb, var(--surface) 98%, transparent);
+    /* fully opaque: a translucent panel under backdrop-filter bleeds the page through it */
+    background: var(--surface);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--outline-variant);
@@ -1745,7 +1746,7 @@ h2 {
     padding: 0.6rem 0 1.2rem;
     transform: translateY(-130%);
     transition: transform 0.35s var(--ease-state);
-    z-index: -1;
+    z-index: 80;
   }
   .nav-links.open { transform: translateY(0); }
   .nav-links a:not(.btn) { padding: 0.85rem 6%; width: 100%; }
