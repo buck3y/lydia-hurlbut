@@ -753,6 +753,34 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; margin-bottom: 1re
   .marquee-track, .stars, .hero-glow, .scroll-hint span { animation: none; }
 }
 
+/* ---------- Brand statement ---------- */
+.statement { padding: clamp(3.5rem, 8vw, 6.5rem) 0; text-align: center; }
+
+.statement-quote {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.5;
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.statement-quote::before {
+  content: "\201C";
+  display: block;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .service-grid, .pricing-grid, .testimonial-grid, .process-grid { grid-template-columns: 1fr 1fr; }
