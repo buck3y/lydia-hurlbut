@@ -14,9 +14,9 @@
   --blush-aura: #ffedea;
 
   /* Gem family — topaz, emerald, tiger's eye */
-  --topaz: #b7862c;
+  --topaz: #5c6b3c;
   --emerald: #1f6b4a;
-  --tigereye: #96662d;
+  --tigereye: #5c6b3c;
   --topaz-ink: #1b6670; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
@@ -159,9 +159,9 @@
 
 
   /* Gem family — dark: lit facets */
-  --topaz: #e2c06d;
+  --topaz: #a9b784;
   --emerald: #8cc9a8;
-  --tigereye: #d2a260;
+  --tigereye: #a9b784;
   --topaz-ink: #62b3ac;
 
   /* Section washes — dark: deep mineral bands */
@@ -1309,10 +1309,9 @@ h2 {
   font-family: var(--font-body);
   color: var(--on-surface-variant);
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   transition: color var(--dur-state) var(--ease-state);
 }
 .socials a:hover { color: var(--primary); }
@@ -1331,13 +1330,12 @@ h2 {
 
 .form-field { display: grid; gap: 0.45rem; }
 
-.form-field label {
+.form-field > label {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--on-surface-variant);
+  letter-spacing: 0.01em;
+  color: var(--primary);
 }
 
 .form-field input,
