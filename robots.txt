@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buck3y.github.io/lydia-hurlbut/sitemap.xml
