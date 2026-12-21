@@ -122,9 +122,10 @@ const drawResult = document.getElementById("drawResult");
 const drawStartBtn = document.getElementById("drawStart");
 const intentionInput = document.getElementById("intentionInput");
 
-const allCards = window.LYDIA_CARDS.flatMap((deck) =>
-  deck.cards.map((card) => ({ ...card, deck }))
-);
+// The pull deals from The Angel Guide Oracle — the deck whose
+// card faces & titles are shown with the rights-holder's permission
+const PULL_DECK = window.LYDIA_CARDS.find((deck) => deck.id === "angels");
+const allCards = PULL_DECK.cards.map((card) => ({ ...card, deck: PULL_DECK }));
 
 let hand = [];
 let picks = [];
@@ -157,8 +158,8 @@ function dealHand() {
           <img src="images/oracle-card-back.webp" alt="" aria-hidden="true" />
         </span>
         <span class="draw-face draw-face-front">
+          <img src="${card.art}" alt="" aria-hidden="true" />
           <span class="mini-deck">${card.deck.name}</span>
-          <span class="mini-title">${card.title}</span>
         </span>
       </span>`;
     btn.addEventListener("click", () => pickCard(i, btn));
@@ -190,6 +191,7 @@ function tieText(a, b, intention) {
 function readCardHtml(card) {
   return `
     <article class="draw-read" data-deck="${card.deck.id}">
+      ${card.art ? `<img class="draw-read-art" src="${card.art}" alt="Card face: ${card.title}" />` : ""}
       <span class="deck-chip">${card.deck.name} · ${card.deck.author}</span>
       <h3>${card.title}</h3>
       <p>${card.meaning}</p>

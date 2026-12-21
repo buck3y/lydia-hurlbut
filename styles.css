@@ -1299,6 +1299,36 @@ h2 {
   padding: 0.8rem;
   text-align: center;
 }
+/* Real card faces fill the flip front; deck name becomes a chip */
+.draw-face-front { position: relative; padding: 0; }
+
+.draw-face-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.draw-face-front .mini-deck {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-lowest);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-ambient);
+  white-space: nowrap;
+}
+
+.draw-read-art {
+  width: 96px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-ambient);
+  margin-bottom: 0.9rem;
+}
+
 .mini-deck {
   font-family: var(--font-body);
   font-size: 0.6rem;
