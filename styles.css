@@ -291,13 +291,18 @@ h2 {
 .center { text-align: center; }
 
 .section-kicker {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--secondary);
   margin-bottom: 0.7rem;
+}
+
+.section-kicker::before {
+  content: "\2014\00a0";
+  color: var(--gold);
 }
 
 /* Engraved crystal point under centred kickers */
@@ -358,7 +363,7 @@ h2 {
   font-size: 0.9375rem;
   letter-spacing: 0.01em;
   padding: 0.85rem 1.9rem;
-  border-radius: var(--radius-full);
+  border-radius: 6px;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -663,7 +668,7 @@ h2 {
 }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 5.2vw, 4rem); /* display-lg */
+  font-size: clamp(2.7rem, 5.6vw, 4.4rem); /* display-lg */
   font-weight: 500;
   letter-spacing: -0.012em;
   max-width: 18ch;
@@ -678,11 +683,11 @@ h2 {
 .hero-copy .stat { align-items: flex-start; }
 
 .hero-kicker {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--secondary);
   margin-bottom: 1.4rem;
 }
@@ -831,10 +836,22 @@ h2 {
   border: 1px solid var(--outline-variant);
   padding: 14px;
   background: var(--surface-lowest);
-  border-radius: var(--radius-2xl);
+  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  position: relative;
   box-shadow: var(--shadow-ambient);
   transition: transform var(--dur-hover) var(--ease-hover),
               box-shadow var(--dur-hover) var(--ease-hover);
+}
+
+/* print-registration echo: a second arch offset behind the frame */
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(13px, 13px);
+  border: 1px solid var(--outline-variant);
+  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  z-index: -1;
 }
 /* a hair of tilt when the portrait is approached */
 .about-visual:hover .portrait-frame {
@@ -847,13 +864,13 @@ h2 {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--radius-xl);
+  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
 }
 
 .portrait-placeholder {
   aspect-ratio: 4 / 5;
   background: var(--portrait-wash);
-  border-radius: var(--radius-xl);
+  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -914,6 +931,22 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-top: 3rem;
+}
+
+@media (min-width: 900px) {
+  .js .service-grid > .service-card:nth-child(2) { transform: translateY(1.7rem); }
+  .js .service-grid > .service-card:nth-child(2).reveal.visible { transform: translateY(1.7rem); }
+  .js .service-grid > .service-card:nth-child(2).reveal.visible:hover,
+  .js .service-grid > .service-card:nth-child(2):hover { transform: translateY(calc(1.7rem - 4px)); }
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--outline-variant) 75%, transparent);
+  border-radius: 17px;
+  pointer-events: none;
 }
 
 .service-card {
@@ -2074,11 +2107,6 @@ h2 {
   animation: card-drift 13s ease-in-out infinite alternate;
   animation-delay: var(--d, 0s);
 }
-.draw-bg span::after {
-  content: "\263E";
-  font-size: 1.5rem;
-  color: rgba(217, 139, 74, 0.32);
-}
 .draw-bg span:nth-child(1)  { top: 6%;  left: 4%;  --r: -14deg; --d: 0s; }
 .draw-bg span:nth-child(2)  { top: 18%; left: 12%; --r: 9deg;  --d: -3s; width: 70px; }
 .draw-bg span:nth-child(3)  { top: 64%; left: 6%;  --r: 18deg; --d: -6s; }
@@ -2159,3 +2187,41 @@ p { text-wrap: pretty; }
 }
 /* the gold mark needs to lift on the navy footer */
 .footer .brand-mark { color: #e08a5e; }
+
+/* hero portrait: same tarot-plate arch as the about frame */
+.hero-visual { position: relative; }
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(13px, 13px);
+  border: 1px solid var(--outline-variant);
+  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  z-index: -1;
+}
+.hero-visual img {
+  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
+}
+
+/* ---------- Unified photo grade: every image sits on the same paper ---------- */
+main img {
+  filter: saturate(0.95) contrast(1.02) sepia(0.05);
+}
+
+/* ---------- Paper grain: the whole page sits on pressed paper ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+[data-theme="dark"] body::after {
+  mix-blend-mode: screen;
+  opacity: 0.035;
+}
