@@ -99,56 +99,80 @@ window.LYDIA_CARDS = [
         art: "images/ag-angelic-protection.webp",
         meaning:
           "Protection has already arrived ahead of you. It does not always look like a wall — sometimes it is the door that did not open, the person who was not there.",
-        life: "Name one thing that went right for you this week when it should not have. That is protection."
+        life: "Name one thing that went right for you this week when it should not have. That is protection.",
+        energy: "safety · backing · unseen help",
+        sealed:
+          "In session, Lydia maps where protection has already been arranging itself around you — and names the one place you are still bracing alone."
       },
       {
         title: "Compassion",
         art: "images/ag-compassion.webp",
         meaning:
           "The kindness you keep offering everyone else is meant for the version of you that is struggling first. Compassion includes you.",
-        life: "Speak to yourself today the way you would speak to a friend in the waiting room."
+        life: "Speak to yourself today the way you would speak to a friend in the waiting room.",
+        energy: "softness · repair · including yourself",
+        sealed:
+          "In session, Lydia finds the standard of kindness you apply to everyone but yourself, and gently renegotiates it with you."
       },
       {
         title: "Holy Love",
         art: "images/ag-holy-love.webp",
         meaning:
           "Love is not something you earn your way up to. It is the ground under the struggle, even in the seasons you cannot feel it.",
-        life: "Let one person love you imperfectly this week. Stay anyway."
+        life: "Let one person love you imperfectly this week. Stay anyway.",
+        energy: "belonging · ground · being held",
+        sealed:
+          "In session, Lydia traces the belief that love has to be earned — and where it first made its deal with you."
       },
       {
         title: "Opportunity and Change",
         art: "images/ag-opportunity-and-change.webp",
         meaning:
           "Change is knocking in the disguise of uncertainty. What you fear losing is often the thing keeping you small.",
-        life: "Say yes to one thing that frightens you a little. Growth rarely shouts."
+        life: "Say yes to one thing that frightens you a little. Growth rarely shouts.",
+        energy: "threshold · courage · a door opening",
+        sealed:
+          "In session, Lydia looks at the change you are circling with you, and finds the smallest true first step inside it."
       },
       {
         title: "Signs and Reminders",
         art: "images/ag-signs-and-reminders.webp",
         meaning:
           "You are being spoken to in the language of repetition. The song, the number, the stranger's words — they are not noise; they are addressed to you.",
-        life: "Write down what keeps repeating. By the third time you will see the message."
+        life: "Write down what keeps repeating. By the third time you will see the message.",
+        energy: "repetition · being spoken to",
+        sealed:
+          "In session, Lydia reads the repeats in your life together — the synchronicities you have been minimizing — and translates the pattern."
       },
       {
         title: "Surrender",
         art: "images/ag-surrender.webp",
         meaning:
           "Surrender is not giving up. It is putting down the exhaustion of controlling what was never yours to control.",
-        life: "Choose one thing you have been gripping and set it down, consciously, for tonight."
+        life: "Choose one thing you have been gripping and set it down, consciously, for tonight.",
+        energy: "release · trust · putting it down",
+        sealed:
+          "In session, Lydia identifies the one grip you have not named out loud yet, and practices setting it down with you, live."
       },
       {
         title: "Take a Step Back",
         art: "images/ag-take-a-step-back.webp",
         meaning:
           "The view you need is not available from inside the storm. Stepping back is not stepping away from the people who love you.",
-        life: "Sleep on it once before you answer. The view is clearer from a distance."
+        life: "Sleep on it once before you answer. The view is clearer from a distance.",
+        energy: "distance · view · patience",
+        sealed:
+          "In session, Lydia helps you step out of the storm long enough to see what the view is actually asking of you."
       },
       {
         title: "Vulnerability and Freedom",
         art: "images/ag-vulnerability-and-freedom.webp",
         meaning:
           "The wall you built to keep the pain out was also keeping the love out. Courage is not armor; it is an open hand.",
-        life: "Tell one trusted person the true thing you have been editing. Freedom is on the other side."
+        life: "Tell one trusted person the true thing you have been editing. Freedom is on the other side.",
+        energy: "open hand · truth · courage",
+        sealed:
+          "In session, Lydia sits with the true thing you have been editing, and helps you say its first sentence out loud."
       }
     ]
   },

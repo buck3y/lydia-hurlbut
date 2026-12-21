@@ -27,6 +27,39 @@ links.querySelectorAll("a").forEach((a) =>
   })
 );
 
+// Scroll-spy: toggle .is-active on the nav link for the section in view
+(function scrollSpy() {
+  const navLinks = document.getElementById("navLinks");
+  if (!navLinks) return;
+  const sectionIds = ["about", "services", "decks", "draw", "pricing", "testimonials", "faq", "contact"];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if (!sections.length) return;
+  const linkById = {};
+  navLinks.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute("href").slice(1);
+    if (id) linkById[id] = a;
+  });
+  const inView = new Set();
+  // The observer band is the middle ~10% of the viewport, so a section is
+  // active while it spans the viewport middle; nothing is active in gaps.
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) inView.add(entry.target.id);
+        else inView.delete(entry.target.id);
+      });
+      const active = sections.find((el) => inView.has(el.id));
+      Object.keys(linkById).forEach((id) =>
+        linkById[id].classList.toggle("is-active", id === (active && active.id))
+      );
+    },
+    { rootMargin: "-45% 0px -45% 0px" }
+  );
+  sections.forEach((el) => spy.observe(el));
+})();
+
 // Lumina Quartz light/dark theme toggle (initial theme is applied in <head>)
 const themeToggle = document.getElementById("themeToggle");
 const syncThemeLabel = () => {
@@ -185,7 +218,7 @@ function tieText(a, b, intention) {
   const opening = intention
     ? `You came in carrying “${intention}” — and the cards came up ${a.title} and ${b.title}. `
     : `The cards came up ${a.title} and ${b.title}, and they rhyme. `;
-  return `${opening}Both point at the same turning point in your story: ${a.title} names what you're carrying, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — and however it lands, you are not walking through it alone. A session is where we read it together, in your own words.`;
+  return `${opening}Both point at the same turning point in your story: ${a.title} names what you&rsquo;re carrying, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — and however it lands, you are not walking through it alone. A session is where we read it together, in your own words.`;
 }
 
 function readCardHtml(card) {
@@ -193,7 +226,7 @@ function readCardHtml(card) {
     <article class="draw-read" data-deck="${card.deck.id}">
       ${card.art ? `<img class="draw-read-art" src="${card.art}" alt="Card face: ${card.title}" />` : ""}
       <span class="deck-chip">${card.deck.name} · ${card.deck.author}</span>
-      <h3>${card.title}</h3>
+      <h3 tabindex="-1">${card.title}</h3>
       <p>${card.meaning}</p>
       <p class="life">${card.life}</p>
     </article>`;
@@ -211,6 +244,10 @@ function showReading() {
       <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
     </div>`;
   drawResult.hidden = false;
+  // Move focus to the first card heading so keyboard/screen-reader users
+  // land on the reading (tabindex="-1" is set in the readCardHtml template).
+  const firstHeading = drawResult.querySelector(".draw-read h3");
+  if (firstHeading) firstHeading.focus({ preventScroll: true });
   drawResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
   document.getElementById("drawToBooking").addEventListener("click", () => {
@@ -218,7 +255,7 @@ function showReading() {
     msg.value =
       `I drew ${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name}) in the card pull` +
       (intention ? ` while setting the intention “${intention}”` : "") +
-      `. I'd like to talk about what they mean for me.`;
+      `. I’d like to talk about what they mean for me.`;
   });
   document.getElementById("drawAgain").addEventListener("click", dealHand);
 }
@@ -272,7 +309,7 @@ drawStartBtn.addEventListener("click", () => {
           .join("")}
       </div>
       <div class="deck-break" id="break-${deck.id}" hidden aria-live="polite"></div>
-      <p class="deck-credit">${esc(deck.credit)} · Card meanings on this site are Lydia's own readings, paraphrased in the spirit of the deck.</p>
+      <p class="deck-credit">${esc(deck.credit)} · Card meanings on this site are Lydia&rsquo;s own readings, paraphrased in the spirit of the deck.</p>
     </article>`;
   }).join("");
 
@@ -314,3 +351,17 @@ drawStartBtn.addEventListener("click", () => {
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 })();
+
+// Escape closes any open card-breakdown panel (same cleanup as its Close button)
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".deck-break:not([hidden])").forEach((box) => {
+    box.hidden = true;
+    const panel = box.closest(".deck-panel");
+    if (panel) {
+      panel
+        .querySelectorAll(".deck-card.sel")
+        .forEach((b) => b.classList.remove("sel"));
+    }
+  });
+});

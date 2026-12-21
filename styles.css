@@ -19,6 +19,16 @@
   --topaz: #b7862c;
   --emerald: #1f6b4a;
   --tigereye: #96662d;
+  --topaz-ink: #8a6215; /* topaz for small text on pale bands */
+
+  /* Section washes — jewel-tinted bands so light mode never reads as white paper */
+  --wash-amethyst: #ede4f4;
+  --wash-quartz: #f4edf9;
+  --wash-blush: #f7e9e6;
+  --wash-rose: #f5e6ee;
+  --wash-topaz: #f5ecd9;
+  --wash-emerald: #e5efe8;
+  --wash-dusk: linear-gradient(180deg, #e7dcf0 0%, #ddcfe8 100%);
 
   /* Light scheme */
   --primary: #503565;
@@ -38,31 +48,31 @@
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
-  --background: #fbf9fc;
-  --on-background: #1b1b1e;
-  --surface: #fbf9fc;
-  --surface-dim: #dbd9dc;
-  --surface-bright: #fbf9fc;
-  --surface-lowest: #ffffff;
-  --surface-low: #f5f3f6;
-  --surface-container: #efedf0;
-  --surface-high: #e9e7ea;
-  --surface-highest: #e3e2e5;
-  --on-surface: #1b1b1e;
-  --surface-variant: #e9dfeb;
-  --on-surface-variant: #453e49;
-  --outline: #7c757e;
-  --outline-variant: #cdc3ce;
-  --inverse-surface: #303033;
-  --inverse-on-surface: #f2f0f3;
+  --background: #f6f1f9;
+  --on-background: #261e2e;
+  --surface: #f6f1f9;
+  --surface-dim: #d7cbdf;
+  --surface-bright: #fbf8fd;
+  --surface-lowest: #fdfcff;
+  --surface-low: #f1ebf6;
+  --surface-container: #eae3f1;
+  --surface-high: #e2d9ea;
+  --surface-highest: #d9cfe3;
+  --on-surface: #261e2e;
+  --surface-variant: #e6dbec;
+  --on-surface-variant: #4d4356;
+  --outline: #7b7083;
+  --outline-variant: #cfc3d8;
+  --inverse-surface: #35293f;
+  --inverse-on-surface: #f1ecf5;
   --inverse-primary: #dcbaF4;
   --featured-tag-ink: #3f2554; /* ink for the tag on an inverse-primary pill (light) */
 
   /* Aura glows (hero + decorative washes) */
   --glow-quartz: rgba(250, 236, 255, 0.9);
   --glow-blush: rgba(255, 237, 234, 0.75);
-  --glow-rose: rgba(196, 139, 130, 0.16);
-  --glow-amethyst: rgba(164, 133, 187, 0.15);
+  --glow-rose: rgba(196, 139, 130, 0.2);
+  --glow-amethyst: rgba(164, 133, 187, 0.24);
   --portrait-wash: linear-gradient(155deg, #faecff 0%, #ffedea 55%, #f3e3ee 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
@@ -129,10 +139,15 @@
   --on-surface-variant: #cdc3ce;
   --outline: #968e98;
   --outline-variant: #4b454e;
-  --inverse-surface: #e3e2e5;
-  --inverse-on-surface: #303033;
+  --inverse-surface: #e7e0ee;
+  --inverse-on-surface: #2a2233;
   --inverse-primary: #6f5385;
   --featured-tag-ink: #ffffff; /* ink for the tag on an inverse-primary pill (dark) */
+
+  /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
+     dark surface, .deck-credit inherits it, and .deck-by (--secondary #f6b7ae)
+     measures ≈11:1 on card fills — body text stays well past 4.5:1, so the
+     jewel palette is kept as-is. */
 
   --fuchsia: #d79ad0;
 
@@ -140,6 +155,16 @@
   --topaz: #e2c06d;
   --emerald: #8cc9a8;
   --tigereye: #d2a260;
+  --topaz-ink: #e2c06d;
+
+  /* Section washes — dark: deep mineral bands */
+  --wash-amethyst: #191521;
+  --wash-quartz: #16121d;
+  --wash-blush: #1f1819;
+  --wash-rose: #1d151b;
+  --wash-topaz: #1d1812;
+  --wash-emerald: #131c17;
+  --wash-dusk: linear-gradient(180deg, #221a2c 0%, #1b1523 100%);
 
   --glow-quartz: rgba(250, 236, 255, 0.06);
   --glow-blush: rgba(255, 237, 234, 0.05);
@@ -154,7 +179,26 @@
 /* ---------- Base ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  scrollbar-color: color-mix(in srgb, var(--primary) 42%, var(--outline)) var(--background);
+}
+
+/* Anchored sections clear the fixed nav with breathing room */
+section[id] { scroll-margin-top: 96px; }
+
+/* Thin themed scrollbar (WebKit pseudo-elements; Firefox uses scrollbar-color) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--primary) 42%, var(--outline));
+  border-radius: var(--radius-full);
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--primary) 62%, var(--outline));
+}
 
 body {
   font-family: var(--font-body);
@@ -267,6 +311,39 @@ h2 {
 }
 .accent-warm { color: var(--secondary); font-style: italic; }
 
+/* ---------- Skip link (contract hook — styled here, markup added by another agent) ---------- */
+/* Parked off-screen until focused, then a floating pill top-left */
+.skip-link {
+  position: fixed;
+  top: 0.9rem;
+  left: 1rem;
+  z-index: 300;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.35rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(calc(-100% - 2rem));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--dur-state) var(--ease-state),
+              opacity var(--dur-state) var(--ease-state);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  /* the pill is primary-filled, so the global primary outline would vanish on it */
+  outline-color: var(--on-background);
+}
+
 /* ---------- Buttons — pill, sentence case ---------- */
 .btn {
   display: inline-block;
@@ -315,6 +392,29 @@ h2 {
 }
 .btn-invert:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 
+/* Light sheen sweeps across the filled buttons on hover. currentColor keeps the
+   sweep visible on both variants in both themes (it flips with the text colour). */
+.btn-primary,
+.btn-invert { position: relative; overflow: hidden; }
+.btn-primary::before,
+.btn-invert::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 55%;
+  background: linear-gradient(105deg,
+    transparent 0%,
+    color-mix(in srgb, currentColor 24%, transparent) 50%,
+    transparent 100%);
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 0.7s var(--ease-hover);
+  pointer-events: none;
+}
+.btn-primary:hover::before,
+.btn-invert:hover::before { transform: translateX(280%) skewX(-18deg); }
+
 .btn-small { padding: 0.55rem 1.25rem; font-size: 0.85rem; }
 .btn-block { display: block; width: 100%; text-align: center; }
 
@@ -359,11 +459,20 @@ h2 {
   text-transform: uppercase;
 }
 
-.brand-mark { font-size: 1.3rem; color: var(--rose-gold); letter-spacing: 0; }
+.brand-mark {
+  font-size: 1.3rem;
+  color: var(--rose-gold);
+  letter-spacing: 0;
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease-hover);
+}
+.brand:hover .brand-mark,
+.brand:focus-visible .brand-mark { transform: rotate(-16deg); }
 
 .nav-links { display: flex; align-items: center; gap: 1.7rem; }
 
 .nav-links a:not(.btn) {
+  position: relative;
   font-family: var(--font-body);
   color: var(--on-surface-variant);
   text-decoration: none;
@@ -372,12 +481,35 @@ h2 {
   letter-spacing: 0.02em;
   transition: color var(--dur-state) var(--ease-state);
 }
-.nav-links a:not(.btn):hover { color: var(--primary); }
+.nav-links a:not(.btn):hover,
+.nav-links a:not(.btn):focus-visible { color: var(--primary); }
+
+/* Underline grows from the centre on hover/focus */
+.nav-links a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rose-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-hover) var(--ease-hover);
+}
+.nav-links a:not(.btn):hover::after,
+.nav-links a:not(.btn):focus-visible::after { transform: scaleX(1); }
+
+/* Current-section state (contract hook): coloured text + underline held */
+.nav-links a:not(.btn).is-active { color: var(--primary); }
+.nav-links a:not(.btn).is-active::after { transform: scaleX(1); }
 
 .theme-toggle {
   width: 40px;
   height: 40px;
   flex: none;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -396,9 +528,19 @@ h2 {
   border-color: var(--primary);
   background: color-mix(in srgb, var(--primary) 7%, transparent);
 }
-/* Light theme → offer dark (show moon); dark theme → offer light (show sun) */
-:root[data-theme="light"] .theme-toggle .icon-sun,
-:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+/* Light theme → offer dark (show moon); dark theme → offer light (show sun).
+   Both icons stay mounted and crossfade + rotate as the theme flips. */
+.theme-toggle .theme-icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-hover) var(--ease-hover),
+              opacity var(--dur-hover) var(--ease-hover);
+}
+:root[data-theme="light"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(-100deg) scale(0.5); }
+:root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(100deg) scale(0.5); }
 
 .nav-toggle {
   display: none;
@@ -464,6 +606,29 @@ h2 {
 @keyframes glow-drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(4vmax, 3vmax, 0) scale(1.12); }
+}
+
+/* One more ambient wash: a barely-there aura drifting behind the glows.
+   Themed via the --glow-* tokens, which already differ per scheme. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 40%;
+  left: 50%;
+  width: 70vmax;
+  height: 70vmax;
+  margin: -35vmax 0 0 -35vmax;
+  border-radius: var(--radius-full);
+  pointer-events: none;
+  background: radial-gradient(circle, var(--glow-amethyst) 0%, var(--glow-rose) 42%, transparent 68%);
+  opacity: 0.55;
+  animation: hero-aura-drift 34s var(--ease-state) infinite alternate;
+}
+
+@keyframes hero-aura-drift {
+  from { transform: translate3d(-3%, 2%, 0) scale(1); }
+  to { transform: translate3d(3%, -2.5%, 0) scale(1.14); }
 }
 
 .hero-inner {
@@ -654,6 +819,13 @@ h2 {
   background: var(--surface-lowest);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-ambient);
+  transition: transform var(--dur-hover) var(--ease-hover),
+              box-shadow var(--dur-hover) var(--ease-hover);
+}
+/* a hair of tilt when the portrait is approached */
+.about-visual:hover .portrait-frame {
+  transform: rotate(-0.6deg) translateY(-3px);
+  box-shadow: var(--shadow-lift);
 }
 
 .portrait-frame img {
@@ -1037,7 +1209,9 @@ h2 {
   align-items: center;
   gap: 1rem;
   color: var(--on-surface);
+  transition: color var(--dur-state) var(--ease-state);
 }
+.faq-list summary:hover { color: var(--primary); }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary::after {
   content: "+";
@@ -1048,9 +1222,18 @@ h2 {
   transition: transform var(--dur-state) var(--ease-state);
   line-height: 1;
 }
+.faq-list summary:hover::after { transform: scale(1.18); }
 .faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details[open] summary:hover::after { transform: rotate(45deg) scale(1.18); }
 
 .faq-list details p { margin-top: 0.9rem; color: var(--on-surface-variant); font-size: 0.95rem; }
+
+/* the answer settles in when the row opens */
+.faq-list details[open] p { animation: faq-answer 0.4s var(--ease-reveal); }
+@keyframes faq-answer {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ---------- Contact ---------- */
 .contact-grid {
@@ -1207,6 +1390,29 @@ h2 {
               transform var(--dur-reveal) var(--ease-reveal);
 }
 .js .reveal.visible { opacity: 1; transform: none; }
+
+/* Staggered reveals — grid children cascade in instead of popping together.
+   Delays ride a backwards-filled keyframe on .visible so hover transitions
+   (which share the transform property) are never delayed. Capped at 160ms. */
+.js .service-grid > .reveal.visible,
+.js .pricing-grid > .reveal.visible,
+.js .testimonial-grid > .reveal.visible,
+#deckLibrary > .deck-panel.reveal.visible {
+  animation: reveal-in var(--dur-reveal) var(--ease-reveal) backwards;
+}
+.js .service-grid > .reveal.visible:nth-child(2),
+.js .pricing-grid > .reveal.visible:nth-child(2),
+.js .testimonial-grid > .reveal.visible:nth-child(2),
+#deckLibrary > .deck-panel.reveal.visible:nth-child(2) { animation-delay: 80ms; }
+.js .service-grid > .reveal.visible:nth-child(3),
+.js .pricing-grid > .reveal.visible:nth-child(3),
+.js .testimonial-grid > .reveal.visible:nth-child(3),
+#deckLibrary > .deck-panel.reveal.visible:nth-child(3) { animation-delay: 160ms; }
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
 
 /* ---------- Card pull ---------- */
 .draw-intro { max-width: 56ch; margin: 0 auto 2.6rem; color: var(--on-surface-variant); }
@@ -1413,9 +1619,21 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-glow, .marquee-track { animation: none; }
+  .hero-glow, .hero::before, .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  /* sheen sweeps and stagger cascades: off entirely */
+  .btn-primary::before,
+  .btn-invert::before { display: none; }
+  .js .service-grid > .reveal.visible,
+  .js .pricing-grid > .reveal.visible,
+  .js .testimonial-grid > .reveal.visible,
+  #deckLibrary > .deck-panel.reveal.visible { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -1464,6 +1682,7 @@ h2 {
   }
   .nav-links.open { transform: translateY(0); }
   .nav-links a:not(.btn) { padding: 0.85rem 6%; width: 100%; }
+  .nav-links a:not(.btn)::after { display: none; } /* no underline in the stacked menu */
   .nav-links .btn { margin: 0.8rem 6% 0; }
 
   .service-grid, .pricing-grid, .testimonial-grid { grid-template-columns: 1fr; }
@@ -1613,4 +1832,30 @@ h2 {
   .deck-head, .deck-break-grid { grid-template-columns: 1fr; }
   .deck-art { max-width: 220px; }
   .deck-break-art { max-width: 180px; }
+}
+/* ---------- Section palettes — jewel washes per band ---------- */
+/* Light mode bands the quartz together; dark mode deepens them. */
+.statement { background: var(--wash-quartz); }
+.section.about { background: var(--wash-blush); }
+.section.services { background: var(--wash-amethyst); }
+.section.decks { background: var(--wash-topaz); }
+.section.draw { background: var(--wash-dusk); }
+.section.process { background: var(--wash-quartz); }
+.section.pricing { background: var(--wash-emerald); }
+.section.testimonials { background: var(--wash-rose); }
+.section.faq { background: var(--wash-amethyst); }
+.section.contact { background: var(--wash-dusk); }
+
+/* Kicker jewels follow the band they sit on */
+.about .section-kicker { color: var(--secondary); }
+.services .section-kicker { color: var(--primary); }
+.decks .section-kicker { color: var(--topaz-ink); }
+.draw .section-kicker { color: var(--fuchsia); }
+.pricing .section-kicker { color: var(--emerald); }
+.contact .section-kicker { color: var(--primary); }
+
+/* Cards keep a gem-set look on the washes: hairline outline, deeper shadow */
+.section .service-card, .section .price-card, .section .deck-panel,
+.section .testimonial, .section .process-step, .section details {
+  border: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
 }
