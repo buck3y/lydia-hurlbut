@@ -22,12 +22,12 @@
   --topaz-ink: #8a6215; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
-  --wash-amethyst: #ede4f4;
-  --wash-quartz: #f4edf9;
-  --wash-blush: #f7e9e6;
-  --wash-rose: #f5e6ee;
-  --wash-topaz: #f5ecd9;
-  --wash-emerald: #e5efe8;
+  --wash-amethyst: #ebe9f1;
+  --wash-quartz: #f1f0ea;
+  --wash-blush: #f0ece1;
+  --wash-rose: #efece3;
+  --wash-topaz: #f2ebd9;
+  --wash-emerald: #e9ece6;
   --wash-dusk: linear-gradient(180deg, #e7dcf0 0%, #ddcfe8 100%);
 
   /* Navy — the cool anchor that keeps the purples from pooling */
@@ -37,15 +37,15 @@
   --wash-indigo-dusk: linear-gradient(180deg, #e2e6f0 0%, #d6dbe8 100%);
 
   /* Light scheme */
-  --primary: #503565;
-  --on-primary: #ffffff;
-  --primary-hover: #62427a;
-  --primary-container: #684c7e;
-  --on-primary-container: #e3c1fb;
-  --secondary: #82524a;
+  --primary: #22304e;
+  --on-primary: #f8f7f2;
+  --primary-hover: #2e3f63;
+  --primary-container: #2c3a5c;
+  --on-primary-container: #dfe6f2;
+  --secondary: #7a5c1e;
   --on-secondary: #ffffff;
-  --secondary-container: #ffc0b6;
-  --on-secondary-container: #7b4b44;
+  --secondary-container: #f3e3bd;
+  --on-secondary-container: #5d4514;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
   --tertiary-container: #2c7a58;
@@ -54,32 +54,33 @@
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
-  --background: #f6f1f9;
-  --on-background: #261e2e;
-  --surface: #f6f1f9;
-  --surface-dim: #d7cbdf;
-  --surface-bright: #fbf8fd;
-  --surface-lowest: #fdfcff;
-  --surface-low: #f1ebf6;
-  --surface-container: #eae3f1;
-  --surface-high: #e2d9ea;
-  --surface-highest: #d9cfe3;
-  --on-surface: #261e2e;
-  --surface-variant: #e6dbec;
-  --on-surface-variant: #4d4356;
-  --outline: #7b7083;
-  --outline-variant: #cfc3d8;
+  --background: #f4f2ec;
+  --on-background: #23283a;
+  --surface: #f4f2ec;
+  --surface-dim: #d5d2c6;
+  --surface-bright: #fbfaf5;
+  --surface-lowest: #fdfcf8;
+  --surface-low: #eceae1;
+  --surface-container: #e5e2d7;
+  --surface-high: #dcd8ca;
+  --surface-highest: #d2cec0;
+  --on-surface: #23283a;
+  --surface-variant: #ddd9cb;
+  --on-surface-variant: #4c5160;
+  --outline: #6f7486;
+  --outline-variant: #d5d1c3;
   --inverse-surface: #232c4a;
-  --inverse-on-surface: #eceaf4;
-  --inverse-primary: #dcbaF4;
-  --featured-tag-ink: #3f2554; /* ink for the tag on an inverse-primary pill (light) */
+  --inverse-on-surface: #eef0f4;
+  --inverse-primary: #d8b45a;
+  --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
+  --gold: #a07d2c;
 
   /* Aura glows (hero + decorative washes) */
-  --glow-quartz: rgba(250, 236, 255, 0.9);
-  --glow-blush: rgba(255, 237, 234, 0.75);
-  --glow-rose: rgba(196, 139, 130, 0.2);
-  --glow-amethyst: rgba(164, 133, 187, 0.24);
-  --portrait-wash: linear-gradient(155deg, #faecff 0%, #ffedea 55%, #f3e3ee 100%);
+  --glow-quartz: rgba(232, 236, 244, 0.85);
+  --glow-blush: rgba(242, 236, 220, 0.8);
+  --glow-rose: rgba(122, 92, 30, 0.12);
+  --glow-amethyst: rgba(125, 74, 143, 0.14);
+  --portrait-wash: linear-gradient(155deg, #f2f1ea 0%, #e7eaf2 55%, #efe9dc 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -98,8 +99,8 @@
   --radius-full: 999px;
 
   /* Elevation — diffused amethyst ambience */
-  --shadow-ambient: 0 16px 40px -12px rgba(80, 53, 101, 0.1);
-  --shadow-lift: 0 24px 56px -16px rgba(80, 53, 101, 0.2);
+  --shadow-ambient: 0 16px 40px -12px rgba(29, 39, 64, 0.1);
+  --shadow-lift: 0 24px 56px -16px rgba(29, 39, 64, 0.18);
 
   /* Motion — unhurried, fluid, calming */
   --ease-state: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -113,15 +114,15 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #dcbaF4;
-  --on-primary: #3f2554;
-  --primary-hover: #e9d0f8;
-  --primary-container: #684c7e;
+  --primary: #d8b45a;
+  --on-primary: #1c2438;
+  --primary-hover: #e3c476;
+  --primary-container: #3c4a68;
   --on-primary-container: #e3c1fb;
-  --secondary: #f6b7ae;
-  --on-secondary: #4c251f;
-  --secondary-container: #6a3d36;
-  --on-secondary-container: #e7aaa0;
+  --secondary: #e0bc66;
+  --on-secondary: #241a06;
+  --secondary-container: #4a3a17;
+  --on-secondary-container: #e8cf8f;
   --tertiary: #8cc9a8;
   --on-tertiary: #10301f;
   --tertiary-container: #2c5a41;
@@ -130,25 +131,26 @@
   --on-error: #690005;
   --error-container: #93000a;
   --on-error-container: #ffdad6;
-  --background: #121316;
-  --on-background: #e3e2e5;
-  --surface: #121316;
-  --surface-dim: #121316;
-  --surface-bright: #39393b;
-  --surface-lowest: #0d0e10;
-  --surface-low: #1b1b1e;
-  --surface-container: #1f1f22;
-  --surface-high: #292a2c;
-  --surface-highest: #343537;
-  --on-surface: #e3e2e5;
-  --surface-variant: #4b454e;
-  --on-surface-variant: #cdc3ce;
-  --outline: #968e98;
-  --outline-variant: #4b454e;
-  --inverse-surface: #171d33;
-  --inverse-on-surface: #e7e0ee;
-  --inverse-primary: #6f5385;
-  --featured-tag-ink: #ffffff; /* ink for the tag on an inverse-primary pill (dark) */
+  --background: #131722;
+  --on-background: #e6e8ee;
+  --surface: #131722;
+  --surface-dim: #131722;
+  --surface-bright: #2a3140;
+  --surface-lowest: #0e1119;
+  --surface-low: #181d29;
+  --surface-container: #1d2331;
+  --surface-high: #232a3a;
+  --surface-highest: #2a3244;
+  --on-surface: #e6e8ee;
+  --surface-variant: #2a3244;
+  --on-surface-variant: #b9c0cf;
+  --outline: #8d95a8;
+  --outline-variant: #2e3648;
+  --inverse-surface: #eceae2;
+  --inverse-on-surface: #1c2438;
+  --inverse-primary: #3c4a68;
+  --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
+  --gold: #d8b45a;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
      dark surface, .deck-credit inherits it, and .deck-by (--secondary #f6b7ae)
@@ -164,13 +166,13 @@
   --topaz-ink: #e2c06d;
 
   /* Section washes — dark: deep mineral bands */
-  --wash-amethyst: #191521;
-  --wash-quartz: #16121d;
-  --wash-blush: #1f1819;
-  --wash-rose: #1d151b;
-  --wash-topaz: #1d1812;
-  --wash-emerald: #131c17;
-  --wash-dusk: linear-gradient(180deg, #221a2c 0%, #1b1523 100%);
+  --wash-amethyst: #171a26;
+  --wash-quartz: #141722;
+  --wash-blush: #191b24;
+  --wash-rose: #181a23;
+  --wash-topaz: #1c1a14;
+  --wash-emerald: #141a18;
+  --wash-dusk: linear-gradient(180deg, #1a2030 0%, #151a26 100%);
 
   /* Navy — dark: deep indigo anchor */
   --navy: #171d33;
@@ -311,17 +313,10 @@ h2 {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cg fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 17.5 7.5 15 24 9 24 6.5 7.5Z'/%3E%3Cpath d='M6.5 7.5h11M12 2l-2 5.5L12 24l2-16.5L12 2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Italic accents with a hand-drawn underline stroke */
-.accent {
-  color: var(--primary);
-  font-style: italic;
-  padding-bottom: 0.16em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C22 2.5 42 6.5 62 4.5S100 2.5 118 5' fill='none' stroke='%239e4e93' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom / 100% 0.14em;
-}
-:root[data-theme="dark"] .accent {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C22 2.5 42 6.5 62 4.5S100 2.5 118 5' fill='none' stroke='%23d79ad0' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
-}
-.accent-warm { color: var(--secondary); font-style: italic; }
+/* Accent = colour only. The old italic + hand-drawn swoosh read as
+   template-y, so it's gone everywhere .accent is used. */
+.accent { color: var(--fuchsia); }
+.accent-warm { color: var(--secondary); }
 
 /* ---------- Skip link (contract hook — styled here, markup added by another agent) ---------- */
 /* Parked off-screen until focused, then a floating pill top-left */
@@ -1872,8 +1867,8 @@ h2 {
 .services .section-kicker { color: var(--navy-soft); }
 .decks .section-kicker { color: var(--topaz-ink); }
 .draw .section-kicker { color: var(--fuchsia); }
-.pricing .section-kicker { color: var(--emerald); }
-.contact .section-kicker { color: var(--navy-soft); }
+.pricing .section-kicker { color: var(--navy-soft); }
+.contact .section-kicker { color: var(--fuchsia); }
 
 /* Cards keep a gem-set look on the washes: hairline outline, deeper shadow */
 .section .service-card, .section .price-card, .section .deck-panel,
@@ -1992,54 +1987,141 @@ h2 {
 .nav-links a:not(.btn) { transition: color var(--dur-state) var(--ease-state), transform var(--dur-state) var(--ease-hover); }
 .nav-links a:not(.btn):active { transform: scale(0.94); }
 
-/* ---------- Home link grid (index only) ---------- */
-.section.home-links { background: var(--wash-amethyst); }
-.home-links-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.2rem;
-  margin-top: 2.4rem;
+
+/* ---------- Testimonial stack (home page) ---------- */
+.t-stack {
+  position: relative;
+  max-width: 680px;
+  min-height: 280px;
+  margin: 2.8rem auto 0;
 }
-.home-card {
+.t-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2rem 2.2rem;
   background: var(--surface-lowest);
   border: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   border-radius: var(--radius-lg);
-  padding: 1.4rem 1.3rem;
   box-shadow: var(--shadow-ambient);
-  transition: transform var(--dur-hover) var(--ease-hover),
-              box-shadow var(--dur-hover) var(--ease-hover);
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.5s ease;
 }
-.home-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-.home-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--on-surface); }
-.home-card p { color: var(--on-surface-variant); font-size: 0.95rem; flex: 1; }
-.home-arrow { color: var(--primary); font-weight: 700; transition: transform var(--dur-hover) var(--ease-hover); }
-.home-card:hover .home-arrow { transform: translateX(4px); }
-@media (max-width: 900px) { .home-links-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .home-links-grid { grid-template-columns: 1fr; } }
+.t-card p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.55;
+  color: var(--on-surface);
+}
+.t-card footer { color: var(--on-surface-variant); font-size: 0.95rem; }
+.t-card footer span { color: var(--primary); font-weight: 600; }
+.t-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 1.8rem;
+}
+.t-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  background: var(--surface-lowest);
+  color: var(--primary);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-hover),
+              color var(--dur-hover) var(--ease-hover),
+              transform var(--dur-hover) var(--ease-hover);
+}
+.t-arrow:hover { background: var(--primary); color: var(--on-primary); transform: scale(1.06); }
+.t-dots { display: flex; gap: 0.55rem; }
+.t-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-surface) 25%, transparent);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-hover), background 0.25s var(--ease-hover);
+}
+.t-dot.on { background: var(--primary); transform: scale(1.4); }
+@media (prefers-reduced-motion: reduce) {
+  .t-card { transition: none; }
+}
 
-/* Home-card refinement: the anchor wraps the whole card, so kill the
-   inherited link underline and give each card a jewel accent bar */
-.home-card {
-  position: relative;
-  overflow: hidden;
-  text-decoration: none;
-}
-.home-card, .home-card h3, .home-card p, .home-card span { text-decoration: none; }
-.home-card::before {
-  content: "";
+/* ---------- Card pull: cinematic sequence ---------- */
+.draw { position: relative; overflow: hidden; }
+
+/* ambient face-down cards drifting behind the content */
+.draw-bg { position: absolute; inset: 0; pointer-events: none; }
+.draw-bg span {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--card-jewel, var(--primary));
+  width: 88px;
+  aspect-ratio: 5 / 8;
+  background: url("images/oracle-card-back.webp") center / cover no-repeat;
+  border-radius: 10px;
+  opacity: 0.1;
+  filter: blur(1.5px) saturate(0.7);
+  box-shadow: 0 10px 26px rgba(29, 39, 64, 0.16);
+  transform: rotate(var(--r, 0deg));
+  animation: card-drift 13s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
 }
-.home-card:nth-child(1) { --card-jewel: var(--primary); }
-.home-card:nth-child(2) { --card-jewel: var(--gold); }
-.home-card:nth-child(3) { --card-jewel: var(--emerald); }
-.home-card:nth-child(4) { --card-jewel: var(--navy); }
-[data-theme="dark"] .home-card:nth-child(4) { --card-jewel: #93a0c4; }
-.home-card h3 { transition: color var(--dur-hover) var(--ease-hover); }
-.home-card:hover h3 { color: var(--primary); }
-.home-arrow { font-size: 1.15rem; line-height: 1; }
+.draw-bg span:nth-child(1)  { top: 6%;  left: 4%;  --r: -14deg; --d: 0s; }
+.draw-bg span:nth-child(2)  { top: 18%; left: 12%; --r: 9deg;  --d: -3s; width: 70px; }
+.draw-bg span:nth-child(3)  { top: 64%; left: 6%;  --r: 18deg; --d: -6s; }
+.draw-bg span:nth-child(4)  { top: 78%; left: 16%; --r: -8deg; --d: -9s; width: 64px; }
+.draw-bg span:nth-child(5)  { top: 10%; right: 5%; --r: 12deg; --d: -2s; }
+.draw-bg span:nth-child(6)  { top: 30%; right: 11%; --r: -16deg; --d: -5s; width: 72px; }
+.draw-bg span:nth-child(7)  { top: 70%; right: 7%; --r: 6deg;  --d: -8s; }
+.draw-bg span:nth-child(8)  { top: 84%; right: 17%; --r: -12deg; --d: -11s; width: 66px; }
+.draw-bg span:nth-child(9)  { top: 44%; left: 2%;  --r: 22deg; --d: -4s; width: 58px; }
+.draw-bg span:nth-child(10) { top: 46%; right: 3%; --r: -20deg; --d: -7s; width: 58px; }
+[data-theme="dark"] .draw-bg span { opacity: 0.14; }
+@keyframes card-drift {
+  from { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+  to   { transform: translateY(12px)  rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+
+/* the shuffle layer: swarm cards live here during the deal */
+.draw-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+.sweep-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  aspect-ratio: 5 / 8;
+  background: url("images/oracle-card-back.webp") center / cover no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 20px 44px rgba(29, 39, 64, 0.35);
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.draw-fan.dealing .draw-card { pointer-events: none; opacity: 0; }
+.draw-card.chosen { z-index: 5; }
+.draw-card.chosen .draw-card-inner {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--gold) 65%, transparent),
+    0 18px 40px rgba(29, 39, 64, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-bg span { animation: none; }
+  .draw-sweep { display: none; }
+}
