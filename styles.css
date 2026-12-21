@@ -42,7 +42,7 @@
   --on-primary-container: #cfe5e2;
   --secondary: #14545c;
   --on-secondary: #ffffff;
-  --secondary-container: #dfe9e9;
+  --secondary-container: #dcebe2;
   --on-secondary-container: #14545c;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
@@ -70,7 +70,7 @@
   --inverse-surface: #0e343b;
   --inverse-on-surface: #e9efec;
   --inverse-primary: #62b3ac;
-  --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
+  --featured-tag-ink: #0b2428; /* ink for the tag on an inverse-primary pill (light) */
   --gold: #14545c;
   --olive: #5c6b3c;
 
@@ -114,7 +114,7 @@
   color-scheme: dark;
 
   --primary: #62b3ac;
-  --on-primary: #1c2438;
+  --on-primary: #0b2428;
   --primary-hover: #8fd0d4;
   --primary-container: #1b6670;
   --on-primary-container: #cfe5e2;
@@ -148,7 +148,7 @@
   --inverse-surface: #e9efec;
   --inverse-on-surface: #0e343b;
   --inverse-primary: #62b3ac;
-  --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
+  --featured-tag-ink: #0b2428; /* ink for the tag on an inverse-primary pill (dark) */
   --gold: #62b3ac;
   --olive: #a9b784;
 
@@ -179,11 +179,11 @@
   --wash-indigo: #0f2e33;
   --wash-indigo-dusk: linear-gradient(180deg, #0f343a 0%, #0a262b 100%);
 
-  --glow-quartz: rgba(111, 191, 199, 0.06);
+  --glow-quartz: rgba(98, 179, 172, 0.06);
   --glow-blush: rgba(98, 179, 172, 0.05);
   --glow-rose: rgba(98, 179, 172, 0.08);
-  --glow-amethyst: rgba(20, 84, 92, 0.16);
-  --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #123a3e 55%, #1c2a22 100%);
+  --glow-amethyst: rgba(14, 107, 82, 0.18);
+  --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #0e3a2e 55%, #16281f 100%);
 
   --shadow-ambient: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 24px 56px -16px rgba(0, 0, 0, 0.6);
@@ -307,8 +307,8 @@ h2 {
 
 /* Accent = colour only. The old italic + hand-drawn swoosh read as
    template-y, so it's gone everywhere .accent is used. */
-.accent { color: var(--secondary); }
-.accent-warm { color: var(--secondary); }
+.accent { color: inherit; }
+.accent-warm { color: inherit; }
 
 /* ---------- Skip link (contract hook — styled here, markup added by another agent) ---------- */
 /* Parked off-screen until focused, then a floating pill top-left */
@@ -802,12 +802,30 @@ h2 {
   line-height: 1;
 }
 
+.statement-visual {
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  padding: 14px;
+  border-radius: 4px;
+  box-shadow: var(--shadow-ambient);
+  position: relative;
+}
+
+.statement-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(13px, 13px);
+  border: 1px solid var(--outline-variant);
+  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  z-index: -1;
+}
+
 .statement-visual img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 26px 12px 22px 14px / 14px 22px 12px 26px;
-  box-shadow: var(--shadow-ambient);
+  border-radius: 2px;
 }
 
 /* ---------- About ---------- */
@@ -952,7 +970,6 @@ h2 {
 }
 
 .service-card:hover {
-  transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
   box-shadow: var(--shadow-lift);
 }
@@ -992,7 +1009,7 @@ h2 {
   object-fit: cover;
   transition: transform var(--dur-hover) var(--ease-hover);
 }
-.service-card:hover .service-media img { transform: scale(1.04); }
+
 
 .service-card h3 {
   font-size: 1.45rem; /* headline-md / title-lg */
@@ -1032,11 +1049,7 @@ h2 {
   align-items: center;
   gap: 0.4rem;
 }
-.service-link::after {
-  content: "→";
-  transition: transform var(--dur-state) var(--ease-state);
-}
-.service-link:hover::after { transform: translateX(4px); }
+
 
 /* ---------- Process ---------- */
 .process-grid {
@@ -1445,8 +1458,8 @@ h2 {
 #deckLibrary > .deck-panel.reveal.visible:nth-child(3) { animation-delay: 160ms; }
 
 @keyframes reveal-in {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* ---------- Card pull ---------- */
@@ -1456,10 +1469,11 @@ h2 {
 .draw-label {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--secondary);
   margin-bottom: 0.7rem;
 }
@@ -1871,16 +1885,16 @@ h2 {
 }
 /* ---------- Section palettes — jewel washes per band ---------- */
 /* Light mode bands the quartz together; dark mode deepens them. */
-.statement { background: var(--wash-quartz); }
-.section.about { background: var(--wash-blush); }
-.section.services { background: var(--wash-indigo); }
-.section.decks { background: var(--wash-topaz); }
+.statement { background: linear-gradient(180deg, var(--background) 0%, var(--wash-quartz) 16%, var(--wash-quartz) 84%, var(--background) 100%); }
+.section.about { background: linear-gradient(180deg, var(--background) 0%, var(--wash-blush) 16%, var(--wash-blush) 84%, var(--background) 100%); }
+.section.services { background: linear-gradient(180deg, var(--background) 0%, var(--wash-indigo) 16%, var(--wash-indigo) 84%, var(--background) 100%); }
+.section.decks { background: linear-gradient(180deg, var(--background) 0%, var(--wash-topaz) 16%, var(--wash-topaz) 84%, var(--background) 100%); }
 .section.draw { background: var(--wash-dusk); }
-.section.process { background: var(--wash-quartz); }
-.section.pricing { background: var(--wash-emerald); }
-.section.testimonials { background: var(--wash-rose); }
-.section.faq { background: var(--wash-amethyst); }
-.section.contact { background: var(--wash-indigo-dusk); }
+.section.process { background: linear-gradient(180deg, var(--background) 0%, var(--wash-quartz) 16%, var(--wash-quartz) 84%, var(--background) 100%); }
+.section.pricing { background: linear-gradient(180deg, var(--background) 0%, var(--wash-emerald) 16%, var(--wash-emerald) 84%, var(--background) 100%); }
+.section.testimonials { background: linear-gradient(180deg, var(--background) 0%, var(--wash-rose) 16%, var(--wash-rose) 84%, var(--background) 100%); }
+.section.faq { background: linear-gradient(180deg, var(--background) 0%, var(--wash-amethyst) 16%, var(--wash-amethyst) 84%, var(--background) 100%); }
+.section.contact { background: linear-gradient(180deg, var(--background) 0%, var(--wash-indigo-dusk) 16%, var(--wash-indigo-dusk) 84%, var(--background) 100%); }
 
 /* Kicker jewels follow the band they sit on */
 .about .section-kicker { color: var(--secondary); }
@@ -2132,7 +2146,7 @@ h2 {
 }
 .draw .section-kicker { color: #62b3ac; }
 .draw h2 { color: #f4f2ea; }
-.draw .accent { color: #62b3ac; }
+
 .draw-intro { color: #b6bdcd; }
 .draw-label { color: #62b3ac; }
 .draw-intention-row input {
@@ -2142,7 +2156,7 @@ h2 {
 }
 .draw-intention-row input::placeholder { color: #76809a; }
 .draw-intention-row input:focus { border-color: #62b3ac; outline: none; }
-.draw .btn-primary { background: #62b3ac; color: #1c2438; }
+.draw .btn-primary { background: #62b3ac; color: #0b2428; }
 .draw .btn-primary:hover { background: #8fd0d4; }
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
@@ -2220,3 +2234,101 @@ body::after {
   mix-blend-mode: overlay;
   opacity: 0.16;
 }
+
+/* ---------- Draw page: the table, not the poster ---------- */
+.draw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .draw-grid { grid-template-columns: 1fr; }
+}
+
+.draw h2 {
+  font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+  max-width: 15ch;
+  margin-bottom: 1.4rem;
+}
+
+.draw .draw-intro {
+  max-width: 46ch;
+  margin-bottom: 2.2rem;
+}
+
+.draw-intention-row input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(155, 190, 185, 0.45);
+  border-radius: 0;
+  color: #e8eaf0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  padding: 0.5rem 0.2rem;
+}
+
+.draw-intention-row input::placeholder { color: #7c8f8a; }
+.draw-intention-row input:focus { border-color: #62b3ac; outline: none; }
+
+.draw-btn {
+  background: transparent;
+  border: 1px solid #62b3ac;
+  color: #62b3ac;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.draw-btn:hover { background: rgba(98, 179, 172, 0.12); }
+
+.draw-credit {
+  margin-top: 1.8rem;
+  max-width: 42ch;
+  color: #8fa39e;
+}
+
+.draw-stage { position: relative; }
+
+.draw-stage .draw-fan { margin-bottom: 2.4rem; gap: 0.7rem; }
+.draw-stage .draw-card { width: 88px; height: 136px; }
+
+.draw-deck-stand {
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+  background: radial-gradient(62% 55% at 50% 46%, rgba(98, 179, 172, 0.10), transparent 72%);
+}
+
+.draw-deck-stand > div,
+.draw-deck-stand { position: relative; }
+
+.draw-deck-stand img {
+  display: block;
+  width: min(280px, 62%);
+  transform: rotate(-4deg);
+  border: 8px solid #ece7d8;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.draw-card .draw-face-back {
+  background: #ece7d8;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+.draw-card .draw-face-back img { border-radius: 3px; }
+
+.draw-deck-stand::before {
+  content: "";
+  position: absolute;
+  inset: 12% 20%;
+  transform: translate(13px, 13px) rotate(-4deg);
+  border: 1px solid rgba(98, 179, 172, 0.35);
+  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  z-index: 0;
+}
+
+.draw-fan:not([hidden]) ~ .draw-deck-stand { display: none; }

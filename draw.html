@@ -56,32 +56,36 @@
   <main id="main" tabindex="-1">
   <!-- ================= CARD PULL ================= -->
   <section class="section draw" id="draw">
-    <div class="draw-bg" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="container">
-      <p class="section-kicker center reveal">A free draw</p>
-      <h2 class="center reveal">Two cards for <span class="accent">where you are</span></h2>
-      <p class="draw-intro center reveal">
-        However your day is — bright or heavy — this is a quiet place to
-        pause. Set an intention, choose two cards from the fan, and read what
-        comes back for you. The pull draws at random from The Angel Guide
-        Oracle — Kyle Gray&rsquo;s deck of guardian-angel messages.
-        When you&rsquo;re ready for the full picture, that&rsquo;s what sessions are for.
-      </p>
+    <div class="container draw-grid">
+      <div class="draw-copy">
+        <h2 class="reveal">Two cards for where you are</h2>
+        <p class="draw-intro reveal">
+          However your day is — bright or heavy — this is a quiet place to
+          pause. Set an intention, choose two cards from the fan, and read what
+          comes back for you.
+        </p>
 
-      <div class="draw-intention reveal">
-        <label class="draw-label" for="intentionInput">Your intention — a name, a question, a word</label>
-        <div class="draw-intention-row">
-          <input type="text" id="intentionInput" maxlength="200" placeholder="Set your intention…" />
-          <button type="button" class="btn btn-primary" id="drawStart">Deal my cards</button>
+        <div class="draw-intention reveal">
+          <label class="draw-label" for="intentionInput">Your intention — a name, a question, a word</label>
+          <div class="draw-intention-row">
+            <input type="text" id="intentionInput" maxlength="200" placeholder="Set your intention…" />
+            <button type="button" class="btn draw-btn" id="drawStart">Deal my cards</button>
+          </div>
         </div>
+
+        <p class="hand-note draw-credit reveal">
+          The Angel Guide Oracle — Kyle Gray&rsquo;s deck of guardian-angel
+          messages. Sessions are for the full picture.
+        </p>
       </div>
 
-      <div class="draw-fan reveal" id="drawFan" hidden aria-label="Face-down cards — choose two"></div>
-
-      <div class="draw-result" id="drawResult" hidden aria-live="polite"></div>
+      <div class="draw-stage">
+        <div class="draw-fan reveal" id="drawFan" hidden aria-label="Face-down cards — choose two"></div>
+        <div class="draw-deck-stand" aria-hidden="true">
+          <img src="images/oracle-card-back.webp" alt="" width="800" height="1000" />
+        </div>
+        <div class="draw-result" id="drawResult" hidden aria-live="polite"></div>
+      </div>
     </div>
   </section>
   </main>
@@ -91,7 +95,7 @@
       <div class="footer-brand">
         <span class="brand-mark">☾</span> Lydia Hurlbut
       </div>
-      <p class="footer-tag"><em>Intuitive Clarity • Reiki Healing • Oracle Readings</em></p>
+      <p class="footer-tag"><em>Oracle readings, Reiki healing, and intuitive clarity.</em></p>
       <p class="hand-note footer-sign">with intention, Lydia</p>
       <nav class="footer-links">
         <a href="services.html">Services</a>
