@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Lydia Space Hurlbut</title>
+  <meta name="description" content="Oracle card readings, spiritual clairvoyance and Reiki energy healing — in person or remote." />
+  <meta property="og:title" content="LYDIA — Oracle Readings, Reiki Healing &amp; Intuitive Clarity" />
+  <meta property="og:description" content="Clarity when you&rsquo;re too close to see it. Oracle readings and Reiki healing for body, emotions, mind, and spirit." />
+  <meta property="og:type" content="website" />
+  <script>
+    // Lumina Quartz theme — apply before first paint (no flash).
+    // Saved choice wins; otherwise follow the OS preference; light is the default.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("lydia-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">☾</span>
+        <span class="brand-name">LYDIA</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="services.html" class="is-active" aria-current="page">Services</a>
+        <a href="decks.html">Decks</a>
+        <a href="draw.html">Card pull</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="faq.html">FAQ</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn btn-small btn-primary">Book a session</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+        <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+  <!-- ================= SERVICES ================= -->
+  <section class="section services" id="services">
+    <div class="container">
+      <p class="section-kicker center reveal">What I Offer</p>
+      <h2 class="center reveal">Three paths to <span class="accent">your clarity</span></h2>
+
+      <div class="service-grid">
+        <article class="service-card reveal">
+          <div class="service-media">
+            <img src="images/oracle-card-back.webp" alt="Oracle card back: rose gold crystal facets over deep amethyst with a luminous quartz point at the center" width="800" height="1000" loading="lazy" />
+          </div>
+          <h3>Oracle Card Readings</h3>
+          <p>
+            Intuitive guidance drawn from oracle decks that speak to your exact
+            moment. Bring your questions — love, career, purpose, decisions —
+            and leave with clear, actionable insight.
+          </p>
+          <ul class="service-list">
+            <li>Deep-dive single-question reads</li>
+            <li>Spreads for life path &amp; direction</li>
+            <li>Recorded summary available</li>
+          </ul>
+          <a href="contact.html" class="service-link">Book this</a>
+        </article>
+
+        <article class="service-card featured reveal">
+          <div class="featured-tag">Most Requested</div>
+          <div class="service-media">
+            <img src="images/service-clairvoyance.webp" alt="A clear quartz point standing on ivory linen with a soft violet amethyst glow behind it" width="1100" height="825" loading="lazy" />
+          </div>
+          <h3>Spiritual Clairvoyance</h3>
+          <p>
+            Clear inner seeing. I channel messages and imagery about the people,
+            places, and chapters around you — including loved ones who have
+            crossed over — with compassion and zero performance.
+          </p>
+          <ul class="service-list">
+            <li>Messages from guides &amp; loved ones</li>
+            <li>Insight into relationships &amp; blocks</li>
+            <li>In-person or remote</li>
+          </ul>
+          <a href="contact.html" class="service-link">Book this</a>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-media">
+            <img src="images/service-reiki.webp" alt="Rose quartz stones and a selenite wand on soft ivory linen in warm rose-gold light" width="1100" height="825" loading="lazy" />
+          </div>
+          <h3>Reiki Energy Healing</h3>
+          <p>
+            Gentle, hands-on (or distance) Reiki that releases stuck energy,
+            calms the nervous system, and restores your natural balance. Deep
+            rest for your body, mind, and spirit.
+          </p>
+          <ul class="service-list">
+            <li>Full-body energy balancing</li>
+            <li>Energy restored after illness &amp; treatment</li>
+            <li>Grief, stress &amp; burnout recovery</li>
+            <li>Distance Reiki for anywhere</li>
+            <li>Opens with a card pull for the day</li>
+          </ul>
+          <a href="contact.html" class="service-link">Book this</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">☾</span> LYDIA
+      </div>
+      <p class="footer-tag"><em>Intuitive Clarity • Reiki Healing • Oracle Readings</em></p>
+      <p class="hand-note footer-sign">with intention, Lydia</p>
+      <nav class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="decks.html">Decks</a>
+        <a href="draw.html">Card pull</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Book</a>
+        <a href="about.html">About</a>
+      </nav>
+      <p class="footer-fine">© <span id="year"></span> Lydia Space Hurlbut. All rights reserved. Readings are for entertainment &amp; guidance and are not a substitute for professional advice.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

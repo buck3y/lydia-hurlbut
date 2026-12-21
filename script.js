@@ -27,37 +27,16 @@ links.querySelectorAll("a").forEach((a) =>
   })
 );
 
-// Scroll-spy: toggle .is-active on the nav link for the section in view
-(function scrollSpy() {
-  const navLinks = document.getElementById("navLinks");
-  if (!navLinks) return;
-  const sectionIds = ["about", "services", "decks", "draw", "pricing", "testimonials", "faq", "contact"];
-  const sections = sectionIds
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  if (!sections.length) return;
-  const linkById = {};
-  navLinks.querySelectorAll('a[href^="#"]').forEach((a) => {
-    const id = a.getAttribute("href").slice(1);
-    if (id) linkById[id] = a;
+// Per-page active nav: the site is multi-page, so "current" is the file we're on
+(function activeNav() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-links a[href]").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (/^[a-z-]+\.html$/.test(href) && href === page) {
+      a.classList.add("is-active");
+      a.setAttribute("aria-current", "page");
+    }
   });
-  const inView = new Set();
-  // The observer band is the middle ~10% of the viewport, so a section is
-  // active while it spans the viewport middle; nothing is active in gaps.
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) inView.add(entry.target.id);
-        else inView.delete(entry.target.id);
-      });
-      const active = sections.find((el) => inView.has(el.id));
-      Object.keys(linkById).forEach((id) =>
-        linkById[id].classList.toggle("is-active", id === (active && active.id))
-      );
-    },
-    { rootMargin: "-45% 0px -45% 0px" }
-  );
-  sections.forEach((el) => spy.observe(el));
 })();
 
 // Lumina Quartz light/dark theme toggle (initial theme is applied in <head>)
@@ -122,18 +101,44 @@ counters.forEach((el) => countIo.observe(el));
 const form = document.getElementById("bookingForm");
 const note = document.getElementById("formNote");
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const name = form.name.value.trim().split(" ")[0] || "friend";
+    note.textContent = `Thank you, ${name}. Your request has been noted — Lydia will reply within 24–48 hours.`;
+    form.reset();
+  });
+}
+
+// Pre-fill from the free card pull: draw.html hands over via query params
+(function prefillFromPull() {
+  if (!form) return;
+  const p = new URLSearchParams(location.search);
+  const cards = p.get("cards");
+  const intention = p.get("intention");
+  if (!cards && !intention) return;
+  const services = {
+    oracle: "Oracle Card Reading",
+    deep: "Deep Dive Session (combo)",
+    reiki: "Reiki Energy Healing",
+  };
+  const svc = services[p.get("service")];
+  const select = document.getElementById("service");
+  if (svc && select) select.value = svc;
+  const msg = document.getElementById("message");
+  if (msg) {
+    msg.value =
+      `From the free card pull I drew ${cards || "my two cards"}` +
+      (intention ? ` while holding the intention “${intention}”` : "") +
+      `. I’d like to talk about what they mean for me.`;
   }
-
-  const name = form.name.value.trim().split(" ")[0] || "friend";
-  note.textContent = `Thank you, ${name}. Your request has been noted — Lydia will reply within 24–48 hours.`;
-  form.reset();
-});
+})();
 
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -189,8 +194,11 @@ const drawStartBtn = document.getElementById("drawStart");
 const intentionInput = document.getElementById("intentionInput");
 
 // The pull deals from The Angel Guide Oracle — the deck whose
-// card faces & titles are shown with the rights-holder's permission
-const PULL_DECK = window.LYDIA_CARDS.find((deck) => deck.id === "angels");
+// card faces & titles are shown with the rights-holder's permission.
+// Guarded: cards.js only loads on draw.html.
+const PULL_DECK =
+  (window.LYDIA_CARDS || []).find((deck) => deck.id === "angels") ||
+  { cards: [] };
 const allCards = PULL_DECK.cards.map((card) => ({ ...card, deck: PULL_DECK }));
 
 let hand = [];
@@ -273,7 +281,7 @@ function showReading() {
     ${readCardHtml(b)}
     <p class="draw-tie">${tieText(a, b, intention)}</p>
     <div class="draw-actions">
-      <a href="#contact" class="btn btn-primary" id="drawToBooking">Bring these into a session</a>
+      <a href="contact.html" class="btn btn-primary" id="drawToBooking">Bring these into a session</a>
       <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
     </div>`;
   drawResult.hidden = false;
@@ -283,20 +291,25 @@ function showReading() {
   if (firstHeading) firstHeading.focus({ preventScroll: true });
   drawResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  document.getElementById("drawToBooking").addEventListener("click", () => {
-    const msg = document.getElementById("message");
-    msg.value =
-      `I drew ${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name}) in the card pull` +
-      (intention ? ` while setting the intention “${intention}”` : "") +
-      `. I’d like to talk about what they mean for me.`;
+  // Hand the two cards over to the booking page via query params
+  document.getElementById("drawToBooking").addEventListener("click", (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams({
+      service: "oracle",
+      cards: `${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name})`,
+      intention: intention,
+    });
+    location.href = "contact.html?" + params.toString();
   });
   document.getElementById("drawAgain").addEventListener("click", dealHand);
 }
 
-drawStartBtn.addEventListener("click", () => {
-  dealHand();
-  drawFan.scrollIntoView({ behavior: "smooth", block: "center" });
-});
+if (drawStartBtn) {
+  drawStartBtn.addEventListener("click", () => {
+    dealHand();
+    drawFan.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
 
 /* ---------- Deck library ---------- */
 (function renderDeckLibrary() {
@@ -375,7 +388,7 @@ drawStartBtn.addEventListener("click", () => {
           <p class="deck-break-meaning">${esc(card.meaning)}</p>
           <p class="deck-break-life"><span>where this meets you</span>${esc(card.life)}</p>
           <div class="draw-actions">
-            <a class="btn btn-invert" href="#contact">Bring this card into a session</a>
+            <a class="btn btn-invert" href="contact.html">Bring this card into a session</a>
             <button class="btn btn-ghost deck-break-close" type="button">Close</button>
           </div>
         </div>
