@@ -17,15 +17,15 @@
   --topaz: #b7862c;
   --emerald: #1f6b4a;
   --tigereye: #96662d;
-  --topaz-ink: #e0955a; /* topaz for small text on pale bands */
+  --topaz-ink: #8a6712; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
-  --wash-amethyst: #e9ebf0;
-  --wash-quartz: #f1f0ea;
-  --wash-blush: #f0ece1;
-  --wash-rose: #efece3;
-  --wash-topaz: #f2ebd9;
-  --wash-emerald: #e9ece6;
+  --wash-amethyst: #e8e9db;
+  --wash-quartz: #f3efe4;
+  --wash-blush: #f1e9db;
+  --wash-rose: #eee6d6;
+  --wash-topaz: #ece0c6;
+  --wash-emerald: #e4e8da;
   --wash-dusk: linear-gradient(180deg, #e7dcf0 0%, #ddcfe8 100%);
 
   /* Navy — the cool anchor that keeps the purples from pooling */
@@ -40,7 +40,7 @@
   --primary-hover: #2e3f63;
   --primary-container: #2c3a5c;
   --on-primary-container: #dfe6f2;
-  --secondary: #e0955a;
+  --secondary: #9c4a1a;
   --on-secondary: #ffffff;
   --secondary-container: #f3e3bd;
   --on-secondary-container: #5d4514;
@@ -52,26 +52,27 @@
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
-  --background: #f4f2ec;
+  --background: #f5f1e6;
   --on-background: #23283a;
-  --surface: #f4f2ec;
+  --surface: #f5f1e6;
   --surface-dim: #d5d2c6;
   --surface-bright: #fbfaf5;
-  --surface-lowest: #fdfcf8;
-  --surface-low: #eceae1;
-  --surface-container: #e5e2d7;
-  --surface-high: #dcd8ca;
-  --surface-highest: #d2cec0;
+  --surface-lowest: #fbf8ef;
+  --surface-low: #edeade;
+  --surface-container: #e7e2d2;
+  --surface-high: #ded8c6;
+  --surface-highest: #d5cfba;
   --on-surface: #23283a;
-  --surface-variant: #ddd9cb;
-  --on-surface-variant: #4c5160;
+  --surface-variant: #ddd7c4;
+  --on-surface-variant: #4e4a3e;
   --outline: #6f7486;
-  --outline-variant: #d5d1c3;
+  --outline-variant: #d8d2c0;
   --inverse-surface: #232c4a;
   --inverse-on-surface: #eef0f4;
   --inverse-primary: #d98b4a;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
-  --gold: #d98b4a;
+  --gold: #9c4a1a;
+  --olive: #55603a;
 
   /* Aura glows (hero + decorative washes) */
   --glow-quartz: rgba(232, 236, 244, 0.85);
@@ -117,7 +118,7 @@
   --primary-hover: #e2a066;
   --primary-container: #3c4a68;
   --on-primary-container: #e3c1fb;
-  --secondary: #e0bc66;
+  --secondary: #e0955a;
   --on-secondary: #241a06;
   --secondary-container: #4a3a17;
   --on-secondary-container: #e8cf8f;
@@ -149,6 +150,7 @@
   --inverse-primary: #3c4a68;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
   --gold: #d98b4a;
+  --olive: #a9b784;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
      dark surface, .deck-credit inherits it, and .deck-by (--secondary #f6b7ae)
@@ -160,15 +162,15 @@
   --topaz: #e2c06d;
   --emerald: #8cc9a8;
   --tigereye: #d2a260;
-  --topaz-ink: #e2c06d;
+  --topaz-ink: #e0955a;
 
   /* Section washes — dark: deep mineral bands */
-  --wash-amethyst: #171a26;
+  --wash-amethyst: #161a12;
   --wash-quartz: #141722;
-  --wash-blush: #191b24;
-  --wash-rose: #181a23;
+  --wash-blush: #1c1712;
+  --wash-rose: #1b1610;
   --wash-topaz: #1c1a14;
-  --wash-emerald: #141a18;
+  --wash-emerald: #141a12;
   --wash-dusk: linear-gradient(180deg, #1a2030 0%, #151a26 100%);
 
   /* Navy — dark: deep indigo anchor */
@@ -762,7 +764,7 @@ h2 {
 
 .marquee-track i {
   font-style: normal;
-  color: var(--gold);
+  color: var(--olive);
   font-size: 0.8rem;
 }
 
@@ -904,7 +906,7 @@ h2 {
 
 .about-points { list-style: none; margin: 1.6rem 0 2.2rem; display: grid; gap: 0.7rem; }
 .about-points li { display: flex; gap: 0.8rem; align-items: baseline; color: var(--on-surface); }
-.about-points li span { color: var(--gold); }
+.about-points li span { color: var(--olive); }
 
 /* ---------- Services ---------- */
 .service-grid {
@@ -1861,10 +1863,10 @@ h2 {
 
 /* Kicker jewels follow the band they sit on */
 .about .section-kicker { color: var(--secondary); }
-.services .section-kicker { color: var(--navy-soft); }
+.services .section-kicker { color: var(--olive); }
 .decks .section-kicker { color: var(--topaz-ink); }
 .draw .section-kicker { color: var(--topaz-ink); }
-.pricing .section-kicker { color: var(--navy-soft); }
+.pricing .section-kicker { color: var(--olive); }
 .contact .section-kicker { color: var(--topaz-ink); }
 
 /* Cards keep a gem-set look on the washes: hairline outline, deeper shadow */
@@ -2138,6 +2140,7 @@ p { text-wrap: pretty; }
 .section.pricing .section-kicker,
 .section.faq .section-kicker,
 .section.decks .section-kicker { text-align: left; }
+.section.faq .section-kicker { color: var(--olive); }
 .section.pricing h2,
 .section.faq h2,
 .section.decks h2 { text-align: left; }
