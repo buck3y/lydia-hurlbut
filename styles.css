@@ -2065,14 +2065,19 @@ h2 {
   position: absolute;
   width: 88px;
   aspect-ratio: 5 / 8;
-  background: url("images/oracle-card-back.webp") center / cover no-repeat;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(217, 139, 74, 0.28);
   border-radius: 10px;
-  opacity: 0.1;
-  filter: blur(1.5px) saturate(0.7);
-  box-shadow: 0 10px 26px rgba(29, 39, 64, 0.16);
+  display: grid;
+  place-items: center;
   transform: rotate(var(--r, 0deg));
   animation: card-drift 13s ease-in-out infinite alternate;
   animation-delay: var(--d, 0s);
+}
+.draw-bg span::after {
+  content: "\263E";
+  font-size: 1.5rem;
+  color: rgba(217, 139, 74, 0.32);
 }
 .draw-bg span:nth-child(1)  { top: 6%;  left: 4%;  --r: -14deg; --d: 0s; }
 .draw-bg span:nth-child(2)  { top: 18%; left: 12%; --r: 9deg;  --d: -3s; width: 70px; }
@@ -2084,7 +2089,6 @@ h2 {
 .draw-bg span:nth-child(8)  { top: 84%; right: 17%; --r: -12deg; --d: -11s; width: 66px; }
 .draw-bg span:nth-child(9)  { top: 44%; left: 2%;  --r: 22deg; --d: -4s; width: 58px; }
 .draw-bg span:nth-child(10) { top: 46%; right: 3%; --r: -20deg; --d: -7s; width: 58px; }
-[data-theme="dark"] .draw-bg span { opacity: 0.14; }
 @keyframes card-drift {
   from { transform: translateY(-10px) rotate(var(--r, 0deg)); }
   to   { transform: translateY(12px)  rotate(calc(var(--r, 0deg) + 5deg)); }
@@ -2127,8 +2131,6 @@ h2 {
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
 .draw-again:hover { color: #d98b4a; }
-.draw-bg span { opacity: 0.16; }
-.draw-bg span { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
 
 /* ---------- Editorial type pass ---------- */
 /* Optical tighten for the display face; headings balance their wraps */
