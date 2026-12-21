@@ -10,3 +10,6 @@ Thumbs.db
 # Local preview / tooling
 .playwright-mcp/
 node_modules/
+
+# Stitch source export archive (design system md is committed instead)
+stitch_crystal_oracle_sanctuary.zip

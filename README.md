@@ -1,7 +1,9 @@
 # Lydia Hurlbut — Website
 
 Professional single-page site for oracle card readings, spiritual clairvoyance, and Reiki energy healing.
-Bold & contemporary dark theme with violet → pink → gold gradients.
+Built on the **Lumina Quartz** design system (Google Stitch export, kept in `stitch-export/`):
+milky quartz surfaces, deep amethyst, rose gold accents — Crimson Pro + Commissioner type,
+light/dark themes that follow the OS with a manual toggle.
 
 ## Files
 
