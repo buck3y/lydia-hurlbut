@@ -40,10 +40,10 @@
   --primary-hover: #1b6670;
   --primary-container: #14545c;
   --on-primary-container: #cfe5e2;
-  --secondary: #c05a2e;
+  --secondary: #8f6b1a;
   --on-secondary: #ffffff;
-  --secondary-container: #f4d9c4;
-  --on-secondary-container: #6e3418;
+  --secondary-container: #f0e3bd;
+  --on-secondary-container: #5d4514;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
   --tertiary-container: #2c7a58;
@@ -69,7 +69,7 @@
   --outline-variant: #d3cec0;
   --inverse-surface: #0e343b;
   --inverse-on-surface: #e9efec;
-  --inverse-primary: #e08a5e;
+  --inverse-primary: #d9a441;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
   --gold: #a9762f;
   --olive: #5c6b3c;
@@ -77,7 +77,7 @@
   /* Aura glows (hero + decorative washes) */
   --glow-quartz: rgba(214, 232, 228, 0.8);
   --glow-blush: rgba(240, 231, 214, 0.8);
-  --glow-rose: rgba(192, 90, 46, 0.12);
+  --glow-rose: rgba(169, 118, 47, 0.12);
   --glow-amethyst: rgba(20, 84, 92, 0.1);
   --portrait-wash: linear-gradient(155deg, #f1efe6 0%, #dfeae7 55%, #efe7d8 100%);
 
@@ -113,12 +113,12 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #e08a5e;
+  --primary: #d9a441;
   --on-primary: #1c2438;
-  --primary-hover: #eba070;
+  --primary-hover: #e6b558;
   --primary-container: #1b6670;
   --on-primary-container: #cfe5e2;
-  --secondary: #e0955a;
+  --secondary: #d9a441;
   --on-secondary: #241a06;
   --secondary-container: #4a3a17;
   --on-secondary-container: #e8cf8f;
@@ -147,9 +147,9 @@
   --outline-variant: #24494d;
   --inverse-surface: #e9efec;
   --inverse-on-surface: #0e343b;
-  --inverse-primary: #d97e4e;
+  --inverse-primary: #d9a441;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
-  --gold: #e08a5e;
+  --gold: #d9a441;
   --olive: #a9b784;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
@@ -162,7 +162,7 @@
   --topaz: #e2c06d;
   --emerald: #8cc9a8;
   --tigereye: #d2a260;
-  --topaz-ink: #e0955a;
+  --topaz-ink: #d9a441;
 
   /* Section washes — dark: deep mineral bands */
   --wash-amethyst: #123135;
@@ -180,8 +180,8 @@
   --wash-indigo-dusk: linear-gradient(180deg, #0f343a 0%, #0a262b 100%);
 
   --glow-quartz: rgba(111, 191, 199, 0.06);
-  --glow-blush: rgba(224, 138, 94, 0.05);
-  --glow-rose: rgba(224, 138, 94, 0.08);
+  --glow-blush: rgba(217, 164, 65, 0.05);
+  --glow-rose: rgba(217, 164, 65, 0.08);
   --glow-amethyst: rgba(20, 84, 92, 0.16);
   --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #123a3e 55%, #1c2a22 100%);
 
@@ -824,7 +824,7 @@ h2 {
   border: 1px solid var(--outline-variant);
   padding: 14px;
   background: var(--surface-lowest);
-  border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
+  border-radius: 4px;
   position: relative;
   box-shadow: var(--shadow-ambient);
   transition: transform var(--dur-hover) var(--ease-hover),
@@ -852,13 +852,13 @@ h2 {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
+  border-radius: 2px;
 }
 
 .portrait-placeholder {
   aspect-ratio: 4 / 5;
   background: var(--portrait-wash);
-  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
+  border-radius: 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2087,7 +2087,7 @@ h2 {
   width: 88px;
   aspect-ratio: 5 / 8;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(217, 139, 74, 0.28);
+  border: 1px solid rgba(217, 164, 65, 0.28);
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -2130,23 +2130,23 @@ h2 {
   background: linear-gradient(180deg, #0f343a 0%, #0b2a2f 100%);
   color: #e8eaf0;
 }
-.draw .section-kicker { color: #e08a5e; }
+.draw .section-kicker { color: #d9a441; }
 .draw h2 { color: #f4f2ea; }
-.draw .accent { color: #e08a5e; }
+.draw .accent { color: #d9a441; }
 .draw-intro { color: #b6bdcd; }
-.draw-label { color: #e08a5e; }
+.draw-label { color: #d9a441; }
 .draw-intention-row input {
   background: #101626;
   border: 1px solid #35405c;
   color: #e8eaf0;
 }
 .draw-intention-row input::placeholder { color: #76809a; }
-.draw-intention-row input:focus { border-color: #e08a5e; outline: none; }
-.draw .btn-primary { background: #e08a5e; color: #1c2438; }
-.draw .btn-primary:hover { background: #eba070; }
+.draw-intention-row input:focus { border-color: #d9a441; outline: none; }
+.draw .btn-primary { background: #d9a441; color: #1c2438; }
+.draw .btn-primary:hover { background: #e6b558; }
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
-.draw-again:hover { color: #e08a5e; }
+.draw-again:hover { color: #d9a441; }
 
 /* ---------- Editorial type pass ---------- */
 /* Optical tighten for the display face; headings balance their wraps */
@@ -2174,7 +2174,7 @@ p { text-wrap: pretty; }
   margin-right: 0.8rem;
 }
 /* the gold mark needs to lift on the navy footer */
-.footer .brand-mark { color: #e08a5e; }
+.footer .brand-mark { color: #d9a441; }
 
 /* hero portrait: same tarot-plate arch as the about frame */
 .hero-visual { position: relative; }
@@ -2187,8 +2187,15 @@ p { text-wrap: pretty; }
   border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
   z-index: -1;
 }
+.hero-visual {
+  border: 1px solid var(--outline-variant);
+  padding: 14px;
+  background: var(--surface-lowest);
+  border-radius: 4px;
+  box-shadow: var(--shadow-ambient);
+}
 .hero-visual img {
-  border-radius: 44% 44% 6px 6px / 24% 24% 6px 6px;
+  border-radius: 2px;
 }
 
 /* ---------- Unified photo grade: every image sits on the same paper ---------- */
