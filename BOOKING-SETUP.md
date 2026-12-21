@@ -1,0 +1,26 @@
+# Free consult booking — setup for Lydia
+
+The card pull ends with a free 20-minute consult request. Each request:
+
+1. holds a 20-minute slot on your Google Calendar (titled `[hold] Free consult — Name`),
+2. adds a row to a **Lydia — Clients** spreadsheet (created automatically on the first request),
+3. emails the requester a confirmation.
+
+## One-time setup (~5 minutes)
+
+1. Go to <https://script.google.com> and create a new project (name it e.g. "Lydia consults").
+2. Delete the placeholder code, paste in the entire contents of `apps-script/Code.gs`, save.
+3. **Deploy > New deployment > Web app**. Set:
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+4. Authorise when prompted (you own the script, so this is your own account).
+5. Copy the `/exec` URL it gives you and send it over — it gets pasted into
+   the site (`script.js`, the `BOOKING_URL` constant) and redeployed.
+
+## Notes
+
+- Requests land as **holds**. Confirm, move or decline them in your calendar like any event.
+- The Clients sheet columns: requested time (UTC), name, email, consult time in your
+  timezone, cards drawn, intention, source, status.
+- Times are interpreted in the visitor's browser timezone and shown to you in Pacific.
+- Until the URL is wired, the site form falls back to a mailto link to your address.

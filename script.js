@@ -403,6 +403,21 @@ function showReading() {
     ${readCardHtml(a)}
     ${readCardHtml(b)}
     <p class="draw-tie">${tieText(a, b, intention)}</p>
+    <div class="draw-booking" id="drawBooking">
+      <h3>Keep this going — a free 20-minute call</h3>
+      <p>Before you commit to a full session, sit with me for twenty minutes.
+      We talk about what came up in the pull and see if we&rsquo;re a good fit.
+      No card, no charge, no obligation.</p>
+      <form id="consultForm" novalidate>
+        <label>Name <input type="text" name="name" required autocomplete="name" /></label>
+        <label>Email <input type="email" name="email" required autocomplete="email" /></label>
+        <label>Preferred time <input type="datetime-local" name="when" required /></label>
+        <input type="hidden" name="cards" value="${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name})" />
+        <input type="hidden" name="intention" value="${intention.replace(/"/g, '&quot;')}" />
+        <button type="submit" class="btn btn-primary">Request my free consult</button>
+        <p class="book-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="draw-actions">
       <a href="contact.html" class="btn btn-primary" id="drawToBooking">Bring these into a session</a>
       <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
@@ -425,6 +440,63 @@ function showReading() {
     location.href = "contact.html?" + params.toString();
   });
   document.getElementById("drawAgain").addEventListener("click", dealHand);
+  wireConsultForm(a, b);
+}
+
+/* ---------- Free consult booking ---------- */
+/* Lydia deploys apps-script/Code.gs under her own Google account and pastes
+   the /exec URL below. Until then the form falls back to email. */
+const BOOKING_URL = "";
+
+function wireConsultForm(a, b) {
+  const form = document.getElementById("consultForm");
+  if (!form) return;
+  const when = form.elements.when;
+  const min = new Date(Date.now() + 60 * 60 * 1000);
+  const pad = (n) => String(n).padStart(2, "0");
+  when.min = `${min.getFullYear()}-${pad(min.getMonth() + 1)}-${pad(min.getDate())}T${pad(min.getHours())}:${pad(min.getMinutes())}`;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = form.querySelector(".book-status");
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !when.value) {
+      status.textContent = "Please add your name, email and a preferred time.";
+      return;
+    }
+    const payload = {
+      name, email,
+      datetime: new Date(when.value).toISOString(),
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      cards: form.elements.cards.value,
+      intention: form.elements.intention.value,
+    };
+    status.textContent = "Sending…";
+    if (!BOOKING_URL) {
+      status.innerHTML =
+        'Online booking isn&rsquo;t switched on yet. Email Lydia directly and she&rsquo;ll hold the slot: <a href="mailto:lydiahurlbut@gmail.com?subject=Free%2020-minute%20consult">lydiahurlbut@gmail.com</a>.';
+      return;
+    }
+    try {
+      const res = await fetch(BOOKING_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "failed");
+      const local = new Date(when.value).toLocaleString([], {
+        weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+      });
+      status.innerHTML =
+        `You&rsquo;re pencilled in for <strong>${local}</strong>. Lydia will confirm by email.`;
+      form.querySelectorAll("input, button").forEach((el) => (el.disabled = true));
+    } catch (err) {
+      status.innerHTML =
+        'Something went wrong sending that. Email Lydia and she&rsquo;ll hold the slot: <a href="mailto:lydiahurlbut@gmail.com?subject=Free%2020-minute%20consult">lydiahurlbut@gmail.com</a>.';
+    }
+  });
 }
 
 if (drawStartBtn) {
