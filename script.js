@@ -176,7 +176,7 @@ function tieText(a, b, intention) {
   const opening = intention
     ? `You came in carrying “${intention}” — and the cards came up ${a.title} and ${b.title}. `
     : `The cards came up ${a.title} and ${b.title}, and they rhyme. `;
-  return `${opening}Both point at the same turning point in your story: ${a.title} asks for honesty, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — a session is where we read it together, in your own words.`;
+  return `${opening}Both point at the same turning point in your story: ${a.title} names what you're carrying, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — and however it lands, you are not walking through it alone. A session is where we read it together, in your own words.`;
 }
 
 function readCardHtml(card) {
