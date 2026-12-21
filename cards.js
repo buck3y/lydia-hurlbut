@@ -24,6 +24,7 @@ window.LYDIA_CARDS = [
     year: 2014,
     count: 44,
     buy: "https://blueangelonline.com/shop/card-decks/oracle-cards/sacred-rebels-oracle/",
+    art: "images/rebels-cover.webp",
     blurb:
       "Fierce, tender permission to live your own life — for everyone done performing for rooms that were never meant to hold them.",
     credit:
@@ -183,6 +184,7 @@ window.LYDIA_CARDS = [
     publisher: "Earth Moon Magick",
     year: null,
     count: 52,
+    art: "images/priestess-cover.webp",
     buy: "https://earthmoonmagick.com/products/priestess-oracle-deck",
     blurb:
       "Divine-feminine intuition and night-wisdom for thresholds, reckonings and returns.",

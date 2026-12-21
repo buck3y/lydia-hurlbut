@@ -138,12 +138,45 @@ form.addEventListener("submit", (e) => {
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// LYDIA brand always returns to the top (the fixed nav can't anchor-scroll)
-document.querySelectorAll('a[href="#top"]').forEach((link) => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+// ---- In-page navigation: eased, interruptible smooth scroll ----
+// Native smooth-scroll feels abrupt when you quick-click through the nav:
+// it can't re-target mid-flight. This eases with cubic in-out and
+// re-targets cleanly if another link is clicked while moving.
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let scrollRaf = null;
+
+function smoothScrollTo(targetY) {
+  if (scrollRaf) cancelAnimationFrame(scrollRaf);
+  if (REDUCED_MOTION) {
+    window.scrollTo(0, targetY);
+    return;
+  }
+  const startY = window.scrollY;
+  const dist = targetY - startY;
+  const dur = Math.min(900, Math.max(420, Math.abs(dist) * 0.55));
+  const t0 = performance.now();
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, startY + dist * ease(p));
+    if (p < 1) scrollRaf = requestAnimationFrame(step);
+    else scrollRaf = null;
+  };
+  scrollRaf = requestAnimationFrame(step);
+}
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  const href = link.getAttribute("href");
+  const id = href.slice(1);
+  // #top (the LYDIA brand) always returns to the very top
+  const target = id === "top" ? null : document.getElementById(id);
+  if (id !== "top" && !target) return;
+  e.preventDefault();
+  const y = id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - 84;
+  smoothScrollTo(y);
+  history.replaceState(null, "", href);
 });
 
 // ---- Card pull ----
