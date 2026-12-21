@@ -17,7 +17,7 @@
   --topaz: #b7862c;
   --emerald: #1f6b4a;
   --tigereye: #96662d;
-  --topaz-ink: #8a6a24; /* topaz for small text on pale bands */
+  --topaz-ink: #1b6670; /* topaz for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
   --wash-amethyst: #e2ebe7;
@@ -40,10 +40,10 @@
   --primary-hover: #1b6670;
   --primary-container: #14545c;
   --on-primary-container: #cfe5e2;
-  --secondary: #8f6b1a;
+  --secondary: #14545c;
   --on-secondary: #ffffff;
-  --secondary-container: #f0e3bd;
-  --on-secondary-container: #5d4514;
+  --secondary-container: #dfe9e9;
+  --on-secondary-container: #14545c;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
   --tertiary-container: #2c7a58;
@@ -69,9 +69,9 @@
   --outline-variant: #d3cec0;
   --inverse-surface: #0e343b;
   --inverse-on-surface: #e9efec;
-  --inverse-primary: #d9a441;
+  --inverse-primary: #62b3ac;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (light) */
-  --gold: #a9762f;
+  --gold: #14545c;
   --olive: #5c6b3c;
 
   /* Aura glows (hero + decorative washes) */
@@ -113,12 +113,12 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #d9a441;
+  --primary: #62b3ac;
   --on-primary: #1c2438;
-  --primary-hover: #e6b558;
+  --primary-hover: #8fd0d4;
   --primary-container: #1b6670;
   --on-primary-container: #cfe5e2;
-  --secondary: #d9a441;
+  --secondary: #62b3ac;
   --on-secondary: #241a06;
   --secondary-container: #4a3a17;
   --on-secondary-container: #e8cf8f;
@@ -147,9 +147,9 @@
   --outline-variant: #24494d;
   --inverse-surface: #e9efec;
   --inverse-on-surface: #0e343b;
-  --inverse-primary: #d9a441;
+  --inverse-primary: #62b3ac;
   --featured-tag-ink: #1c2438; /* ink for the tag on an inverse-primary pill (dark) */
-  --gold: #d9a441;
+  --gold: #62b3ac;
   --olive: #a9b784;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
@@ -162,7 +162,7 @@
   --topaz: #e2c06d;
   --emerald: #8cc9a8;
   --tigereye: #d2a260;
-  --topaz-ink: #d9a441;
+  --topaz-ink: #62b3ac;
 
   /* Section washes — dark: deep mineral bands */
   --wash-amethyst: #123135;
@@ -180,8 +180,8 @@
   --wash-indigo-dusk: linear-gradient(180deg, #0f343a 0%, #0a262b 100%);
 
   --glow-quartz: rgba(111, 191, 199, 0.06);
-  --glow-blush: rgba(217, 164, 65, 0.05);
-  --glow-rose: rgba(217, 164, 65, 0.08);
+  --glow-blush: rgba(98, 179, 172, 0.05);
+  --glow-rose: rgba(98, 179, 172, 0.08);
   --glow-amethyst: rgba(20, 84, 92, 0.16);
   --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #123a3e 55%, #1c2a22 100%);
 
@@ -2087,7 +2087,7 @@ h2 {
   width: 88px;
   aspect-ratio: 5 / 8;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(217, 164, 65, 0.28);
+  border: 1px solid rgba(98, 179, 172, 0.28);
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -2130,23 +2130,23 @@ h2 {
   background: linear-gradient(180deg, #0f343a 0%, #0b2a2f 100%);
   color: #e8eaf0;
 }
-.draw .section-kicker { color: #d9a441; }
+.draw .section-kicker { color: #62b3ac; }
 .draw h2 { color: #f4f2ea; }
-.draw .accent { color: #d9a441; }
+.draw .accent { color: #62b3ac; }
 .draw-intro { color: #b6bdcd; }
-.draw-label { color: #d9a441; }
+.draw-label { color: #62b3ac; }
 .draw-intention-row input {
   background: #101626;
   border: 1px solid #35405c;
   color: #e8eaf0;
 }
 .draw-intention-row input::placeholder { color: #76809a; }
-.draw-intention-row input:focus { border-color: #d9a441; outline: none; }
-.draw .btn-primary { background: #d9a441; color: #1c2438; }
-.draw .btn-primary:hover { background: #e6b558; }
+.draw-intention-row input:focus { border-color: #62b3ac; outline: none; }
+.draw .btn-primary { background: #62b3ac; color: #1c2438; }
+.draw .btn-primary:hover { background: #8fd0d4; }
 .draw-tie { color: #b6bdcd; }
 .draw-again { color: #b6bdcd; border-color: #35405c; }
-.draw-again:hover { color: #d9a441; }
+.draw-again:hover { color: #62b3ac; }
 
 /* ---------- Editorial type pass ---------- */
 /* Optical tighten for the display face; headings balance their wraps */
@@ -2174,7 +2174,7 @@ p { text-wrap: pretty; }
   margin-right: 0.8rem;
 }
 /* the gold mark needs to lift on the navy footer */
-.footer .brand-mark { color: #d9a441; }
+.footer .brand-mark { color: #62b3ac; }
 
 /* hero portrait: same tarot-plate arch as the about frame */
 .hero-visual { position: relative; }
