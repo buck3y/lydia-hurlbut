@@ -38,6 +38,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#draw">Card pull</a>
         <a href="#pricing">Pricing</a>
         <a href="#testimonials">Testimonials</a>
         <a href="#faq">FAQ</a>
@@ -237,6 +238,32 @@
           <a href="#contact" class="service-link">Book this</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= CARD PULL ================= -->
+  <section class="section draw" id="draw">
+    <div class="container">
+      <p class="section-kicker center reveal">A free draw</p>
+      <h2 class="center reveal">Two cards for <span class="accent">where you are</span></h2>
+      <p class="draw-intro center reveal">
+        Set an intention, choose two cards from the fan, and read what comes
+        back for you. The pull draws at random from three decks Lydia works
+        with — Sacred Rebels, Angel Guide &amp; Priestess. When you're ready
+        for the full picture, that's what sessions are for.
+      </p>
+
+      <div class="draw-intention reveal">
+        <label class="draw-label" for="intentionInput">Your intention — a name, a question, a word</label>
+        <div class="draw-intention-row">
+          <input type="text" id="intentionInput" placeholder="Set your intention…" />
+          <button type="button" class="btn btn-primary" id="drawStart">Deal my cards</button>
+        </div>
+      </div>
+
+      <div class="draw-fan reveal" id="drawFan" hidden aria-label="Face-down cards — choose two"></div>
+
+      <div class="draw-result" id="drawResult" hidden aria-live="polite"></div>
     </div>
   </section>
 
@@ -450,6 +477,7 @@
       <nav class="footer-links">
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#draw">Card pull</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Book</a>
@@ -458,6 +486,7 @@
     </div>
   </footer>
 
+  <script src="cards.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

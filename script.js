@@ -104,3 +104,116 @@ form.addEventListener("submit", (e) => {
 
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// ---- Card pull ----
+// Data lives in cards.js (window.LYDIA_CARDS). The fan is dealt at random;
+// the visitor chooses two face-down cards; the reading ties back to their
+// intention and hands off to the booking form.
+const drawFan = document.getElementById("drawFan");
+const drawResult = document.getElementById("drawResult");
+const drawStartBtn = document.getElementById("drawStart");
+const intentionInput = document.getElementById("intentionInput");
+
+const allCards = window.LYDIA_CARDS.flatMap((deck) =>
+  deck.cards.map((card) => ({ ...card, deck }))
+);
+
+let hand = [];
+let picks = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function dealHand() {
+  hand = shuffle(allCards).slice(0, 6);
+  picks = [];
+  drawFan.innerHTML = "";
+  hand.forEach((card, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "draw-card";
+    btn.dataset.deck = card.deck.id;
+    btn.setAttribute(
+      "aria-label",
+      `Face-down card ${i + 1} — choose this card`
+    );
+    btn.innerHTML = `
+      <span class="draw-card-inner">
+        <span class="draw-face draw-face-back">
+          <img src="images/oracle-card-back.webp" alt="" aria-hidden="true" />
+        </span>
+        <span class="draw-face draw-face-front">
+          <span class="mini-deck">${card.deck.name}</span>
+          <span class="mini-title">${card.title}</span>
+        </span>
+      </span>`;
+    btn.addEventListener("click", () => pickCard(i, btn));
+    drawFan.appendChild(btn);
+  });
+  drawFan.hidden = false;
+  drawResult.hidden = true;
+  drawResult.innerHTML = "";
+}
+
+function pickCard(i, btn) {
+  if (picks.includes(i) || picks.length >= 2) return;
+  picks.push(i);
+  btn.classList.add("flipped");
+  btn.disabled = true;
+  if (picks.length === 2) {
+    drawFan.querySelectorAll(".draw-card").forEach((b) => (b.disabled = true));
+    setTimeout(showReading, 700);
+  }
+}
+
+function tieText(a, b, intention) {
+  const opening = intention
+    ? `You came in carrying “${intention}” — and the cards came up ${a.title} and ${b.title}. `
+    : `The cards came up ${a.title} and ${b.title}, and they rhyme. `;
+  return `${opening}Both point at the same turning point in your story: ${a.title} asks for honesty, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — a session is where we read it together, in your own words.`;
+}
+
+function readCardHtml(card) {
+  return `
+    <article class="draw-read" data-deck="${card.deck.id}">
+      <span class="deck-chip">${card.deck.name} · ${card.deck.author}</span>
+      <h3>${card.title}</h3>
+      <p>${card.meaning}</p>
+      <p class="life">${card.life}</p>
+    </article>`;
+}
+
+function showReading() {
+  const [a, b] = picks.map((i) => hand[i]);
+  const intention = intentionInput.value.trim();
+  drawResult.innerHTML = `
+    ${readCardHtml(a)}
+    ${readCardHtml(b)}
+    <p class="draw-tie">${tieText(a, b, intention)}</p>
+    <div class="draw-actions">
+      <a href="#contact" class="btn btn-primary" id="drawToBooking">Bring these into a session</a>
+      <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
+    </div>`;
+  drawResult.hidden = false;
+  drawResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  document.getElementById("drawToBooking").addEventListener("click", () => {
+    const msg = document.getElementById("message");
+    msg.value =
+      `I drew ${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name}) in the card pull` +
+      (intention ? ` while setting the intention “${intention}”` : "") +
+      `. I'd like to talk about what they mean for me.`;
+  });
+  document.getElementById("drawAgain").addEventListener("click", dealHand);
+}
+
+drawStartBtn.addEventListener("click", () => {
+  dealHand();
+  drawFan.scrollIntoView({ behavior: "smooth", block: "center" });
+});

@@ -1195,6 +1195,176 @@ h2 {
 }
 .js .reveal.visible { opacity: 1; transform: none; }
 
+/* ---------- Card pull ---------- */
+.draw-intro { max-width: 56ch; margin: 0 auto 2.6rem; color: var(--on-surface-variant); }
+
+.draw-intention { max-width: 560px; margin: 0 auto 2.8rem; }
+.draw-label {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: 0.6rem;
+  transform: rotate(-0.5deg);
+}
+.draw-intention-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.draw-intention-row input {
+  flex: 1 1 240px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-lowest);
+  color: var(--on-surface);
+}
+
+/* Deck accents — each pull carries its stone's colour */
+[data-deck="rebels"] { --deck: var(--fuchsia); }
+[data-deck="angels"] { --deck: var(--topaz); }
+[data-deck="priestess"] { --deck: var(--emerald); }
+
+.draw-fan {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 2.8rem;
+}
+
+.draw-card {
+  width: 116px;
+  height: 178px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  perspective: 900px;
+  transition: transform var(--dur-hover) var(--ease-hover);
+}
+.draw-card:nth-child(6n+1) { transform: rotate(-3deg); }
+.draw-card:nth-child(6n+2) { transform: rotate(-1.5deg) translateY(-6px); }
+.draw-card:nth-child(6n+3) { transform: rotate(0deg); }
+.draw-card:nth-child(6n+4) { transform: rotate(1.5deg) translateY(-6px); }
+.draw-card:nth-child(6n+5) { transform: rotate(3deg); }
+.draw-card:nth-child(6n)   { transform: rotate(-2deg) translateY(-3px); }
+.draw-card:hover:not(:disabled):not(.flipped) { transform: translateY(-10px); }
+.draw-card:disabled { cursor: default; }
+
+.draw-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-reveal);
+}
+.draw-card.flipped .draw-card-inner { transform: rotateY(180deg); }
+
+.draw-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: var(--shadow-ambient);
+}
+.draw-face img { width: 100%; height: 100%; object-fit: cover; }
+.draw-face-front {
+  transform: rotateY(180deg);
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-top: 3px solid var(--deck, var(--primary));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  text-align: center;
+}
+.mini-deck {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deck, var(--primary));
+}
+.mini-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+
+.draw-result { max-width: 900px; margin: 0 auto; display: grid; gap: 1.4rem; }
+
+.draw-read {
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-top: 3px solid var(--deck, var(--primary));
+  border-radius: var(--radius-xl);
+  padding: 1.9rem 2.1rem;
+  box-shadow: var(--shadow-ambient);
+}
+.deck-chip {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--deck, var(--primary));
+}
+.draw-read h3 { font-size: 1.5rem; margin: 0.5rem 0 0.7rem; }
+.draw-read p { color: var(--on-surface-variant); font-size: 0.98rem; }
+.draw-read .life {
+  margin-top: 1rem;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  line-height: 1.35;
+  color: var(--on-surface);
+}
+.draw-read .life::before {
+  content: "where this meets you";
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--deck, var(--primary));
+  margin-bottom: 0.25rem;
+}
+
+.draw-tie {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--on-surface);
+  max-width: 58ch;
+  margin: 0.6rem auto 0;
+  text-align: center;
+}
+
+.draw-actions { display: flex; gap: 1.2rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 0.6rem; }
+.draw-again {
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.draw-again:hover { color: var(--primary); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -1226,6 +1396,9 @@ h2 {
 
 @media (max-width: 700px) {
   .nav-toggle { display: flex; }
+
+  .draw-card { width: 96px; height: 148px; }
+  .draw-read { padding: 1.5rem 1.4rem; }
 
   .nav-links {
     position: fixed;
