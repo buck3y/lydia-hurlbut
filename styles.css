@@ -2306,11 +2306,15 @@ body::after {
 
 .draw-deck-stand img {
   display: block;
-  width: min(280px, 62%);
+  width: min(230px, 55%);
+  height: auto; /* the width/height attrs are presentational hints; never stretch */
   transform: rotate(-4deg);
   border: 8px solid #ece7d8;
   border-radius: 8px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  /* two paper edges underneath so it reads as a deck, not a monolith */
+  box-shadow: 5px 6px 0 -1px rgba(236, 231, 216, 0.85),
+    10px 12px 0 -2px rgba(236, 231, 216, 0.45),
+    0 30px 60px -20px rgba(0, 0, 0, 0.55);
 }
 
 .draw-card .draw-face-back {
