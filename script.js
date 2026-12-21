@@ -96,8 +96,9 @@ const countIo = new IntersectionObserver(
 );
 counters.forEach((el) => countIo.observe(el));
 
-// Booking form — demo handler.
-// TODO: wire to a real backend (e.g. formspree.io) — see comment in index.html.
+// Booking form. No backend yet: submitting composes the request as an email
+// to Lydia rather than pretending it landed somewhere. Swap for a real
+// endpoint (the consult booking in apps-script/ is the pattern) when ready.
 const form = document.getElementById("bookingForm");
 const note = document.getElementById("formNote");
 
@@ -111,8 +112,23 @@ if (form) {
     }
 
     const name = form.name.value.trim().split(" ")[0] || "friend";
-    note.textContent = `Thank you, ${name}. Your request has been noted — Lydia will reply within 24–48 hours.`;
-    form.reset();
+    const service = form.service ? form.service.value : "";
+    const mode = form.querySelector('input[name="mode"]:checked');
+    const subject = `Session request${service ? " — " + service : ""}`;
+    const body = [
+      `Name: ${form.name.value.trim()}`,
+      `Email: ${form.email.value.trim()}`,
+      `Service: ${service || "not sure yet"}`,
+      `Mode: ${mode ? mode.value === "remote" ? "Remote" : "In person" : "—"}`,
+      "",
+      form.message ? form.message.value.trim() : "",
+    ].join("\n");
+    window.location.href =
+      "mailto:lydiahurlbut@gmail.com?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body);
+    note.textContent = `Thank you, ${name}. Your email client should have opened with the request addressed to Lydia — if it didn't, write to her directly at lydiahurlbut@gmail.com.`;
   });
 }
 
