@@ -27,6 +27,15 @@ links.querySelectorAll("a").forEach((a) =>
   })
 );
 
+// Escape closes the mobile menu and hands focus back to the toggle
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !links.classList.contains("open")) return;
+  links.classList.remove("open");
+  toggle.classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.focus();
+});
+
 // Per-page active nav: the site is multi-page, so "current" is the file we're on
 (function activeNav() {
   const page = location.pathname.split("/").pop() || "index.html";
@@ -274,6 +283,16 @@ document.addEventListener("click", (e) => {
     go(current + 1);
     restart();
   });
+
+  // Keyboard: arrows flip the stack while focus is on the stack or its controls
+  ;[stack, dotsBox, prevBtn, nextBtn].forEach((el) =>
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      go(e.key === "ArrowRight" ? current + 1 : current - 1);
+      restart();
+    })
+  );
   const pause = () => {
     if (timer) {
       clearInterval(timer);
