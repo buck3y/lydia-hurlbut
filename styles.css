@@ -466,7 +466,7 @@ h2 {
 
 .brand-mark {
   font-size: 1.3rem;
-  color: var(--rose-gold);
+  color: var(--gold);
   letter-spacing: 0;
   display: inline-block;
   transition: transform var(--dur-hover) var(--ease-hover);
@@ -2089,28 +2089,7 @@ h2 {
   to   { transform: translateY(12px)  rotate(calc(var(--r, 0deg) + 5deg)); }
 }
 
-/* the shuffle layer: swarm cards live here during the deal */
-.draw-sweep {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 4;
-}
-.sweep-card {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 112px;
-  aspect-ratio: 5 / 8;
-  background: url("images/oracle-card-back.webp") center / cover no-repeat;
-  border-radius: 12px;
-  box-shadow: 0 20px 44px rgba(29, 39, 64, 0.35);
-  opacity: 0;
-  will-change: transform, opacity, filter;
-}
-
-.draw-fan.dealing .draw-card { pointer-events: none; opacity: 0; }
+.draw-fan.dealing .draw-card { pointer-events: none; }
 .draw-card.chosen { z-index: 5; }
 .draw-card.chosen .draw-card-inner {
   border-radius: 12px;
@@ -2121,5 +2100,31 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .draw-bg span { animation: none; }
-  .draw-sweep { display: none; }
 }
+
+/* ---------- Card pull = the navy card table ---------- */
+/* The draw band is a fixed dark island in both themes: navy felt, gold ink,
+   so the table reads the same at midnight and at noon. */
+.section.draw {
+  background: linear-gradient(180deg, #1a2134 0%, #151b2b 100%);
+  color: #e8eaf0;
+}
+.draw .section-kicker { color: #d8b45a; }
+.draw h2 { color: #f4f2ea; }
+.draw .accent { color: #d8b45a; }
+.draw-intro { color: #b6bdcd; }
+.draw-label { color: #d8b45a; }
+.draw-intention-row input {
+  background: #101626;
+  border: 1px solid #35405c;
+  color: #e8eaf0;
+}
+.draw-intention-row input::placeholder { color: #76809a; }
+.draw-intention-row input:focus { border-color: #d8b45a; outline: none; }
+.draw .btn-primary { background: #d8b45a; color: #1c2438; }
+.draw .btn-primary:hover { background: #e3c476; }
+.draw-tie { color: #b6bdcd; }
+.draw-again { color: #b6bdcd; border-color: #35405c; }
+.draw-again:hover { color: #d8b45a; }
+.draw-bg span { opacity: 0.16; }
+.draw-bg span { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
