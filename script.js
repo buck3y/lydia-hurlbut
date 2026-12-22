@@ -89,6 +89,12 @@ const countIo = new IntersectionObserver(
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseInt(el.dataset.count, 10);
+      if (REDUCED_MOTION) {
+        // no count-up for reduced motion: the number is just there
+        el.textContent = target.toLocaleString();
+        countIo.unobserve(el);
+        return;
+      }
       const duration = 1600;
       const start = performance.now();
       const tick = (now) => {
@@ -111,12 +117,21 @@ counters.forEach((el) => countIo.observe(el));
 const form = document.getElementById("bookingForm");
 const note = document.getElementById("formNote");
 
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+
 if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     if (!form.checkValidity()) {
+      // the browser bubble points at the field; the slip names the gap so
+      // the state is announced, not just flagged
       form.reportValidity();
+      note.textContent =
+        "Almost — the fields Lydia needs in order to reply are marked by your browser above.";
       return;
     }
 
@@ -137,7 +152,7 @@ if (form) {
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(body);
-    note.textContent = `Thank you, ${name}. Your email client should have opened with the request addressed to Lydia — if it didn't, write to her directly at lydiahurlbut@gmail.com.`;
+    note.innerHTML = `Thank you, ${esc(name)}. Your email client should have opened with the request addressed to Lydia — if it didn't, write to her directly at <a href="mailto:lydiahurlbut@gmail.com">lydiahurlbut@gmail.com</a>.`;
   });
 }
 
@@ -185,7 +200,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Native smooth-scroll feels abrupt when you quick-click through the nav:
 // it can't re-target mid-flight. This eases with cubic in-out and
 // re-targets cleanly if another link is clicked while moving.
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Live, not a load-time snapshot: flipping the OS setting mid-session
+// takes effect on the next interaction.
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+let REDUCED_MOTION = motionQuery.matches;
+motionQuery.addEventListener("change", (e) => {
+  REDUCED_MOTION = e.matches;
+});
 let scrollRaf = null;
 
 function smoothScrollTo(targetY) {
@@ -508,7 +529,7 @@ function showReading() {
   // land on the reading (tabindex="-1" is set in the readCardHtml template).
   const firstHeading = drawResult.querySelector(".draw-read h3");
   if (firstHeading) firstHeading.focus({ preventScroll: true });
-  drawResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  drawResult.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
 
   // Hand the two cards over to the booking page via query params
   document.getElementById("drawToBooking").addEventListener("click", (e) => {
@@ -583,7 +604,7 @@ function wireConsultForm(a, b) {
 if (drawStartBtn) {
   drawStartBtn.addEventListener("click", () => {
     dealHand();
-    drawFan.scrollIntoView({ behavior: "smooth", block: "center" });
+    drawFan.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center" });
   });
 }
 
@@ -671,7 +692,7 @@ if (drawStartBtn) {
         </div>
       </div>`;
     box.hidden = false;
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    box.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
   });
 })();
 

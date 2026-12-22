@@ -161,10 +161,15 @@
 /* Info list: glyphs on one column, links underlined in teal. */
 .contact-info { gap: 1rem; }
 
+/* One label voice for the whole list: quiet olive words, not four
+   different glyph families */
 .contact-info li > span {
-  min-width: 1.35rem;
+  min-width: 3.6rem;
   flex: none;
-  text-align: center;
+  text-align: left;
+  color: var(--olive);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .contact-info a {
