@@ -1016,7 +1016,7 @@ h1, h2 {
 }
 
 
-.service-card h3 {
+.service-card h2 {
   font-size: 1.45rem; /* headline-md / title-lg */
   font-weight: 600;
   margin-bottom: 0.8rem;
@@ -1189,6 +1189,77 @@ h1, h2 {
   color: var(--on-surface-variant);
   font-style: italic;
   font-size: 0.98rem;
+}
+
+.lost-note {
+  margin-top: 1.8rem;
+  font-size: 0.92rem;
+  color: var(--navy-soft);
+  text-align: center;
+}
+
+/* Banner echoing the drawn cards when arriving from the pull */
+.pull-echo {
+  margin: 0 0 1.4rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--surface-lowest);
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+
+.pull-echo strong {
+  color: var(--on-surface);
+}
+
+/* Step markers for the pull -> consult funnel (goal-gradient) */
+.draw-step {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--navy-soft);
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- Offers (home): the missing middle layer ---------- */
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-top: 2.8rem;
+}
+
+.offer-card {
+  display: block;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 1.9rem 1.7rem 2rem;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.offer-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+}
+
+.offer-card h3 {
+  font-size: 1.22rem;
+  margin-bottom: 0.6rem;
+}
+
+.offer-card p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+}
+
+@media (max-width: 860px) {
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pricing-note a {

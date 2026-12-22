@@ -163,6 +163,19 @@ if (form) {
       (intention ? ` while holding the intention “${intention}”` : "") +
       `. I’d like to talk about what they mean for me.`;
   }
+  // Show what was drawn above the form too, so a skimmer never has to
+  // open the textarea to see that the cards came with them.
+  const formEl = document.getElementById("bookingForm");
+  if (formEl && cards) {
+    const xe = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const echo = document.createElement("p");
+    echo.className = "pull-echo";
+    echo.innerHTML =
+      `You drew ${xe(cards)}` +
+      (intention ? ` while holding &ldquo;${xe(intention)}&rdquo;` : "") +
+      ` &mdash; Lydia can see them below.`;
+    formEl.parentNode.insertBefore(echo, formEl);
+  }
 })();
 
 // Footer year
@@ -450,10 +463,12 @@ function showReading() {
   const [a, b] = picks.map((i) => hand[i]);
   const intention = intentionInput.value.trim();
   drawResult.innerHTML = `
+    <p class="draw-step">Step 1 of 2 &mdash; your cards</p>
     ${readCardHtml(a)}
     ${readCardHtml(b)}
     <p class="draw-tie">${tieText(a, b, intention)}</p>
     <div class="draw-booking" id="drawBooking">
+      <p class="draw-step">Step 2 of 2 &mdash; the free call</p>
       <h3>Keep this going — a free 20-minute call</h3>
       <p>Before you commit to a full session, sit with me for twenty minutes.
       We talk about what came up in the pull and see if we&rsquo;re a good fit.
