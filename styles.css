@@ -2216,6 +2216,26 @@ h1, h2 {
 }
 .t-arrow:hover { background: var(--primary); color: var(--on-primary); transform: scale(1.06); }
 .t-dots { display: flex; gap: 0.55rem; }
+
+.t-pause {
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  background: var(--surface-lowest);
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-hover),
+    color var(--dur-hover) var(--ease-hover);
+}
+
+.t-pause:hover,
+.t-pause[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
 .t-dot {
   position: relative;
   width: 9px;

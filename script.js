@@ -232,9 +232,11 @@ document.addEventListener("click", (e) => {
   const dotsBox = document.getElementById("tDots");
   const prevBtn = document.getElementById("tPrev");
   const nextBtn = document.getElementById("tNext");
+  const pauseBtn = document.getElementById("tPause");
   const n = cards.length;
   let current = 0;
   let timer = null;
+  let userPaused = false;
 
   const dots = cards.map((_, i) => {
     const b = document.createElement("button");
@@ -287,7 +289,7 @@ document.addEventListener("click", (e) => {
 
   function restart() {
     if (timer) clearInterval(timer);
-    if (REDUCED_MOTION) return;
+    if (REDUCED_MOTION || userPaused) return;
     timer = setInterval(() => go(current + 1), 6500);
   }
 
@@ -315,6 +317,18 @@ document.addEventListener("click", (e) => {
       timer = null;
     }
   };
+
+  // WCAG 2.2.2 Pause, Stop, Hide: auto-advancing content needs a pause
+  // control reachable by mouse and keyboard, not just focus-in.
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-pressed", String(userPaused));
+      pauseBtn.textContent = userPaused ? "Play" : "Pause";
+      if (userPaused) pause();
+      else restart();
+    });
+  }
   // Keyboard users get the same pause: focus inside the stack or its
   // controls stops the auto-advance, focus leaving resumes it
   document.addEventListener("focusin", (e) => {
@@ -322,12 +336,13 @@ document.addEventListener("click", (e) => {
       stack.contains(e.target) ||
       dotsBox.contains(e.target) ||
       e.target === prevBtn ||
-      e.target === nextBtn;
+      e.target === nextBtn ||
+      e.target === pauseBtn;
     if (inside) pause();
     else restart();
   });
 
-  [stack, prevBtn, nextBtn].forEach((el) => {
+  [stack, prevBtn, nextBtn, pauseBtn].filter(Boolean).forEach((el) => {
     el.addEventListener("mouseenter", pause);
     el.addEventListener("mouseleave", restart);
     el.addEventListener("focusin", pause);
