@@ -350,34 +350,6 @@
   text-transform: none;
 }
 
-/* ---------- Nav chrome on these pages: 44px tap-target floor ----------
-   The shared nav lives in styles.css (off-limits here); these overrides
-   lift its sub-44px targets without moving anything visually. */
-.brand {
-  min-height: 44px;
-}
-.theme-toggle {
-  min-width: 44px;
-  min-height: 44px;
-}
-.nav-links .btn-small {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-}
-@media (min-width: 701px) {
-  /* Desktop text links are 23px tall; padding grows the hit area and the
-     compensated underline keeps its 6px offset from the text. The stacked
-     mobile menu already clears 44px, so it is left alone. */
-  .nav-links a:not(.btn) {
-    padding-block: 0.7rem;
-  }
-  .nav-links a:not(.btn)::after {
-    bottom: calc(0.7rem - 6px);
-  }
-}
-
 /* ---------- Closers ---------- */
 
 /* ---------- Accessibility floor: 44px on these pages ----------
@@ -385,11 +357,6 @@
    is per page, so the lift happens here. inline-flex + min-height grows
    the hit zone; the text keeps its drawn position (centered in the box). */
 .skip-link {
-  min-height: 44px;
-}
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
 }
 

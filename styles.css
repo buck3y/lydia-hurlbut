@@ -1472,7 +1472,15 @@ h1, h2 {
   padding: 4rem 0 3rem;
 }
 
-.footer-inner { display: grid; gap: 1.2rem; justify-items: center; text-align: center; }
+/* Letterhead colophon: brand column, link ledger, contact block, hairline
+   fine print. Left-set on an inverse surface, the way a printed letter closes. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-bottom: 2.6rem;
+}
 
 .footer-brand {
   font-family: var(--font-display);
@@ -1480,15 +1488,27 @@ h1, h2 {
   font-size: 1.2rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
 }
-.footer-brand .brand-mark { letter-spacing: 0; }
+.footer-brand .brand-mark { letter-spacing: 0; margin-right: 0.55rem; }
 
-.footer-tag { opacity: 0.75; font-style: italic; }
+.footer-tag {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  opacity: 0.75;
+  font-style: italic;
+  margin-top: 0.9rem;
+  max-width: 30ch;
+}
 
-.footer-links { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; }
+/* the brand column uppercases itself; the tag and the handwritten
+   signature must not inherit that */
+.footer-brand .footer-sign {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 0 2.2rem; align-content: start; justify-content: start; }
 .footer-links a {
   font-family: var(--font-body);
   color: var(--inverse-on-surface);
@@ -1497,14 +1517,34 @@ h1, h2 {
   font-size: 0.85rem;
   font-weight: 500;
   letter-spacing: 0.01em;
+  padding-block: 0.75rem; /* 44px tap floor */
   transition: opacity var(--dur-state) var(--ease-state);
 }
 .footer-links a:hover { opacity: 1; }
 
+.footer-contact p {
+  color: var(--inverse-on-surface);
+  opacity: 0.75;
+  font-size: 0.92rem;
+  margin-bottom: 0.55rem;
+}
+.footer-contact a {
+  color: var(--inverse-on-surface);
+  opacity: 0.9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer-fine {
+  border-top: 1px solid color-mix(in srgb, var(--inverse-on-surface) 18%, transparent);
+  padding-top: 1.4rem;
   opacity: 0.55;
   font-size: 0.78rem;
-  max-width: 62ch;
+  max-width: 70ch;
+}
+
+@media (max-width: 860px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
 }
 
 /* ---------- Reveal animations — serene deceleration ---------- */
