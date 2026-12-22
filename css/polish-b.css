@@ -6,35 +6,141 @@
    quiet olive (--olive). No new colors are introduced here.
    ============================================================ */
 
-/* ---------- Services: three cards, one family, one leader ---------- */
+/* ============================================================
+   SERVICES — three editorial plates, not three identical cards
+   The grid becomes a single column of full-width plates: image on
+   one side, copy on the other, alternating plate to plate, split
+   by hairline rules. A small sequential marker (first/second/third
+   path) sits above each title — a ritual count, not a 01/02/03
+   column. All card hooks (.service-card, .featured, .featured-tag,
+   .service-media, .service-list, .service-link) are kept.
+   ============================================================ */
 
-/* Engraved inner rule: the same hairline frame on all three cards so
-   they read as one set; the leader's rule lights up toward teal. */
+/* The stack: one hairline caps the first plate, each plate closes
+   with its own. No card chrome — these are printed plates on the
+   indigo wash, so background, border, radius and shadow all go. */
+.service-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 2.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* styles.css hangs the middle card 1.7rem low (a stagger that only
+   makes sense in a row). Mirroring its exact selectors here cancels
+   the drop while keeping the reveal slide/fade for the stack. */
+.js .service-grid > .service-card:nth-child(2) {
+  transform: translateY(22px); /* the shared .reveal hidden state */
+}
+.js .service-grid > .service-card:nth-child(2).reveal.visible {
+  transform: none;
+}
+
+/* The plate itself. The .section prefix mirrors styles.css's own
+   gem-set border rule (equal specificity, later sheet wins). */
+.section .service-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(2.4rem, 5vw, 3.6rem) 0.4rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.8rem, 4.5vw, 3.6rem);
+  align-items: center;
+}
+
+/* The engraved inner frame was for the card era; plates are framed
+   by the hairline rules between them instead. */
 .service-card::after {
-  border-color: color-mix(in srgb, var(--outline-variant) 80%, transparent);
-}
-.service-card.featured::after {
-  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+  content: none;
 }
 
-/* Featured tag: a quiet stamp, not a shout — sentence case, no tracking. */
-.featured-tag {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-weight: 600;
-  font-size: 0.78rem;
+/* Plate geometry: media and copy each own one column, both rows one.
+   The second plate flips — copy left, image right — so the eye
+   zig-zags down the stack. */
+.service-card .service-media {
+  grid-column: 1;
+  grid-row: 1;
+}
+.service-card .service-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.service-card:nth-of-type(even) {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+.service-card:nth-of-type(even) .service-media {
+  grid-column: 2;
+}
+.service-card:nth-of-type(even) .service-copy {
+  grid-column: 1;
 }
 
-/* Inner rhythm: title, copy, list, then the action — even gaps. */
-.service-card h2 { margin-bottom: 0.7rem; }
-.service-card > p { margin-bottom: 1.15rem; }
+/* The plate image: a plater 4/3 crop, flush to its column. The old
+   16/10 card crop and bottom margin belonged to the stacked card. */
+.service-media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0;
+}
+
+/* Copy column: marker, (tag), title, body, list, action. */
+.service-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The ritual marker: small, italic, olive — the same voice as the
+   hand-notes. Sentence case, no tracking, no ornament. */
+.path-marker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--olive);
+  margin-bottom: 0.55rem;
+}
+
+/* styles.css styled the card's body copy with `.service-card > p`;
+   the copy now lives in .service-copy, so the same voice is restored
+   here (and path-marker keeps its own). */
+.service-copy > p:not(.path-marker) {
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  margin-bottom: 1.15rem;
+}
+
+/* The "Most requested" stamp moves off the card's top edge and sits
+   in the copy's flow, above the title — a stamp on the plate, not a
+   sticker on a box. The quiet sentence-case styling stays. */
+.service-card .featured-tag {
+  position: static;
+  transform: rotate(-2deg);
+  display: inline-block;
+  margin: 0.1rem 0 1rem;
+  box-shadow: none;
+}
+
+/* Featured membership now reads through the tag and the marker's
+   kinship, not a border: the title just warms toward teal. */
+.service-card h2 {
+  margin-bottom: 0.7rem;
+  transition: color var(--dur-state) var(--ease-state);
+}
+.service-card:hover h2 {
+  color: var(--primary);
+}
+
+/* Inner rhythm: title, copy, list, then the action. */
 .service-list { gap: 0.55rem; margin-bottom: 1.8rem; }
 
-/* The card's one obvious action: a quiet pill anchored to the card's
-   bottom edge so the three links align across the row, isolated by
-   whitespace above. 44px tap target; hover changes color, not size. */
+/* The plate's one obvious action: a quiet pill anchored to the
+   copy column's bottom edge, 44px tap target; hover changes color
+   and border, never size or position. */
 .service-link {
-  margin-top: auto;
+  margin-top: 0.4rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -52,13 +158,31 @@
   border-color: var(--primary);
   background-color: color-mix(in srgb, var(--primary) 7%, transparent);
 }
-.service-card.featured .service-link {
-  border-color: color-mix(in srgb, var(--primary) 40%, var(--outline-variant));
+
+/* Plates stack to one column on small screens; the flip simply
+   stops alternating and every image sits above its copy. */
+@media (max-width: 700px) {
+  .section .service-card {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 2.4rem 0.2rem;
+  }
+  .service-card:nth-of-type(even) {
+    grid-template-columns: 1fr;
+  }
+  .service-card .service-media,
+  .service-card:nth-of-type(even) .service-media {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .service-card .service-copy,
+  .service-card:nth-of-type(even) .service-copy {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
-/* The closer: the featured card hangs 1.7rem below the grid's layout
-   edge (transform doesn't affect layout), so the visual gap is this
-   margin minus that drop. Fraunces italic matches the pricing closer. */
+/* The closer: Fraunces italic, a long breath after the last plate. */
 .services-closer {
   margin-top: 4.4rem;
   font-size: 1.15rem;
@@ -69,13 +193,36 @@
   padding: 0.5rem 0.15rem;
 }
 
-/* ---------- Pricing: one confident amount, everything else quiet ---------- */
+/* ============================================================
+   PRICING — one confident amount, ticket-stub bundles
+   ============================================================ */
+
+/* One filled button per page: the featured card's Reserve is the
+   page's single filled CTA, so the nav's Book button steps down to
+   a ghost pill on these two pages (border and color only — the box
+   never changes size). */
+.nav-links .btn-primary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--outline-variant);
+  box-shadow: none;
+}
+.nav-links .btn-primary:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
 
 /* The amount leads the card. Ladder per card: amount, title, one body
    band (meta, features, button) — three steps, no more. */
 .price {
   font-size: 2.9rem;
   margin-bottom: 0.4rem;
+}
+
+/* Digits align in columns on the amounts (styles.css comments the
+   intent but only sets it on .bundle-price). */
+.price {
+  font-variant-numeric: tabular-nums;
 }
 
 /* The duration line speaks in body voice: sentence case, no tracking. */
@@ -106,6 +253,18 @@
   color: var(--primary);
 }
 
+/* The featured card earns a quiet radial glow instead of more
+   chrome: a soft primary halo pooling beneath it. Shadow only —
+   the card never lifts, moves or resizes. */
+.price-card.featured {
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--primary) 28%, transparent),
+              0 30px 70px -24px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+:root[data-theme="dark"] .price-card.featured {
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--primary) 34%, transparent),
+              0 30px 80px -22px color-mix(in srgb, var(--primary) 46%, transparent);
+}
+
 /* The focus ring must stay visible on the featured card's fill. */
 .price-card.featured a:focus-visible {
   outline-color: var(--on-primary);
@@ -117,13 +276,60 @@
   transform: none;
 }
 
-/* ---------- Bundle band ---------- */
+/* ---------- Bundle band: ticket stubs ---------- */
 
 /* A longer breath before the band: bundles open a new chapter, and the
    gap keeps the main grid's prices from bleeding into them. */
 .bundle-panel {
   margin-top: 4.6rem;
   padding: clamp(1.8rem, 4vw, 2.8rem);
+  /* The panel used to be 74%-transparent surface-lowest over the
+     emerald wash. Alpha compositing over one flat backdrop is exactly
+     the sRGB mix written here, so the rendered panel is unchanged —
+     but now it is an opaque color the perforation notches can match
+     exactly (in srgb, not the default oklab, to match compositing). */
+  background: color-mix(in srgb, var(--surface-lowest) 74%, var(--wash-emerald));
+}
+
+.bundle-card {
+  position: relative;
+}
+
+/* The perforation: a dotted hairline (radial-gradient dots, per the
+   house pattern) bleeding edge-to-edge across the stub, with a round
+   notch punched at each end so the card reads torn-off, not boxed.
+   The notches are filled with the panel's own color, so they read as
+   holes. Static only — no hover, no animation. */
+.stub-perf {
+  position: relative;
+  height: 2px;
+  margin-inline: -1.4rem; /* bundle-card's inline padding: reach the borders */
+  background-image: radial-gradient(circle at 2px 1px,
+    color-mix(in srgb, var(--outline) 60%, transparent) 1px, transparent 1.5px);
+  background-size: 9px 2px;
+  background-repeat: repeat-x;
+}
+.stub-perf::before,
+.stub-perf::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-lowest) 74%, var(--wash-emerald));
+  transform: translateY(-50%);
+}
+.stub-perf::before { left: -10px; }  /* centered on the card's left border */
+.stub-perf::after { right: -10px; }  /* centered on the card's right border */
+
+/* Hand-torn seating: each stub rests a fraction of a degree off the
+   grid. Static transforms only — hover stays shadow-only, and nothing
+   animates, so reduced motion has nothing to collapse here. */
+@media (min-width: 901px) {
+  .bundle-card:nth-child(1) { transform: rotate(-0.4deg); }
+  .bundle-card:nth-child(2) { transform: rotate(0.35deg); }
+  .bundle-card:nth-child(3) { transform: rotate(-0.25deg); }
 }
 
 /* Save chips: quiet olive stamps in sentence case — facts, not sale
@@ -173,6 +379,19 @@
 }
 
 /* ---------- Closers ---------- */
+
+/* ---------- Accessibility floor: 44px on these pages ----------
+   The footer and skip link are shared chrome, but the tap-target rule
+   is per page, so the lift happens here. inline-flex + min-height grows
+   the hit zone; the text keeps its drawn position (centered in the box). */
+.skip-link {
+  min-height: 44px;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 /* The landing line gets the page's longest breath after the band, and
    the display face so both pages' closers share one voice. */
