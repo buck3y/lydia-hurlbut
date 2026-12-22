@@ -117,7 +117,99 @@
   cursor: default;
 }
 
-/* ---------- Contact: the form card ---------- */
+/* The reservation card: ruled lines, not boxes. The paper stays oat in both
+   themes, so its ink is pinned to the light-theme values — the same reason
+   styles.css pins #14545c here. --paper-olive is that pin for the olive
+   voice (the themed --olive turns pale sage in dark, unreadable on paper). */
+.draw-booking {
+  /* documented fixed-paper exception: light-theme olive, pinned because the
+     card's oat fill never follows the dark scheme */
+  --paper-olive: #5c6b3c;
+}
+
+.draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]) {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, #14545c 40%, transparent);
+  border-radius: 0;
+  padding: 0.7rem 0.2rem;
+}
+
+.draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]):hover {
+  border-bottom-color: color-mix(in srgb, #14545c 70%, transparent);
+}
+
+.draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]):focus {
+  border-bottom-color: #14545c;
+  box-shadow: 0 1px 0 0 #14545c;
+  outline-color: #14545c;
+}
+
+/* styles.css focuses these with var(--primary), which is bright teal on the
+   dark scheme — weak on oat paper. The deep-teal ring rule wins here. */
+#consultForm :is(input, select, textarea):focus-visible {
+  outline: 2px solid #14545c;
+  outline-offset: 2px;
+}
+
+/* A quiet olive stamp, pressed into the corner of the reservation card —
+   the card's seal, tilted and faded like ink that settled. */
+.draw-booking::after {
+  content: "*";
+  position: absolute;
+  top: 1.15rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--paper-olive);
+  border: 1.5px solid color-mix(in srgb, var(--paper-olive) 50%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-olive) 14%, transparent);
+  opacity: 0.8;
+  transform: rotate(-11deg);
+  pointer-events: none;
+}
+
+.draw-booking h3 { padding-right: 3.4rem; }
+
+/* The hint rides the page's --navy-soft, which turns pale sage in the dark
+   scheme — washed out on the pinned oat paper. Pin it to the paper's teal
+   ink instead, at hint strength. */
+.draw-booking .book-hint { color: color-mix(in srgb, #14545c 72%, transparent); }
+
+/* ---------- Contact: the form card as a writing-desk letterhead ---------- */
+
+/* The card is the desk the letter is written on: it holds the seal and the
+   ruled fields, so it gets its own stacking context. */
+.contact-form { position: relative; }
+
+/* A wax-seal-style sticker in the site's tumbled-quartz shape: a filled
+   olive disc with an inset ring, tilted like it was pressed by hand. It
+   sits on the card's top edge, clear of the first fields. */
+.form-seal {
+  position: absolute;
+  top: -1.4rem;
+  right: 1.7rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--surface-lowest);
+  background: var(--olive);
+  border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--surface-lowest) 45%, transparent),
+              0 3px 10px color-mix(in srgb, #0b2428 22%, transparent);
+  transform: rotate(7deg);
+  pointer-events: none;
+}
 
 /* Keyboard focus gets a hard ring; pointer focus keeps the soft glow. */
 .contact-form .form-field :is(input, select, textarea):focus-visible {
@@ -130,6 +222,29 @@
 .form-field > label { font-size: 0.9rem; }
 
 .form-field :is(input, textarea)::placeholder { color: var(--on-surface-variant); }
+
+/* The ruled-underline voice: fields are lines on the letterhead, not boxes.
+   One quiet rule under each, deepening to teal on focus; the keyboard ring
+   above still draws around the whole line. */
+.contact-form .form-field :is(input, select, textarea) {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--on-surface-variant) 55%, transparent);
+  border-radius: 0;
+  padding: 0.72rem 0.25rem;
+}
+
+.contact-form .form-field :is(input, select, textarea):hover {
+  border-bottom-color: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.contact-form .form-field :is(input, select, textarea):focus {
+  background: transparent;
+  border-bottom-color: var(--primary);
+  box-shadow: 0 1px 0 0 var(--primary);
+}
+
+.contact-form .form-field textarea { min-height: 6.5rem; }
 
 /* Session type as two pills: 44px tap targets, checked state in teal. */
 .radio-row { gap: 0.7rem; flex-wrap: wrap; }
@@ -193,7 +308,25 @@
   background: color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
-/* The post-submit note is an honest hand-written slip, not an alert. */
+/* The status slip is a blank ruled slip at rest — a line waiting for news
+   — and a designed note once filled: teal-tinted paper with a heavier olive
+   left rule carrying the attention weight (the palette has no red). */
+.form-note:empty {
+  display: grid;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.form-note:empty::before {
+  content: "";
+  justify-self: center;
+  width: 46%;
+  border-bottom: 1px dashed color-mix(in srgb, var(--on-surface-variant) 45%, transparent);
+}
+
 .form-note:not(:empty) {
   font-family: var(--font-hand);
   font-style: italic;
@@ -203,11 +336,12 @@
   color: var(--primary);
   background: color-mix(in srgb, var(--primary) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--olive) 70%, transparent);
   border-radius: var(--radius-md);
   padding: 0.8rem 1rem;
 }
 
-/* ---------- 404: a quiet door, not a dead end ---------- */
+/* ---------- 404: a small scene, not a dead end ---------- */
 
 /* A soft teal aura behind the mark keeps the page from reading as blank. */
 .section.lost {
@@ -218,7 +352,46 @@
   );
 }
 
-.lost-inner { gap: 1.3rem; padding: 4rem 0 5rem; }
+.lost-inner { gap: 0; padding: 4rem 0 5rem; max-width: 860px; }
+
+/* The scene: one face-down card, propped at a rest tilt, beside the
+   lost-note column and its three doors. Nothing here moves on hover. */
+.lost-scene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 34rem);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  width: 100%;
+}
+
+.lost-card {
+  display: block;
+  width: clamp(150px, 17vw, 195px);
+  height: auto;
+  border: 1px solid color-mix(in srgb, var(--topaz) 30%, transparent);
+  border-radius: 10px;
+  box-shadow: 0 22px 40px -16px color-mix(in srgb, #0b2428 45%, transparent);
+  transform: rotate(-7deg);
+}
+
+.lost-words {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  text-align: left;
+}
+
+.lost-words .lost-actions { justify-content: flex-start; margin-top: 0.2rem; }
+
+.lost-words .lost-note { margin-top: 0.4rem; text-align: left; }
+
+@media (max-width: 720px) {
+  .lost-scene { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .lost-words { justify-items: center; text-align: center; }
+  .lost-words .lost-actions { justify-content: center; }
+  .lost-words .lost-note { text-align: center; }
+  .lost-card { width: 128px; }
+}
 
 /* The asterisk sits in a tumbled-quartz roundel, the site's own shape. */
 .lost-mark {
@@ -231,82 +404,16 @@
   border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
   background: color-mix(in srgb, var(--olive) 8%, transparent);
 }
-/* ---------- 404: the lost scene (finished after the worker died mid-pass) ---------- */
-/* A face-down card leaning beside the words, so the dead end still shows
-   the table. Static tilt only; hover never moves it. */
-.lost-scene {
-  display: grid;
-  grid-template-columns: minmax(150px, 210px) 1fr;
-  gap: clamp(1.6rem, 4vw, 3.2rem);
-  align-items: center;
-  text-align: left;
-}
 
-.lost-cardwrap { transform: rotate(-4deg); }
+/* ---------- Reduced motion: everything on these surfaces settles at once ---------- */
 
-.lost-card {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-  box-shadow: 0 18px 44px color-mix(in srgb, var(--primary) 28%, transparent);
-}
-
-.lost-scene .lost-actions { justify-content: flex-start; }
-.lost-scene .lost-copy { max-width: 46ch; }
-.lost-scene .lost-note { text-align: left; margin-top: 1.2rem; }
-
-@media (max-width: 720px) {
-  .lost-scene { grid-template-columns: 1fr; justify-items: start; }
-  .lost-cardwrap { max-width: 170px; }
-}
-
-/* ---------- Contact: the seal on the letter ---------- */
-.contact-form { position: relative; }
-
-.form-seal {
-  position: absolute;
-  top: -1.05rem;
-  right: 1.6rem;
-  width: 2.3rem;
-  height: 2.3rem;
-  display: grid;
-  place-items: center;
-  color: var(--olive);
-  font-size: 1.5rem;
-  line-height: 1;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--olive) 45%, transparent);
-  border-radius: var(--radius-full);
-  transform: rotate(-10deg);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 18%, transparent);
-}
-
-/* ---------- Booking panel: reservation-card rules + stamp ---------- */
-.draw-booking { position: relative; }
-
-/* The stamp is a mark, not a label: one asterisk, pressed at an angle.
-   ::after because styles.css already owns ::before as the offset outline
-   frame (z-index -1, which would bury a ::after-style stamp in the paper). */
-.draw-booking::after {
-  content: "*";
-  position: absolute;
-  top: 0.7rem;
-  right: 1.1rem;
-  color: color-mix(in srgb, var(--olive) 70%, transparent);
-  font-size: 1.6rem;
-  line-height: 1;
-  transform: rotate(-12deg);
-  pointer-events: none;
-}
-
-/* Ruled lines instead of boxes, so the paper reads like a booking slip. */
-#consultForm :is(input, select, textarea) {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--olive) 30%, var(--outline-variant));
-  border-radius: 0;
-}
-
-#consultForm :is(input, select, textarea):focus-visible {
-  border-bottom-color: var(--primary);
+@media (prefers-reduced-motion: reduce) {
+  .contact-form,
+  .contact-form *,
+  .lost-card,
+  .draw-booking,
+  .draw-booking * {
+    animation: none;
+    transition-duration: 1ms;
+  }
 }
