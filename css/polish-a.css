@@ -171,3 +171,146 @@
 .footer-fine {
   opacity: 0.8;
 }
+/* ---------- Insane-pass: cinematic hero, sticky ritual, breathing closer ---------- */
+/* Translation of the luxury-listing grammar (full-viewport openings, extreme
+   type-scale contrast, sticky columns) into the calm house voice: bigger
+   Fraunces, lines that rise out of a mask once on load, one sticky column,
+   one slow breath in the felt. All motion collapses under reduced-motion. */
+
+.hero-title {
+  font-size: clamp(3rem, 6.8vw, 5.6rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  max-width: 16ch;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* keeps descenders inside the mask */
+  margin-bottom: -0.08em;
+}
+
+.hero-title .line-in {
+  display: block;
+  transform: translateY(112%);
+  animation: line-rise 760ms var(--ease-reveal) forwards;
+}
+
+.hero-title .line:nth-child(2) .line-in { animation-delay: 130ms; }
+.hero-title .line:nth-child(3) .line-in { animation-delay: 260ms; }
+
+@keyframes line-rise {
+  to { transform: translateY(0); }
+}
+
+/* Statement quote steps up to display size so the band reads as a plate,
+   not a paragraph. */
+.statement-quote {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.28;
+  max-width: 22ch;
+}
+
+/* ---------- Ritual: sticky head, hairline-stepped movements ---------- */
+.ritual { background: transparent; }
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.ritual-head {
+  position: sticky;
+  top: 7rem;
+}
+
+.ritual-mark {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--olive);
+  margin-bottom: 0.8rem;
+}
+
+.ritual-head h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.ritual-intro {
+  color: var(--on-surface-variant);
+  max-width: 30ch;
+}
+
+.ritual-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ritual-step {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 1.2rem;
+  border-top: 1px solid var(--outline-variant);
+  padding: 2rem 0 2.2rem;
+}
+
+.ritual-step:last-child { border-bottom: 1px solid var(--outline-variant); }
+
+.ritual-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--olive);
+  font-variant-numeric: tabular-nums;
+}
+
+.ritual-step h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ritual-step p {
+  color: var(--on-surface-variant);
+  max-width: 46ch;
+}
+
+@media (max-width: 860px) {
+  .ritual-grid { grid-template-columns: 1fr; }
+  .ritual-head { position: static; }
+  .ritual-intro { max-width: 46ch; }
+}
+
+/* ---------- The closer takes one slow breath ---------- */
+.closer {
+  position: relative;
+  overflow: hidden;
+}
+
+.closer > * { position: relative; z-index: 1; }
+
+.closer::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(ellipse 42% 38% at 50% 46%, color-mix(in srgb, var(--olive) 11%, transparent), transparent 66%);
+  animation: closer-breath 16s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes closer-breath {
+  from { transform: scale(1); opacity: 0.65; }
+  to { transform: scale(1.18); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .line-in { animation: none; transform: none; }
+  .closer::before { animation: none; }
+}
