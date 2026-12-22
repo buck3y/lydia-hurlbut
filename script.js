@@ -439,7 +439,7 @@ function readCardHtml(card) {
   return `
     <article class="draw-read" data-deck="${card.deck.id}">
       ${card.art ? `<img class="draw-read-art" src="${card.art}" alt="Card face: ${card.title}" />` : ""}
-      <span class="deck-chip">${card.deck.name} · ${card.deck.author}</span>
+      <span class="deck-chip">${card.deck.name}, ${card.deck.author}</span>
       <h3 tabindex="-1">${card.title}</h3>
       <p>${card.meaning}</p>
       <p class="life">${card.life}</p>
