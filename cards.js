@@ -28,7 +28,7 @@ window.LYDIA_CARDS = [
     blurb:
       "Fierce, tender permission to live your own life — for everyone done performing for rooms that were never meant to hold them.",
     credit:
-      "The Sacred Rebels Oracle © 2014 Alana Fairchild & Autumn Skye Morrison · Blue Angel Publishing",
+      "The Sacred Rebels Oracle © 2014 Alana Fairchild & Autumn Skye Morrison, Blue Angel Publishing",
     cards: [
       {
         title: "The Mask You Outgrew",
@@ -93,7 +93,7 @@ window.LYDIA_CARDS = [
     blurb:
       "Quiet, luminous guidance from the angel side — messages of love, protection and steadiness for hard seasons.",
     credit:
-      "The Angel Guide Oracle © Kyle Gray · artwork by Jennifer Hawkvard · Hay House, 2020. Card faces shown with the rights-holder's permission.",
+      "The Angel Guide Oracle © Kyle Gray, artwork by Jennifer Hawkvard, Hay House, 2020. Card faces shown with the rights-holder's permission.",
     cards: [
       {
         title: "Angelic Protection",
@@ -188,7 +188,7 @@ window.LYDIA_CARDS = [
     buy: "https://earthmoonmagick.com/products/priestess-oracle-deck",
     blurb:
       "Divine-feminine intuition and night-wisdom for thresholds, reckonings and returns.",
-    credit: "The Priestess Oracle · channeled by Earth Moon Magick",
+    credit: "The Priestess Oracle, channeled by Earth Moon Magick",
     cards: [
       {
         title: "The Key",

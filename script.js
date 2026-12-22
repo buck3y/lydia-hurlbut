@@ -575,8 +575,9 @@ if (drawStartBtn) {
       `${deck.count} cards`,
     ]
       .filter(Boolean)
-      .join(" · ");
+      .join(", ");
     const art = deck.art || "images/oracle-card-back.webp";
+    const creditSep = deck.credit.trim().endsWith(".") ? " " : ". ";
     return `
     <article class="deck-panel reveal" data-deck="${deck.id}">
       <div class="deck-head">
@@ -600,7 +601,7 @@ if (drawStartBtn) {
           .join("")}
       </div>
       <div class="deck-break" id="break-${deck.id}" hidden aria-live="polite"></div>
-      <p class="deck-credit">${esc(deck.credit)} · Card meanings on this site are Lydia&rsquo;s own readings, paraphrased in the spirit of the deck.</p>
+      <p class="deck-credit">${esc(deck.credit)}${creditSep}Card meanings on this site are Lydia&rsquo;s own readings, paraphrased in the spirit of the deck.</p>
     </article>`;
   }).join("");
 
