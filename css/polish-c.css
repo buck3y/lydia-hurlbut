@@ -1,0 +1,163 @@
+/* ============================================================
+   POLISH C — about.html + faq.html craft pass
+   Teal family on oat paper, olive as the quiet accent.
+   Loaded after styles.css: refines the about hero, the deck
+   shelf, and the FAQ accordion. Never re-themes, no new hues.
+   ============================================================ */
+
+/* ---------- About: hero grid ---------- */
+
+/* Portrait mount: a second keyline inside the mat, like a framed
+   print. The offset arch echo behind the frame (styles.css) stays. */
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Approach: a hair of tilt, no lift — the portrait stays put. */
+.about-visual:hover .portrait-frame {
+  transform: rotate(-0.6deg);
+}
+
+/* Credential stamp: a quiet signature seal, not a tracked label. */
+.about-badge {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+  color: var(--on-surface);
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--outline-variant));
+}
+.about-badge .badge-icon::before {
+  font-size: 1.25rem;
+  color: var(--olive);
+}
+
+/* Bullet marks: small olive asterisks instead of loud teal ones. */
+.about-points .spark::before {
+  font-size: 1.05rem;
+  color: var(--olive);
+}
+
+/* ---------- About: the deck library as a curated shelf ---------- */
+
+/* The intro follows the left-set headline instead of floating centered. */
+.decks-intro {
+  text-align: left;
+  margin-inline: 0;
+}
+
+/* Covers get a hairline mat so each deck reads as a picked item. */
+.deck-art {
+  padding: 7px;
+  background: var(--surface-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+}
+
+/* Author line: sentence case and quiet — a colophon, not a kicker. */
+.deck-by {
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--on-surface-variant);
+}
+
+/* Card chips: calm hover tint instead of a lift; selected stays ringed.
+   min-height keeps text-only chips (decks without card art) at a 44px tap. */
+.deck-card {
+  min-height: 44px;
+  transition: border-color var(--dur-state) var(--ease-state),
+    background var(--dur-state) var(--ease-state);
+}
+.deck-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface-lowest));
+}
+.deck-card.sel {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface-lowest));
+}
+.deck-card img {
+  border: 1px solid var(--outline-variant);
+}
+
+/* Labels inside an open reading: sentence case, small, teal. */
+.deck-break-deck {
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.deck-break-life span {
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Credit + paraphrase line: one quiet colophon size. */
+.deck-credit {
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+/* ---------- FAQ: the +/− reads as a control ---------- */
+
+.faq-list { gap: 0.9rem; }
+
+.faq .faq-list details {
+  border-color: color-mix(in srgb, var(--primary) 12%, var(--outline-variant));
+}
+.faq .faq-list details[open] {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
+  background: color-mix(in srgb, var(--primary) 3%, var(--surface-lowest));
+}
+
+/* The glyph becomes a round keyline control: + closed, − open. */
+.faq-list summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--outline-variant));
+  border-radius: 50%;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--primary);
+  transition: border-color var(--dur-state) var(--ease-state),
+    background var(--dur-state) var(--ease-state);
+}
+.faq-list summary:hover::after {
+  transform: none;
+  border-color: var(--primary);
+}
+
+/* Open reads obviously: teal question, filled − circle, tinted row. */
+.faq-list details[open] summary { color: var(--primary); }
+.faq-list details[open] summary::after {
+  content: "\2212";
+  transform: none;
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.faq-list details[open] summary:hover::after {
+  transform: none;
+}
+
+.faq-list details p {
+  margin-top: 1rem;
+  max-width: 62ch;
+}
