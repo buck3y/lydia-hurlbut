@@ -1191,6 +1191,10 @@ h1, h2 {
   font-size: 0.98rem;
 }
 
+.pricing-note a {
+  color: var(--primary);
+}
+
 /* ---------- Testimonials ---------- */
 .testimonial-grid {
   display: grid;
