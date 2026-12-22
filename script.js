@@ -465,6 +465,7 @@ function showReading() {
         <input type="hidden" name="cards" value="${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name})" />
         <input type="hidden" name="intention" value="${intention.replace(/"/g, '&quot;')}" />
         <button type="submit" class="btn btn-primary">Request my free consult</button>
+        <p class="book-hint">After you submit, I&rsquo;ll reply with two or three times &mdash; nothing is booked until you confirm.</p>
         <p class="book-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -512,7 +513,7 @@ function wireConsultForm(a, b) {
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !when.value) {
-      status.textContent = "Please add your name, email and a preferred time.";
+      status.textContent = "Please add your name, a valid email, and a preferred time \u2014 that's all I need.";
       return;
     }
     const payload = {
