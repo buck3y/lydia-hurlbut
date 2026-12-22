@@ -1,0 +1,173 @@
+/* ============================================================
+   POLISH A — home page pass (index.html only)
+   Loads after styles.css, so everything here overrides it.
+   Palette discipline: teal family + oat paper + quiet olive only.
+   ============================================================ */
+
+/* ---------- Hero: CTA isolation, mount craft ---------- */
+
+/* Both hero buttons a touch taller and wider apart: the pair holds
+   comfortable tap targets and the filled one still wins on colour. */
+.hero .btn {
+  padding: 0.95rem 2.05rem;
+}
+.hero-copy .hero-cta {
+  gap: 1.1rem;
+}
+
+/* Whitespace isolates the single primary action: extra air between
+   the lead and the CTA row, so the row sits alone in open paper. */
+.hero-copy .hero-sub {
+  margin-bottom: 2.9rem;
+  line-height: 1.7;
+}
+
+/* The plate echo line was the same oat on oat and read as nothing;
+   tint it teal so the portrait and the deck sit on a deliberate
+   double mat in both themes. */
+.hero-visual::before,
+.statement-visual::before {
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* In dark the mat went near-black and the mount vanished into the
+   page; lift it one surface step so photos still sit on paper. */
+[data-theme="dark"] .hero-visual,
+[data-theme="dark"] .statement-visual {
+  background: var(--surface-low);
+}
+
+/* Plate captions read as inscriptions: centred under the image in
+   both bands, one quiet voice, never competing with the headline. */
+.hero-visual .hand-note,
+.statement-visual .hand-note {
+  text-align: center;
+  margin-top: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+/* ---------- Statement band: mark and band seams ---------- */
+
+/* The asterisk mark floated a full 2rem above the quote; pull it in
+   so it hangs over the first line instead of drifting off it. */
+.statement-quote {
+  padding-top: 1.5rem;
+}
+.statement-quote::before {
+  top: -0.2rem;
+  font-size: 1.7rem;
+}
+
+/* The home page was losing ~200px of empty wash between the
+   statement and the testimonials; tighten both seams. */
+.statement {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+.section.testimonials {
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+/* ---------- Testimonials: quote-card feel ---------- */
+
+/* A longer stack floor so the longest quote never spills onto the
+   controls on phones, and more air inside the card itself. */
+.t-stack {
+  min-height: 300px;
+}
+.t-card {
+  padding: 2.4rem 2.5rem;
+  border-color: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.t-card::after {
+  border-color: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.t-card p {
+  line-height: 1.6;
+}
+/* The service tag carries the quiet olive; the name stays neutral. */
+.t-card footer span {
+  color: var(--olive);
+}
+@media (max-width: 700px) {
+  .t-stack {
+    min-height: 372px;
+  }
+  .t-card {
+    padding: 2rem 1.6rem;
+  }
+}
+
+/* ---------- Testimonials: controls ---------- */
+
+/* Dots become 44px buttons with a 9px visual dot centred inside, so
+   every target clears the tap minimum without overlapping its
+   neighbours; the old 9px dot with a 29px ghost hit area is gone. */
+.t-dots {
+  gap: 0.2rem;
+}
+.t-dot {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  transform: none;
+}
+.t-dot::after {
+  content: none;
+}
+.t-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--on-surface-variant);
+  transition: transform 0.25s var(--ease-hover), background 0.25s var(--ease-hover);
+}
+.t-dot.on {
+  background: transparent;
+  transform: none;
+}
+.t-dot.on::before {
+  background: var(--primary);
+  transform: scale(1.35);
+}
+
+/* Arrows keep their quiet fill on hover but drop the scale zoom;
+   a slightly firmer border makes the pair read as controls. */
+.t-controls {
+  gap: 1.4rem;
+  margin-top: 2.1rem;
+}
+.t-arrow {
+  border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+}
+.t-arrow:hover {
+  transform: none;
+}
+
+/* ---------- Footer: top edge, legibility, dead space ---------- */
+
+/* The oat-to-teal seam was a hard cut; dissolve it over the first
+   64px so the footer arrives instead of stopping the page dead. */
+.footer {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--inverse-surface) 82%, var(--background)) 0%,
+    var(--inverse-surface) 4rem
+  );
+}
+
+/* The signature and the fine print were sinking into the inverse
+   surface; quiet olive and a lifted opacity both clear 4.5:1.
+   (The footer is a dark surface in both themes, so the dark-mode
+   olive is the right olive here.) */
+.footer-sign {
+  color: #a9b784;
+}
+.footer-fine {
+  opacity: 0.8;
+}
