@@ -37,7 +37,9 @@
   --on-primary: #f3f0e7;
   /* Interlude wash: deep teal in light, deeper still in dark; ink stays oat on both */
   --interlude-wash: #0d4f5a;
-  --lavender: #5f5199; /* the accent: small doses, ornament and marks only */
+  --lavender: #5f5199; /* the accent: ornament, marks, and quiet washes */
+  --lavender-wash: #eceaf4; /* band tint */
+  --nav-wash: #e3dfed; /* header bar: lavender, but quiet */
   /* the draw island: one dark felt in both themes, tokenized so the
      environment band above it can fade into its exact top edge */
   --draw-island-top: #0c3941;
@@ -123,6 +125,8 @@
   --on-primary: #0b2428;
   --interlude-wash: #071a1d;
   --lavender: #b9aae8;
+  --lavender-wash: #1e1a31;
+  --nav-wash: #262138;
   --primary-hover: #9adbe2;
   --primary-container: #14606b;
   --on-primary-container: #cfe9ec;
@@ -446,14 +450,14 @@ h1, h2 {
   z-index: 100;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  background: color-mix(in srgb, var(--nav-wash) 86%, transparent);
   border-bottom: 1px solid transparent;
   transition: border-color var(--dur-state) var(--ease-state),
               background var(--dur-state) var(--ease-state);
 }
 .nav.scrolled {
-  border-bottom-color: var(--outline-variant);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--lavender) 30%, transparent);
+  background: color-mix(in srgb, var(--nav-wash) 94%, transparent);
 }
 
 .nav-inner {
@@ -502,7 +506,7 @@ h1, h2 {
   transition: color var(--dur-state) var(--ease-state);
 }
 .nav-links a:not(.btn):hover,
-.nav-links a:not(.btn):focus-visible { color: var(--primary); }
+.nav-links a:not(.btn):focus-visible { color: var(--lavender); }
 
 /* Underline grows from the centre on hover/focus */
 .nav-links a:not(.btn)::after {

@@ -186,7 +186,7 @@
 }
 
 /* ---------- Ritual: sticky head, hairline-stepped movements ---------- */
-.ritual { background: transparent; }
+.ritual { background: var(--lavender-wash); }
 
 .ritual-grid {
   display: grid;
@@ -228,21 +228,13 @@
 
 .ritual-step {
   display: grid;
-  grid-template-columns: 4.6rem 1fr;
+  grid-template-columns: 1fr;
   gap: 1.2rem;
   border-top: 1px solid var(--outline-variant);
   padding: 2rem 0 2.2rem;
 }
 
 .ritual-step:last-child { border-bottom: 1px solid var(--outline-variant); }
-
-.ritual-num {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  line-height: 1;
-  color: var(--lavender);
-  font-variant-numeric: tabular-nums;
-}
 
 .ritual-step h3 {
   font-size: 1.5rem;
@@ -361,7 +353,7 @@
   font-weight: 500;
   font-size: clamp(4rem, 8vw, 6.4rem);
   line-height: 1;
-  color: var(--primary);
+  color: var(--lavender);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.9rem;
 }

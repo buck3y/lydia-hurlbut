@@ -169,3 +169,6 @@
     animation: none !important;
   }
 }
+
+/* Lavender hover on in-section links: the accent answers the cursor */
+.section a:not(.btn):hover { color: var(--lavender); }
