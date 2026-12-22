@@ -308,7 +308,8 @@ h1, h2 {
 
 /* Accent = colour only. The old italic + hand-drawn swoosh read as
    template-y, so it's gone everywhere .accent is used. */
-.accent { color: inherit; }
+/* The accent device is voice, not color: Fraunces italic carries it */
+.accent { color: inherit; font-style: italic; }
 .accent-warm { color: inherit; }
 
 /* ---------- Skip link (contract hook — styled here, markup added by another agent) ---------- */
@@ -374,9 +375,16 @@ h1, h2 {
   box-shadow: 0 14px 32px -12px color-mix(in srgb, var(--primary) 60%, transparent);
 }
 
-/* On filled buttons the global primary outline would vanish, so flip it */
-.btn-primary:focus-visible,
-.btn-invert:focus-visible { outline-color: var(--on-primary); }
+/* Two-tone ring: the outline sits outside the button (reads on page
+   surfaces) and an inset ring reads on the fill. Either alone can vanish
+   against one of the two backgrounds; together both themes pass. */
+.btn-primary:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--on-primary);
+}
+.btn-invert:focus-visible {
+  outline-color: var(--on-primary);
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
 
 .btn-ghost {
   background: transparent;
@@ -1106,7 +1114,6 @@ h1, h2 {
 
 /* Digits align in columns on prices and bundle maths */
 .price,
-.bundle-price { font-variant-numeric: tabular-nums; }
 
 .price-meta {
   font-family: var(--font-body);
@@ -1239,14 +1246,6 @@ h1, h2 {
   color: var(--primary);
 }
 
-/* ---------- Testimonials ---------- */
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
 .services-closer {
   margin: 3.4rem auto 0;
   max-width: 46ch;
@@ -1292,44 +1291,6 @@ h1, h2 {
 }
 
 .services-closer a:hover { border-bottom-color: var(--primary); }
-
-.testimonial {
-  background: var(--surface-lowest);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-xl);
-  padding: 2.2rem 1.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-  box-shadow: var(--shadow-ambient);
-  transition: transform var(--dur-hover) var(--ease-hover),
-              box-shadow var(--dur-hover) var(--ease-hover);
-}
-.testimonial:hover { box-shadow: var(--shadow-lift); }
-
-.testimonial p {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--on-surface);
-}
-
-.testimonial footer {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  color: var(--on-surface-variant);
-}
-.testimonial footer span {
-  display: block;
-  color: var(--secondary);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.01em;
-  margin-top: 0.3rem;
-}
 
 /* ---------- FAQ ---------- */
 .faq-list { margin-top: 2.6rem; display: grid; gap: 0.8rem; }
@@ -1549,17 +1510,14 @@ h1, h2 {
    (which share the transform property) are never delayed. Capped at 160ms. */
 .js .service-grid > .reveal.visible,
 .js .pricing-grid > .reveal.visible,
-.js .testimonial-grid > .reveal.visible,
 #deckLibrary > .deck-panel.reveal.visible {
   animation: reveal-in var(--dur-reveal) var(--ease-reveal) backwards;
 }
 .js .service-grid > .reveal.visible:nth-child(2),
 .js .pricing-grid > .reveal.visible:nth-child(2),
-.js .testimonial-grid > .reveal.visible:nth-child(2),
 #deckLibrary > .deck-panel.reveal.visible:nth-child(2) { animation-delay: 80ms; }
 .js .service-grid > .reveal.visible:nth-child(3),
 .js .pricing-grid > .reveal.visible:nth-child(3),
-.js .testimonial-grid > .reveal.visible:nth-child(3),
 #deckLibrary > .deck-panel.reveal.visible:nth-child(3) { animation-delay: 160ms; }
 
 @keyframes reveal-in {
@@ -1778,7 +1736,6 @@ h1, h2 {
   .btn-invert::before { display: none; }
   .js .service-grid > .reveal.visible,
   .js .pricing-grid > .reveal.visible,
-  .js .testimonial-grid > .reveal.visible,
   #deckLibrary > .deck-panel.reveal.visible { animation: none; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -1790,7 +1747,7 @@ h1, h2 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .service-grid, .pricing-grid, .testimonial-grid { grid-template-columns: 1fr 1fr; }
+  .service-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
   .process-grid { grid-template-columns: 1fr; gap: 1.6rem; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .about-visual { max-width: 420px; }
@@ -1840,7 +1797,7 @@ h1, h2 {
   .nav-links a:not(.btn)::after { display: none; } /* no underline in the stacked menu */
   .nav-links .btn { margin: 0.8rem 6% 0; }
 
-  .service-grid, .pricing-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  .service-grid, .pricing-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .hero-stats { gap: 1.8rem; }
   .about-badge { right: 6px; }
@@ -2084,15 +2041,16 @@ h1, h2 {
   border-radius: var(--radius-lg);
   padding: 1.5rem 1.4rem;
   box-shadow: var(--shadow-ambient);
-  transition: transform var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover);
+  transition: box-shadow var(--dur-hover) var(--ease-hover);
 }
-.bundle-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.bundle-card:hover { box-shadow: var(--shadow-lift); }
 .bundle-card h4 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
 .bundle-price {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
   font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 1.7rem;
   color: var(--primary);
 }
@@ -2289,10 +2247,21 @@ h1, h2 {
   color: #f3f0e7;
 }
 .draw .section-kicker { color: #62b3ac; }
-.draw h2 { color: #f3f0e7; }
+.draw h1 { color: #f3f0e7; }
 .draw-label { color: #62b3ac; }
 .draw .btn-primary { background: #62b3ac; color: #0b2428; }
 .draw .btn-primary:hover { background: #8fd0d4; }
+
+/* Ghost buttons on the felt (the hand-off to booking, for instance) take
+   the island teal; the light-theme primary would drown in the felt */
+.section.draw .btn-ghost {
+  color: #62b3ac;
+  border-color: color-mix(in srgb, #62b3ac 45%, transparent);
+}
+.section.draw .btn-ghost:hover {
+  color: #8fd0d4;
+  border-color: #8fd0d4;
+}
 .draw-tie { color: var(--on-surface-variant); }
 .draw-again { color: var(--primary); border-color: var(--outline-variant); }
 .draw-again:hover { background: color-mix(in srgb, var(--primary) 7%, transparent); }
@@ -2584,3 +2553,76 @@ body::after {
 .lost-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.6rem; }
 
 .lost-actions .draw-btn { border-color: color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary); }
+
+/* ---------- Hero scene: the portrait as an object, not a box ---------- */
+
+/* A face-down card peeks from behind the plate, tilted: the deck is the
+   signature, so it enters on the first screen */
+.hero-peek {
+  position: absolute;
+  top: -2.6rem;
+  right: -2.4rem;
+  width: 36%;
+  aspect-ratio: 70 / 120;
+  background: url("../images/oracle-card-back.webp") center / cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+  transform: rotate(8deg);
+  z-index: 0;
+}
+.hero-visual img { position: relative; z-index: 1; }
+
+/* Wax-seal sticker over the plate corner: a mark, not a label */
+.hero-seal {
+  position: absolute;
+  left: -1.7rem;
+  bottom: -2rem;
+  width: clamp(88px, 9vw, 124px);
+  height: auto;
+  color: var(--olive);
+  transform: rotate(-9deg);
+  z-index: 2;
+}
+.seal-text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  fill: currentColor;
+}
+
+/* Vertical edge label in the gutter: the place, stated once, quietly */
+.hero-edge {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  translate: 0 -50%;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--olive);
+  opacity: 0.9;
+}
+@media (max-width: 1100px) {
+  .hero-edge { display: none; }
+  .hero-peek { top: -1.6rem; right: -1rem; width: 30%; }
+  .hero-seal { left: -0.6rem; bottom: -1.4rem; width: 84px; }
+}
+
+/* ---------- Closer: the felt bookend ---------- */
+.closer { text-align: center; padding: clamp(4.5rem, 10vw, 7.5rem) 0; }
+.closer-star {
+  width: 26px;
+  height: 26px;
+  color: #62b3ac; /* island ink: the felt is dark in both themes */
+  margin-bottom: 1.6rem;
+}
+.closer-line {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.45;
+  max-width: 30ch;
+  margin: 0 auto 2.4rem;
+}
+.closer-btn:hover { background: color-mix(in srgb, #62b3ac 8%, transparent); }

@@ -90,10 +90,27 @@
       </div>
       </div>
       <figure class="hero-visual reveal">
+        <span class="hero-peek" aria-hidden="true"></span>
         <img src="images/lydia-portrait.webp" alt="Lydia Space Hurlbut, Reiki Master and intuitive reader" width="853" height="1066" fetchpriority="high" />
         <figcaption class="hand-note">Lydia Space Hurlbut — she listens first</figcaption>
+        <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="sealArc" d="M60 60 m -42 0 a 42 42 0 1 1 84 0 a 42 42 0 1 1 -84 0" />
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="var(--background)" />
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1" />
+          <text class="seal-text">
+            <textPath href="#sealArc">ORACLE · REIKI · THOUSAND OAKS · </textPath>
+          </text>
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M60 47v26M49 53.5l22 13M71 53.5l-22 13" />
+          </g>
+        </svg>
       </figure>
     </div>
+
+    <span class="hero-edge" aria-hidden="true">Thousand Oaks, California &mdash; and wherever you are</span>
 
     <div class="scroll-hint" aria-hidden="true">
       <span></span>
@@ -158,6 +175,17 @@
         <button type="button" class="t-arrow" id="tNext" aria-label="Next testimonial">&rarr;</button>
         <button type="button" class="t-pause" id="tPause" aria-pressed="false">Pause</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSER ================= -->
+  <section class="section draw closer">
+    <div class="container closer-inner">
+      <svg class="closer-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <p class="closer-line reveal">The cards are already waiting, face down, for the question you haven&rsquo;t said out loud yet.</p>
+      <a href="draw.html" class="btn btn-ghost closer-btn reveal">Pull two free cards</a>
     </div>
   </section>
 
