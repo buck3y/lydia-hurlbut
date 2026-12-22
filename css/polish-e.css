@@ -1,4 +1,171 @@
 /* ============================================================
    POLISH E — the header: fixed bar, wordmark, links, controls
    Layered last. Owned exclusively by the header-craft pass.
+
+   Directions honored here:
+   · letterhead, not poster — the scrolled edge is a hairline plus a
+     one-pixel gradient whisper, nothing louder.
+   · every hover is paint-only (color / border / transform on a
+     pseudo-element); no box ever moves or resizes on hover.
+   · tokens only, no hex; dark theme swaps automatically.
    ============================================================ */
+
+/* ---------- Scrolled state: denser paper + two-layer edge ---------- */
+/* styles.css settles at 94% surface and a plain outline-variant hairline.
+   Denser tint (96%) so the bar reads as laid paper over the page, and the
+   hairline carries a whisper of olive so the edge feels warmed, not gray. */
+.nav.scrolled {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--topaz) 24%, var(--outline-variant));
+}
+
+/* The whisper: a 1px gradient sitting on the inner edge of the hairline,
+   teal toward the wordmark, olive toward the controls, faded at both ends.
+   Decorative only — pointer-events off, no layout, no animation. */
+.nav.scrolled::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--primary) 30%, transparent) 22%,
+    color-mix(in srgb, var(--topaz) 30%, transparent) 78%,
+    transparent 100%
+  );
+}
+
+/* ---------- Wordmark lockup ---------- */
+/* 0.3em tracking was doing a lot of shouting for two names; 0.24em keeps
+   the letterhead cadence while letting the glyphs breathe closer. The mark
+   takes the olive token (auto-swaps in dark) against the name's ink, so the
+   crescent reads as a seal beside the signature rather than a second logo. */
+.brand {
+  gap: 0.65rem;
+}
+
+/* Scoped above 640px so styles.css's mobile shrink (0.9rem / 0.18em at
+   max-width 640) still wins there — same specificity, and polish-e loads
+   last, so an unscoped size would silently override the owner's mobile
+   rhythm. */
+@media (min-width: 641px) {
+  .brand {
+    font-size: 1.05rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+.brand-mark {
+  color: var(--olive);
+  font-size: 1.2rem;
+}
+
+/* ---------- Nav links: underline draws in from the left ---------- */
+/* styles.css grows the underline from the center; letterhead rules read
+   left-to-right, so the origin flips. The gradient is teal into a trace of
+   olive so even the hover line is two-toned. Paint only: the link box
+   itself never moves. (polish-b's 44px hit-area padding and compensated
+   underline offset are untouched.) */
+.nav-links {
+  gap: 1.5rem;
+}
+
+.nav-links a:not(.btn)::after {
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    color-mix(in srgb, var(--topaz) 65%, var(--primary))
+  );
+}
+
+/* The held underline for the current page: a touch taller (2px → 2.5px,
+   pseudo-element so no reflow) and olive-led, so "you are here" feels
+   placed rather than defaulted. */
+.nav-links a:not(.btn).is-active::after {
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    var(--topaz),
+    color-mix(in srgb, var(--topaz) 40%, var(--primary))
+  );
+}
+
+/* ---------- Theme toggle: a considered control ---------- */
+/* The ring was outline-variant at full strength, which floats it off the
+   paper. Pull it toward the outline ink so it sits in the composition, and
+   let the hover tint deepen slightly. Still 40px box / 44px min target via
+   polish-b; nothing resizes. */
+.theme-toggle {
+  border-color: color-mix(in srgb, var(--outline) 45%, var(--outline-variant));
+  font-size: 0.95rem;
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--outline-variant));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+/* ---------- Tap-target floor: 44px on every page ---------- */
+/* polish-b.css lifts these on pricing/services only; the other six pages
+   link polish-a/c/d, none of which touch the nav. These are the same lifts
+   the owner already accepted there, applied everywhere via polish-e (which
+   all eight pages link). Static sizes only — nothing resizes on hover. */
+.brand {
+  min-height: 44px;
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-links .btn-small {
+  min-height: 44px;
+}
+
+/* Desktop text links: the boxes stay exactly as drawn (the underline
+   geometry and the gap rhythm are pixel-identical), but a transparent
+   pseudo-element grows the hit zone to >=44px in both dimensions. It sits
+   inside the 72px bar's slack (11px < the 24px of air above/below each
+   link) and the 8px side growth never meets the next link (24px gap). */
+@media (min-width: 701px) {
+  .nav-links a:not(.btn)::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    bottom: -11px;
+    left: -8px;
+    right: -8px;
+  }
+}
+
+/* ---------- Focus rings: visible on oat and on near-black ---------- */
+/* The global ring is 2px var(--primary) at 3px offset — teal on oat (light)
+   and teal on the near-black dark bar both clear contrast, so controls keep
+   it. The one exception: styles.css gives .btn-primary an --on-primary
+   ring, which is oat-on-oat over the light bar. Inside the header, the
+   button ring flips to --primary so it always sits against the paper. */
+.nav a:focus-visible,
+.nav button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------- Reduced motion ---------- */
+/* styles.css never disables the header's own transitions (underline draw,
+   mark rotate, icon crossfade). Collapse them all here rather than fight
+   each selector upstream. */
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav *,
+  .nav *::before,
+  .nav *::after {
+    transition-duration: 1ms !important;
+    animation: none !important;
+  }
+}
