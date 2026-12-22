@@ -15,7 +15,7 @@
 
   /* Gem family — topaz, emerald, tiger's eye */
   --emerald: #1f6b4a;
-  --topaz-ink: #0e6470; /* cyan ink for small text on pale bands */
+  --topaz-ink: #4a3d80; /* cyan ink for small text on pale bands */
 
   /* Section washes — jewel-tinted bands so light mode never reads as white paper */
   --wash-amethyst: #e7e4f0;
@@ -24,34 +24,34 @@
   --wash-rose: #ede4d6;
   --wash-topaz: #efe6cf;
   --wash-emerald: #e4ead9;
-  --wash-dusk: linear-gradient(180deg, #d9ecec 0%, #c6e0e2 100%);
+  --wash-dusk: linear-gradient(180deg, #e4e0f0 0%, #d4cfe8 100%);
 
   /* Navy — the cool anchor that keeps the purples from pooling */
-  --navy: #23474d;
-  --navy-soft: #4a6a70;
-  --wash-indigo: #dce9ea;
-  --wash-indigo-dusk: linear-gradient(180deg, #dbeaea 0%, #c6dede 100%);
+  --navy: #3a3160;
+  --navy-soft: #6a6190;
+  --wash-indigo: #e2def0;
+  --wash-indigo-dusk: linear-gradient(180deg, #e2def0 0%, #d2cce6 100%);
 
   /* Light scheme */
-  --primary: #0f6e7c;
+  --primary: #5f5199;
   --on-primary: #f3f0e7;
   /* Interlude wash: deep teal in light, deeper still in dark; ink stays oat on both */
-  --interlude-wash: #0d4f5a;
+  --interlude-wash: #3b3264;
   --lavender: #5f5199; /* the accent: ornament, marks, and quiet washes */
   --lavender-wash: #eceaf4; /* band tint */
   --nav-wash: #e3dfed; /* header bar: lavender, but quiet */
   /* the draw island: one dark felt in both themes, tokenized so the
      environment band above it can fade into its exact top edge */
-  --draw-island-top: #0c3941;
-  --draw-island-bottom: #08272d;
+  --draw-island-top: #322a56;
+  --draw-island-bottom: #251e44;
   --interlude-ink: #f3f0e7;
-  --primary-hover: #15808f;
-  --primary-container: #0f6e7c;
-  --on-primary-container: #cfe9ec;
-  --secondary: #0f6e7c;
+  --primary-hover: #7161ad;
+  --primary-container: #5f5199;
+  --on-primary-container: #e6e2f4;
+  --secondary: #5f5199;
   --on-secondary: #ffffff;
-  --secondary-container: #dce9ec;
-  --on-secondary-container: #0f6e7c;
+  --secondary-container: #e4e0f0;
+  --on-secondary-container: #5f5199;
   --tertiary: #1f6b4a;
   --on-tertiary: #ffffff;
   --tertiary-container: #2c7a58;
@@ -70,23 +70,23 @@
   --surface-container: #e3dfd1;
   --surface-high: #dad5c5;
   --surface-highest: #d0cbb9;
-  --on-surface: #14343b;
+  --on-surface: #241f38;
   --surface-variant: #dcd8ca;
-  --on-surface-variant: #46565a;
-  --outline: #64777a;
+  --on-surface-variant: #55506a;
+  --outline: #7a7490;
   --outline-variant: #d3cec0;
-  --inverse-surface: #0e343b;
-  --inverse-on-surface: #e9efec;
-  --inverse-primary: #6ac3cd;
-  --featured-tag-ink: #0b2428; /* ink for the tag on an inverse-primary pill (light) */
-  --gold: #0f6e7c;
+  --inverse-surface: #2a2344;
+  --inverse-on-surface: #ece9f4;
+  --inverse-primary: #b9aae8;
+  --featured-tag-ink: #14101f; /* ink for the tag on an inverse-primary pill (light) */
+  --gold: #5f5199;
 
   /* Aura glows (hero + decorative washes) */
-  --glow-quartz: rgba(214, 232, 228, 0.8);
+  --glow-quartz: rgba(228, 224, 240, 0.8);
   --glow-blush: rgba(240, 231, 214, 0.8);
   --glow-rose: rgba(169, 118, 47, 0.12);
-  --glow-amethyst: rgba(20, 84, 92, 0.1);
-  --portrait-wash: linear-gradient(155deg, #f1efe6 0%, #dfeae7 55%, #efe7d8 100%);
+  --glow-amethyst: rgba(95, 81, 153, 0.1);
+  --portrait-wash: linear-gradient(155deg, #f1efe6 0%, #e4e0f0 55%, #efe7d8 100%);
 
   /* Typography — Newsreader display, Karla body, italic margin notes */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -106,8 +106,8 @@
   --radius-full: 999px;
 
   /* Elevation — diffused amethyst ambience */
-  --shadow-ambient: 0 16px 40px -12px rgba(12, 42, 46, 0.1);
-  --shadow-lift: 0 24px 56px -16px rgba(12, 42, 46, 0.18);
+  --shadow-ambient: 0 16px 40px -12px rgba(30, 25, 48, 0.1);
+  --shadow-lift: 0 24px 56px -16px rgba(30, 25, 48, 0.18);
 
   /* Motion — unhurried, fluid, calming */
   --ease-state: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -121,19 +121,19 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --primary: #6ac3cd;
-  --on-primary: #0b2428;
-  --interlude-wash: #071a1d;
+  --primary: #b9aae8;
+  --on-primary: #14101f;
+  --interlude-wash: #100c1e;
   --lavender: #b9aae8;
   --lavender-wash: #1e1a31;
   --nav-wash: #262138;
-  --primary-hover: #9adbe2;
-  --primary-container: #14606b;
-  --on-primary-container: #cfe9ec;
-  --secondary: #6ac3cd;
-  --on-secondary: #0b2428;
-  --secondary-container: #1d4a44;
-  --on-secondary-container: #a5d8d2;
+  --primary-hover: #d0c5f0;
+  --primary-container: #4a3f78;
+  --on-primary-container: #e6e2f4;
+  --secondary: #b9aae8;
+  --on-secondary: #14101f;
+  --secondary-container: #332b56;
+  --on-secondary-container: #d5cdf0;
   --tertiary: #8cc9a8;
   --on-tertiary: #10301f;
   --tertiary-container: #2c5a41;
@@ -142,26 +142,26 @@
   --on-error: #690005;
   --error-container: #93000a;
   --on-error-container: #ffdad6;
-  --background: #0b2428;
-  --on-background: #e4edea;
-  --surface: #0e2a2e;
-  --surface-dim: #0b2428;
-  --surface-bright: #1c4246;
-  --surface-lowest: #081b1e;
-  --surface-low: #123135;
-  --surface-container: #16383c;
-  --surface-high: #1c4246;
-  --surface-highest: #224c50;
-  --on-surface: #e4edea;
-  --surface-variant: #1c4246;
-  --on-surface-variant: #a8bdba;
-  --outline: #6e8582;
-  --outline-variant: #24494d;
-  --inverse-surface: #081d20;
-  --inverse-on-surface: #dfe9e6;
-  --inverse-primary: #6ac3cd;
-  --featured-tag-ink: #0b2428; /* ink for the tag on an inverse-primary pill (dark) */
-  --gold: #6ac3cd;
+  --background: #14101f;
+  --on-background: #ece9f4;
+  --surface: #191428;
+  --surface-dim: #14101f;
+  --surface-bright: #2a2344;
+  --surface-lowest: #100c1a;
+  --surface-low: #1d1830;
+  --surface-container: #241e3a;
+  --surface-high: #2a2344;
+  --surface-highest: #322a52;
+  --on-surface: #ece9f4;
+  --surface-variant: #2a2344;
+  --on-surface-variant: #b6b0c8;
+  --outline: #847d9c;
+  --outline-variant: #332c50;
+  --inverse-surface: #241e3a;
+  --inverse-on-surface: #ece9f4;
+  --inverse-primary: #b9aae8;
+  --featured-tag-ink: #14101f; /* ink for the tag on an inverse-primary pill (dark) */
+  --gold: #b9aae8;
 
   /* Dark contrast audit: --on-surface-variant (#cdc3ce) measures ≥10:1 on every
      dark surface, .deck-credit inherits it, and .deck-by (--secondary #f6b7ae)
@@ -171,28 +171,28 @@
 
   /* Gem family — dark: lit facets */
   --emerald: #8cc9a8;
-  --topaz-ink: #6ac3cd;
+  --topaz-ink: #b9aae8;
 
   /* Section washes — dark: deep mineral bands */
-  --wash-amethyst: #123135;
-  --wash-quartz: #0c2629;
-  --wash-blush: #11282b;
-  --wash-rose: #132a26;
-  --wash-topaz: #122b2f;
+  --wash-amethyst: #1d1830;
+  --wash-quartz: #161226;
+  --wash-blush: #191430;
+  --wash-rose: #1a1531;
+  --wash-topaz: #191428;
   --wash-emerald: #142a22;
-  --wash-dusk: linear-gradient(180deg, #123438 0%, #0c2629 100%);
+  --wash-dusk: linear-gradient(180deg, #1d1830 0%, #161226 100%);
 
   /* Navy — dark: deep indigo anchor */
-  --navy: #10343a;
-  --navy-soft: #9fc4c0;
-  --wash-indigo: #0f2e33;
-  --wash-indigo-dusk: linear-gradient(180deg, #0d3a44 0%, #0a2a30 100%);
+  --navy: #221c38;
+  --navy-soft: #b6b0c8;
+  --wash-indigo: #191428;
+  --wash-indigo-dusk: linear-gradient(180deg, #2a2344 0%, #201a36 100%);
 
-  --glow-quartz: rgba(106, 195, 205, 0.06);
-  --glow-blush: rgba(106, 195, 205, 0.05);
-  --glow-rose: rgba(106, 195, 205, 0.08);
-  --glow-amethyst: rgba(14, 107, 82, 0.18);
-  --portrait-wash: linear-gradient(155deg, #0e2a2e 0%, #0e3a2e 55%, #16281f 100%);
+  --glow-quartz: rgba(185, 170, 232, 0.06);
+  --glow-blush: rgba(185, 170, 232, 0.05);
+  --glow-rose: rgba(185, 170, 232, 0.08);
+  --glow-amethyst: rgba(95, 81, 153, 0.18);
+  --portrait-wash: linear-gradient(155deg, #191428 0%, #241e3a 55%, #1a1531 100%);
 
   --shadow-ambient: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 24px 56px -16px rgba(0, 0, 0, 0.6);
@@ -2255,7 +2255,7 @@ h1, h2 {
   width: 88px;
   aspect-ratio: 5 / 8;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(106, 195, 205, 0.28);
+  border: 1px solid rgba(185, 170, 232, 0.28);
   border-radius: var(--radius-md);
   display: grid;
   place-items: center;
@@ -2302,21 +2302,21 @@ h1, h2 {
   background: linear-gradient(180deg, var(--draw-island-top) 0%, var(--draw-island-bottom) 100%);
   color: #f3f0e7;
 }
-.draw .section-kicker { color: #6ac3cd; }
+.draw .section-kicker { color: #b9aae8; }
 .draw h1 { color: #f3f0e7; }
-.draw-label { color: #6ac3cd; }
-.draw .btn-primary { background: #6ac3cd; color: #0b2428; }
-.draw .btn-primary:hover { background: #9adbe2; }
+.draw-label { color: #b9aae8; }
+.draw .btn-primary { background: #b9aae8; color: #14101f; }
+.draw .btn-primary:hover { background: #d0c5f0; }
 
 /* Ghost buttons on the felt (the hand-off to booking, for instance) take
    the island teal; the light-theme primary would drown in the felt */
 .section.draw .btn-ghost {
-  color: #6ac3cd;
-  border-color: color-mix(in srgb, #6ac3cd 45%, transparent);
+  color: #b9aae8;
+  border-color: color-mix(in srgb, #b9aae8 45%, transparent);
 }
 .section.draw .btn-ghost:hover {
-  color: #9adbe2;
-  border-color: #9adbe2;
+  color: #d0c5f0;
+  border-color: #d0c5f0;
 }
 .draw-tie { color: var(--on-surface-variant); }
 .draw-again { color: var(--primary); border-color: var(--outline-variant); }
@@ -2435,13 +2435,13 @@ body::after {
 
 .draw-btn {
   background: transparent;
-  border: 1px solid #6ac3cd;
-  color: #6ac3cd;
+  border: 1px solid #b9aae8;
+  color: #b9aae8;
   border-radius: var(--radius-xs);
   white-space: nowrap;
 }
 
-.draw-btn:hover { background: rgba(106, 195, 205, 0.12); }
+.draw-btn:hover { background: rgba(185, 170, 232, 0.12); }
 
 .draw-credit {
   margin-top: 1.8rem;
@@ -2458,7 +2458,7 @@ body::after {
   display: grid;
   place-items: center;
   min-height: 430px;
-  background: radial-gradient(62% 55% at 50% 46%, rgba(106, 195, 205, 0.10), transparent 72%);
+  background: radial-gradient(62% 55% at 50% 46%, rgba(185, 170, 232, 0.10), transparent 72%);
 }
 
 .draw-deck-stand > div,
@@ -2490,7 +2490,7 @@ body::after {
   position: absolute;
   inset: 12% 20%;
   transform: translate(13px, 13px) rotate(-4deg);
-  border: 1px solid rgba(106, 195, 205, 0.35);
+  border: 1px solid rgba(185, 170, 232, 0.35);
   border-radius: 46% 46% 10px 10px / 26% 26% 10px 10px;
   z-index: 0;
 }
@@ -2502,7 +2502,7 @@ body::after {
   margin: 2.2rem 0 1.6rem;
   max-width: 560px;
   background: #f6f2e8;
-  color: #14343b;
+  color: #241f38;
   border: 1px solid rgba(14, 52, 59, 0.25);
   border-radius: var(--radius-xs);
   padding: 1.8rem 1.9rem 1.6rem;
@@ -2515,7 +2515,7 @@ body::after {
   position: absolute;
   inset: 0;
   transform: translate(10px, 10px);
-  border: 1px solid rgba(106, 195, 205, 0.4);
+  border: 1px solid rgba(185, 170, 232, 0.4);
   border-radius: var(--radius-xs);
   z-index: -1;
 }
@@ -2545,7 +2545,7 @@ body::after {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #0f6e7c;
+  color: #5f5199;
 }
 
 #consultForm input {
@@ -2555,7 +2555,7 @@ body::after {
   border: 1px solid rgba(14, 52, 59, 0.3);
   border-radius: var(--radius-xs);
   background: #fbf9f2;
-  color: #14343b;
+  color: #241f38;
 }
 
 #consultForm input:focus {
@@ -2670,7 +2670,7 @@ body::after {
 .closer-star {
   width: 26px;
   height: 26px;
-  color: #6ac3cd; /* island ink: the felt is dark in both themes */
+  color: #b9aae8; /* island ink: the felt is dark in both themes */
   margin-bottom: 1.6rem;
 }
 .closer-line {
@@ -2681,7 +2681,7 @@ body::after {
   max-width: 30ch;
   margin: 0 auto 2.4rem;
 }
-.closer-btn:hover { background: color-mix(in srgb, #6ac3cd 8%, transparent); }
+.closer-btn:hover { background: color-mix(in srgb, #b9aae8 8%, transparent); }
 
 /* ---------- Shared display-title grammar (index, draw, contact) ---------- */
 /* One volume for every opening: display-scale Fraunces whose lines rise out

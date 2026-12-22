@@ -368,3 +368,39 @@
   .number { padding: 1.8rem 0; }
   .number + .number { border-left: none; border-top: 1px solid var(--outline-variant); }
 }
+
+/* ---------- Hand-mounted prints: tape, flourish, staggered ledger ---------- */
+
+/* Torn tape at opposite corners so each print reads mounted by hand */
+.hero-visual::after,
+.statement-visual::after {
+  content: "";
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: color-mix(in srgb, var(--background) 76%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--on-surface) 9%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--on-surface) 9%, transparent);
+  box-shadow: 0 1px 3px rgba(20, 16, 31, 0.12);
+  clip-path: polygon(2% 18%, 9% 4%, 22% 12%, 38% 0%, 55% 10%, 71% 2%, 88% 12%, 98% 6%, 96% 82%, 84% 96%, 66% 86%, 49% 98%, 31% 88%, 14% 96%, 4% 84%);
+  pointer-events: none;
+  z-index: 3;
+}
+.hero-visual::after { top: -12px; left: -26px; transform: rotate(-38deg); }
+.statement-visual::after { top: -12px; right: -26px; transform: rotate(38deg); }
+
+/* Two-pass hand-drawn underline under the hero title */
+.hero-flourish {
+  display: block;
+  width: 12rem;
+  height: auto;
+  color: var(--lavender);
+  margin: 1rem 0 0;
+}
+
+/* The ledger loses its box so the figures can sit off-baseline */
+@media (min-width: 761px) {
+  .numbers-grid { border-top: none; border-bottom: none; }
+  .number:nth-child(2) { margin-top: 2.4rem; }
+  .number:nth-child(3) { margin-top: 4.8rem; }
+}
