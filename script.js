@@ -709,3 +709,28 @@ document.addEventListener("keydown", (e) => {
     }
   });
 });
+// The stat band counts up once when it first enters the view. Reduced
+// motion keeps the printed figures with no animation at all.
+(() => {
+  const vals = document.querySelectorAll(".number-val");
+  if (!vals.length || REDUCED_MOTION) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      io.unobserve(entry.target);
+      const el = entry.target;
+      const target = parseInt(el.textContent, 10);
+      if (Number.isNaN(target)) continue;
+      const start = performance.now();
+      const dur = 900;
+      const step = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.6 });
+  vals.forEach((v) => io.observe(v));
+})();

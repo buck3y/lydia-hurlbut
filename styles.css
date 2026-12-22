@@ -39,6 +39,10 @@
   --on-primary: #f3f0e7;
   /* Interlude wash: deep teal in light, deeper still in dark; ink stays oat on both */
   --interlude-wash: #10454b;
+  /* the draw island: one dark felt in both themes, tokenized so the
+     environment band above it can fade into its exact top edge */
+  --draw-island-top: #0f343a;
+  --draw-island-bottom: #0b2a2f;
   --interlude-ink: #f3f0e7;
   --primary-hover: #1b6670;
   --primary-container: #14545c;
@@ -2295,7 +2299,7 @@ h1, h2 {
    copy and the intention input take their ink from polish-d's scoped
    --draw-ink-* ramp. */
 .section.draw {
-  background: linear-gradient(180deg, #0f343a 0%, #0b2a2f 100%);
+  background: linear-gradient(180deg, var(--draw-island-top) 0%, var(--draw-island-bottom) 100%);
   color: #f3f0e7;
 }
 .draw .section-kicker { color: #62b3ac; }

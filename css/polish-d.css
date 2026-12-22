@@ -417,9 +417,51 @@
     transition-duration: 1ms;
   }
 }
-/* The draw island's text column is narrow by design; the shared display
-   title drops to island scale there so each masked line holds in one row. */
-.draw .hero-title {
-  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
-  max-width: 14ch;
+/* ---------- Environment bands (draw + contact openings) ----------
+   The Luxury Presence grammar, translated: name over environment. A
+   full-bleed plate, deck art under a deep teal wash, oat ink, and a
+   gradient fade into the paper below. No motion attached; the wash is
+   already dark-theme-native. */
+.env-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--interlude-wash);
+  color: var(--interlude-ink);
+  padding: clamp(5rem, 12vh, 8rem) 0 clamp(4.5rem, 10vh, 7rem);
+}
+.env-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--env-art, none) center 40% / cover no-repeat;
+  opacity: 0.2;
+}
+.env-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 6rem;
+  z-index: 0;
+  background: linear-gradient(to bottom, transparent, var(--background));
+  pointer-events: none;
+}
+.env-hero-inner { position: relative; z-index: 1; }
+.env-hero .hero-title { color: var(--interlude-ink); }
+.env-hero-sub {
+  margin-top: 1.4rem;
+  max-width: 46ch;
+  font-size: 1.06rem;
+  opacity: 0.85;
+}
+
+.draw-env { --env-art: url("../images/oracle-card-back.webp"); }
+.contact-env { --env-art: url("../images/card-pull-flatlay.webp"); }
+
+/* the draw band closes onto the felt island below it, not onto paper */
+.draw-env::after {
+  background: linear-gradient(to bottom, transparent, var(--draw-island-top));
 }
