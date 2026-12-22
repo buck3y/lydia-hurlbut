@@ -244,7 +244,10 @@ document.addEventListener("click", (e) => {
       card.style.opacity = pos === 0 ? "1" : pos === 1 ? "0.55" : "0";
       card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
     });
-    dots.forEach((d, i) => d.classList.toggle("on", i === current));
+    dots.forEach((d, i) => {
+      d.classList.toggle("on", i === current);
+      d.setAttribute("aria-current", i === current ? "true" : "false");
+    });
   }
 
   function go(next) {
@@ -299,6 +302,18 @@ document.addEventListener("click", (e) => {
       timer = null;
     }
   };
+  // Keyboard users get the same pause: focus inside the stack or its
+  // controls stops the auto-advance, focus leaving resumes it
+  document.addEventListener("focusin", (e) => {
+    const inside =
+      stack.contains(e.target) ||
+      dotsBox.contains(e.target) ||
+      e.target === prevBtn ||
+      e.target === nextBtn;
+    if (inside) pause();
+    else restart();
+  });
+
   [stack, prevBtn, nextBtn].forEach((el) => {
     el.addEventListener("mouseenter", pause);
     el.addEventListener("mouseleave", restart);

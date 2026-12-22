@@ -1,52 +1,58 @@
-# Lydia Hurlbut — Website
+# Lydia Space Hurlbut — website
 
-Professional single-page site for oracle card readings, spiritual clairvoyance, and Reiki energy healing.
-Built on the **Lumina Quartz** design system (Google Stitch export, kept in `stitch-export/`):
-milky quartz surfaces, deep amethyst, rose gold accents — Crimson Pro + Commissioner type,
-light/dark themes that follow the OS with a manual toggle.
+Static site for oracle readings, Reiki healing and intuitive clarity.
+Plain HTML / CSS / JS, no build step, served by GitHub Pages:
+<https://buck3y.github.io/lydia-hurlbut/>
 
-## Files
+## Pages
 
 | File | Purpose |
-|---|---|
-| `index.html` | All page content & structure |
-| `styles.css` | Theme, layout, animations |
-| `script.js` | Nav, scroll reveals, counters, form handling |
+| --- | --- |
+| `index.html` | Home: hero, statement, services teaser, testimonial stack |
+| `services.html` | The three readings and what a session looks like |
+| `draw.html` | Free two-card pull (interactive) + free 20-minute consult booking |
+| `pricing.html` | Single sessions and bundles |
+| `about.html` | Lydia, credentials, and the deck library |
+| `faq.html` | Questions people actually ask |
+| `contact.html` | Contact form (composes a real mailto) and details |
+| `404.html` | Branded not-found page, `noindex` |
 
-No build step, no dependencies. Open `index.html` directly, or serve the folder:
+## Structure
 
-```bash
-python3 -m http.server 8000
-# → http://localhost:8000
-```
+- `styles.css` — the whole design system: tokens (light + dark), layout,
+  components. Type is Fraunces (display) + Hanken Grotesk (body).
+- `script.js` — theme toggle, mobile nav, scroll reveals, card pull,
+  consult form, testimonial stack, keyboard support.
+- `cards.js` — deck and card data (names, blurbs, attribution). Card
+  meanings are Lydia's paraphrases; keep the disclaimer line.
+- `images/` — WebP photography, card backs and deck covers.
+- `apps-script/Code.gs` + `BOOKING-SETUP.md` — the optional Google
+  Calendar booking backend. Until Lydia deploys it, `BOOKING_URL` in
+  `script.js` stays empty and the consult form falls back to mailto.
 
-## Sections
+## Design rules (do not regress)
 
-Hero → marquee → About → Services → How It Works → Pricing → Testimonials → FAQ → Contact/booking → Footer
+- One teal family + oat paper + quiet olive. No orange, brass, gold,
+  purple, blue or pink in any token, literal or image.
+- No tracked ALL-CAPS kickers, no middle-dot meta strings, no `→`
+  appended to links, no colored single word inside a headline, no
+  fade-slide-up on every section, no hover lift on every card.
+- Animations are simple; `prefers-reduced-motion` degrades motion,
+  never hides content.
+- Body text 4.5:1, large text 3:1, tap targets 44px, visible focus rings.
+- One primary CTA per page; whitespace isolates it.
+- Forms never fake a submission. The contact form composes a mailto;
+  the consult form falls back to mailto until `BOOKING_URL` is live.
+- Copy stays trauma-informed: no predictive claims, no medical advice.
 
-## Before going live — fill in the placeholders
+## Local preview
 
-Search `index.html` for these and replace with real info:
+Any static server works, e.g. `python3 -m http.server 8014` from this
+directory. There is no build step; edits are live on refresh.
 
-1. **Contact details** — email, phone, city, hours (in the `#contact` section, marked with `TODO`)
-2. **Social links** — Instagram / Facebook / YouTube `href="#"` placeholders
-3. **Pricing** — $60 / $120 / $90 are example prices
-4. **Testimonials** — replace sample quotes with real client words (with permission)
-5. **Stats** — "15+ years", "2,400+ readings" in the hero are placeholders
-6. **Photo** — the About section uses a styled placeholder; swap the
-   `.portrait-placeholder` div for `<img src="lydia.jpg" alt="Lydia Hurlbut" />`
-7. **Booking form** — currently shows a demo confirmation. To receive real
-   submissions without a backend, use a form service (e.g. formspree.io) and set
-   the form's `action` (see the comment inside the `<form>` tag in `index.html`)
+## Credits
 
-## Deploy options
-
-Any static host works: GitHub Pages, Netlify, Vercel, Cloudflare Pages, or plain
-shared hosting — just upload the three files.
-
-## Accessibility & robustness notes
-
-- Scroll-reveal animations only hide content when JavaScript is on
-  (`.js` class on `<html>`), so no-JS visitors and search crawlers see everything.
-- `prefers-reduced-motion` disables animations.
-- Semantic landmarks, labeled form fields, aria-live form status.
+Deck artwork belongs to its publishers (see the deck library on
+`about.html`); card meanings are Lydia's paraphrases, not the
+publishers' text. Paper texture from GraphicBurger's natural paper
+textures pack. Photography of Lydia used with her permission.
