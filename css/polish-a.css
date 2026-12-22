@@ -314,3 +314,44 @@
   .hero-title .line-in { animation: none; transform: none; }
   .closer::before { animation: none; }
 }
+
+/* ---------- The practice in plain numbers (stat band, hairline-divided) ---------- */
+/* LP's stat-callout grammar (6x / 3x / 40%+) rebuilt honestly: figures that
+   are true of the practice, set at display size, divided by hairlines rather
+   than boxed into cards. */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.number {
+  padding: 2.6rem 2rem 2.8rem;
+}
+
+.number + .number {
+  border-left: 1px solid var(--outline-variant);
+}
+
+.number-val {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(4rem, 8vw, 6.4rem);
+  line-height: 1;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.9rem;
+}
+
+.number p {
+  color: var(--on-surface-variant);
+  max-width: 26ch;
+}
+
+@media (max-width: 760px) {
+  .numbers-grid { grid-template-columns: 1fr; }
+  .number { padding: 1.8rem 0; }
+  .number + .number { border-left: none; border-top: 1px solid var(--outline-variant); }
+}
