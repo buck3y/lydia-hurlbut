@@ -140,7 +140,7 @@ window.LYDIA_CARDS = [
         art: "images/ag-signs-and-reminders.webp",
         meaning:
           "You are being spoken to in the language of repetition. The song, the number, the stranger's words — they are not noise; they are addressed to you.",
-        life: "Write down what keeps repeating. By the third time you will see the message.",
+        life: "Write down what keeps repeating. The third appearance is usually where the message lives.",
         energy: "repetition · being spoken to",
         sealed:
           "In session, Lydia reads the repeats in your life together — the synchronicities you have been minimizing — and translates the pattern."
@@ -229,7 +229,7 @@ window.LYDIA_CARDS = [
       {
         title: "Sisterhood",
         meaning:
-          "Your intuition has been lonely. Among those who see as you see, you will never have to translate yourself again.",
+          "Your intuition has been lonely. Among those who see as you see, there is no more translating yourself.",
         life: "Find one person this month who speaks your silence fluently."
       },
       {
