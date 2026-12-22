@@ -268,7 +268,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h2 {
+h1, h2 {
   font-size: clamp(1.9rem, 3.6vw, 2.625rem); /* display-md → headline-lg */
   font-weight: 600;
   margin-bottom: 1rem;
