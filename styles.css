@@ -37,6 +37,9 @@
   /* Light scheme */
   --primary: #14545c;
   --on-primary: #f3f0e7;
+  /* Interlude wash: deep teal in light, deeper still in dark; ink stays oat on both */
+  --interlude-wash: #10454b;
+  --interlude-ink: #f3f0e7;
   --primary-hover: #1b6670;
   --primary-container: #14545c;
   --on-primary-container: #cfe5e2;
@@ -116,6 +119,7 @@
 
   --primary: #62b3ac;
   --on-primary: #0b2428;
+  --interlude-wash: #071a1d;
   --primary-hover: #8fd0d4;
   --primary-container: #1b6670;
   --on-primary-container: #cfe5e2;
@@ -2634,3 +2638,38 @@ body::after {
   margin: 0 auto 2.4rem;
 }
 .closer-btn:hover { background: color-mix(in srgb, #62b3ac 8%, transparent); }
+
+/* ---------- Shared display-title grammar (index, draw, contact) ---------- */
+/* One volume for every opening: display-scale Fraunces whose lines rise out
+   of overflow masks once on load. Reduced motion collapses to static lines. */
+.hero-title {
+  font-size: clamp(3rem, 6.8vw, 5.6rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  max-width: 16ch;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* keeps descenders inside the mask */
+  margin-bottom: -0.08em;
+}
+
+.hero-title .line-in {
+  display: block;
+  transform: translateY(112%);
+  animation: line-rise 760ms var(--ease-reveal) forwards;
+}
+
+.hero-title .line:nth-child(2) .line-in { animation-delay: 130ms; }
+.hero-title .line:nth-child(3) .line-in { animation-delay: 260ms; }
+
+@keyframes line-rise {
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .line-in { animation: none; transform: none; }
+}

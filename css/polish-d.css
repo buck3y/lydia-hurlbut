@@ -417,3 +417,9 @@
     transition-duration: 1ms;
   }
 }
+/* The draw island's text column is narrow by design; the shared display
+   title drops to island scale there so each masked line holds in one row. */
+.draw .hero-title {
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
+  max-width: 14ch;
+}

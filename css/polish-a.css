@@ -177,34 +177,6 @@
    Fraunces, lines that rise out of a mask once on load, one sticky column,
    one slow breath in the felt. All motion collapses under reduced-motion. */
 
-.hero-title {
-  font-size: clamp(3rem, 6.8vw, 5.6rem);
-  line-height: 1.05;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  max-width: 16ch;
-}
-
-.hero-title .line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em; /* keeps descenders inside the mask */
-  margin-bottom: -0.08em;
-}
-
-.hero-title .line-in {
-  display: block;
-  transform: translateY(112%);
-  animation: line-rise 760ms var(--ease-reveal) forwards;
-}
-
-.hero-title .line:nth-child(2) .line-in { animation-delay: 130ms; }
-.hero-title .line:nth-child(3) .line-in { animation-delay: 260ms; }
-
-@keyframes line-rise {
-  to { transform: translateY(0); }
-}
-
 /* Statement quote steps up to display size so the band reads as a plate,
    not a paragraph. */
 .statement-quote {
@@ -311,8 +283,57 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-title .line-in { animation: none; transform: none; }
   .closer::before { animation: none; }
+}
+
+/* ---------- Full-bleed interlude: the deck library, as a storefront band ---------- */
+/* Chernov-style storefront band (full-bleed image, washed overlay, text plate +
+   CTA) rebuilt as a felt interlude: card-back art under a deep-teal wash, oat
+   ink, one ghost button whose focus ring stays readable on the wash. */
+.interlude {
+  position: relative;
+  overflow: hidden;
+  background: var(--interlude-wash) url(../images/oracle-card-back.webp) center / cover no-repeat;
+  color: var(--interlude-ink);
+  padding: clamp(4.5rem, 10vw, 8rem) 0;
+}
+
+.interlude::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--interlude-wash) 88%, transparent);
+}
+
+.interlude > * { position: relative; }
+
+.interlude h2 {
+  color: var(--interlude-ink);
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  max-width: 18ch;
+  margin-bottom: 1.2rem;
+}
+
+.interlude p {
+  color: color-mix(in srgb, var(--interlude-ink) 82%, transparent);
+  max-width: 46ch;
+  margin-bottom: 2.2rem;
+}
+
+.interlude-cta {
+  color: var(--interlude-ink);
+  border-color: color-mix(in srgb, var(--interlude-ink) 45%, transparent);
+}
+
+.interlude-cta:hover {
+  border-color: var(--interlude-ink);
+  background: color-mix(in srgb, var(--interlude-ink) 8%, transparent);
+}
+
+.interlude-cta:focus-visible {
+  outline-color: var(--interlude-ink);
+  box-shadow: inset 0 0 0 2px var(--interlude-ink);
 }
 
 /* ---------- The practice in plain numbers (stat band, hairline-divided) ---------- */
