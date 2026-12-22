@@ -1,0 +1,185 @@
+/* ============================================================
+   POLISH B — services.html + pricing.html only
+   Loaded immediately after styles.css; every rule here only ever
+   loads on the two pages that link this file. Palette stays inside
+   the site tokens: teal family (--primary), oat paper (--surface-*),
+   quiet olive (--olive). No new colors are introduced here.
+   ============================================================ */
+
+/* ---------- Services: three cards, one family, one leader ---------- */
+
+/* Engraved inner rule: the same hairline frame on all three cards so
+   they read as one set; the leader's rule lights up toward teal. */
+.service-card::after {
+  border-color: color-mix(in srgb, var(--outline-variant) 80%, transparent);
+}
+.service-card.featured::after {
+  border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+/* Featured tag: a quiet stamp, not a shout — sentence case, no tracking. */
+.featured-tag {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+/* Inner rhythm: title, copy, list, then the action — even gaps. */
+.service-card h3 { margin-bottom: 0.7rem; }
+.service-card > p { margin-bottom: 1.15rem; }
+.service-list { gap: 0.55rem; margin-bottom: 1.8rem; }
+
+/* The card's one obvious action: a quiet pill anchored to the card's
+   bottom edge so the three links align across the row, isolated by
+   whitespace above. 44px tap target; hover changes color, not size. */
+.service-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--primary);
+  text-decoration: none;
+  transition: border-color var(--dur-state) var(--ease-state),
+              background-color var(--dur-state) var(--ease-state);
+}
+.service-link:hover {
+  border-color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+.service-card.featured .service-link {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--outline-variant));
+}
+
+/* The closer: the featured card hangs 1.7rem below the grid's layout
+   edge (transform doesn't affect layout), so the visual gap is this
+   margin minus that drop. Fraunces italic matches the pricing closer. */
+.services-closer {
+  margin-top: 4.4rem;
+  font-size: 1.15rem;
+}
+/* The inline prose link gets a taller hit area without changing looks. */
+.services-closer a {
+  display: inline-block;
+  padding: 0.5rem 0.15rem;
+}
+
+/* ---------- Pricing: one confident amount, everything else quiet ---------- */
+
+/* The amount leads the card. Ladder per card: amount, title, one body
+   band (meta, features, button) — three steps, no more. */
+.price {
+  font-size: 2.9rem;
+  margin-bottom: 0.4rem;
+}
+
+/* The duration line speaks in body voice: sentence case, no tracking. */
+.price-meta {
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin-bottom: 1.4rem;
+}
+
+/* The featured meta at 78% lands at 4.4:1 in dark; 88% keeps it recessive
+   and still clears body-text contrast in both themes. */
+.price-card.featured .price-meta {
+  color: color-mix(in srgb, var(--on-primary) 88%, transparent);
+}
+
+/* List dashes: the featured card is primary-filled, so its marker flips
+   to on-primary — the --gold dash would vanish into the fill in light. */
+.price-card.featured ul li::before {
+  background: var(--on-primary);
+}
+
+/* On the filled featured card the inverse-primary tag would match the
+   fill in dark mode and lose its shape; flip it to on-primary so the
+   stamp reads on both themes. */
+.price-card.featured .featured-tag {
+  background: var(--on-primary);
+  color: var(--primary);
+}
+
+/* The focus ring must stay visible on the featured card's fill. */
+.price-card.featured a:focus-visible {
+  outline-color: var(--on-primary);
+}
+
+/* Cards answer hover with border and shadow, not movement. */
+.price-card:hover,
+.bundle-card:hover {
+  transform: none;
+}
+
+/* ---------- Bundle band ---------- */
+
+/* A longer breath before the band: bundles open a new chapter, and the
+   gap keeps the main grid's prices from bleeding into them. */
+.bundle-panel {
+  margin-top: 4.6rem;
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+/* Save chips: quiet olive stamps in sentence case — facts, not sale
+   stickers. Contrast checked against the mixed surfaces below. */
+.bundle-save {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 0.22rem 0.6rem;
+  background: color-mix(in srgb, var(--olive) 16%, var(--surface-lowest));
+  color: color-mix(in srgb, var(--olive) 72%, var(--on-surface));
+}
+
+/* Session counts read as plain facts, not tracked labels. */
+.bundle-meta {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ---------- Nav chrome on these pages: 44px tap-target floor ----------
+   The shared nav lives in styles.css (off-limits here); these overrides
+   lift its sub-44px targets without moving anything visually. */
+.brand {
+  min-height: 44px;
+}
+.theme-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+.nav-links .btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+@media (min-width: 701px) {
+  /* Desktop text links are 23px tall; padding grows the hit area and the
+     compensated underline keeps its 6px offset from the text. The stacked
+     mobile menu already clears 44px, so it is left alone. */
+  .nav-links a:not(.btn) {
+    padding-block: 0.7rem;
+  }
+  .nav-links a:not(.btn)::after {
+    bottom: calc(0.7rem - 6px);
+  }
+}
+
+/* ---------- Closers ---------- */
+
+/* The landing line gets the page's longest breath after the band, and
+   the display face so both pages' closers share one voice. */
+.pricing-note {
+  margin-top: 3.6rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  max-width: 56ch;
+  margin-inline: auto;
+}
