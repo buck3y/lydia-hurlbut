@@ -231,3 +231,82 @@
   border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
   background: color-mix(in srgb, var(--olive) 8%, transparent);
 }
+/* ---------- 404: the lost scene (finished after the worker died mid-pass) ---------- */
+/* A face-down card leaning beside the words, so the dead end still shows
+   the table. Static tilt only; hover never moves it. */
+.lost-scene {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) 1fr;
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: center;
+  text-align: left;
+}
+
+.lost-cardwrap { transform: rotate(-4deg); }
+
+.lost-card {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.lost-scene .lost-actions { justify-content: flex-start; }
+.lost-scene .lost-copy { max-width: 46ch; }
+.lost-scene .lost-note { text-align: left; margin-top: 1.2rem; }
+
+@media (max-width: 720px) {
+  .lost-scene { grid-template-columns: 1fr; justify-items: start; }
+  .lost-cardwrap { max-width: 170px; }
+}
+
+/* ---------- Contact: the seal on the letter ---------- */
+.contact-form { position: relative; }
+
+.form-seal {
+  position: absolute;
+  top: -1.05rem;
+  right: 1.6rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  color: var(--olive);
+  font-size: 1.5rem;
+  line-height: 1;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--olive) 45%, transparent);
+  border-radius: var(--radius-full);
+  transform: rotate(-10deg);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* ---------- Booking panel: reservation-card rules + stamp ---------- */
+.draw-booking { position: relative; }
+
+/* The stamp is a mark, not a label: one asterisk, pressed at an angle.
+   ::after because styles.css already owns ::before as the offset outline
+   frame (z-index -1, which would bury a ::after-style stamp in the paper). */
+.draw-booking::after {
+  content: "*";
+  position: absolute;
+  top: 0.7rem;
+  right: 1.1rem;
+  color: color-mix(in srgb, var(--olive) 70%, transparent);
+  font-size: 1.6rem;
+  line-height: 1;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Ruled lines instead of boxes, so the paper reads like a booking slip. */
+#consultForm :is(input, select, textarea) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--olive) 30%, var(--outline-variant));
+  border-radius: 0;
+}
+
+#consultForm :is(input, select, textarea):focus-visible {
+  border-bottom-color: var(--primary);
+}
