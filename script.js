@@ -469,7 +469,7 @@ function showReading() {
       </form>
     </div>
     <div class="draw-actions">
-      <a href="contact.html" class="btn btn-primary" id="drawToBooking">Bring these into a session</a>
+      <a href="contact.html" class="btn btn-ghost" id="drawToBooking">Bring these into a session</a>
       <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
     </div>`;
   drawResult.hidden = false;
