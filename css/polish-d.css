@@ -1,0 +1,228 @@
+/* ============================================================
+   POLISH D — the booking surfaces: draw.html, contact.html, 404.html
+   Layered after styles.css. Teal family + oat paper + quiet olive.
+   ============================================================ */
+
+/* ---------- Draw: the felt table ---------- */
+
+/* The draw band stays a dark island in both themes, so its copy gets a
+   teal-tinted ink ramp instead of the cool blue-greys, and the felt edges
+   deepen so the table reads as one surface under nav and footer. */
+.section.draw {
+  --draw-ink-soft: #c2d4cf;
+  --draw-ink-faint: #9db5ae;
+  box-shadow: inset 0 0 90px 6px color-mix(in srgb, #0b2428 50%, transparent);
+}
+
+.section.draw .draw-intro,
+.section.draw .draw-tie,
+.section.draw .draw-again { color: var(--draw-ink-soft); }
+
+.section.draw .draw-credit { color: var(--draw-ink-faint); }
+
+/* The felt is dark in both themes: keyboard rings take the dark-scheme
+   teal so they stay visible on light-theme screens too. The paper consult
+   card flips back to deep teal, where the ring sits on oat. */
+.section.draw :focus-visible { outline-color: #62b3ac; }
+.section.draw .draw-booking :focus-visible { outline-color: #14545c; }
+
+/* Intention rule-input: underline voice kept, but tall enough to tap and
+   with a ring that actually shows on the felt. */
+.draw-intention-row { align-items: stretch; }
+
+.draw-intention-row input {
+  padding: 0.75rem 0.3rem;
+  caret-color: #62b3ac;
+}
+
+.draw-intention-row input:focus {
+  border-color: #62b3ac;
+  outline: 2px solid #62b3ac;
+  outline-offset: 4px;
+}
+
+/* One unmistakable action on the felt: the deal button is filled, not outlined. */
+.section.draw .draw-btn {
+  background: #62b3ac;
+  border-color: #62b3ac;
+  color: #0b2428;
+}
+
+.section.draw .draw-btn:hover {
+  background: #8fd0d4;
+  border-color: #8fd0d4;
+}
+
+/* ---------- Draw: the reading, and the paper card on it ---------- */
+
+/* After the pull the paper consult card owns the primary action, so the
+   felt-level link steps back to an outline and drops its lift. */
+#drawToBooking {
+  background: transparent;
+  border-color: #62b3ac;
+  color: #62b3ac;
+  box-shadow: none;
+}
+
+#drawToBooking:hover {
+  background: color-mix(in srgb, #62b3ac 12%, transparent);
+  transform: none;
+}
+
+.draw-again { padding: 0.6rem 0.2rem; }
+
+/* The paper card keeps its oat fill in both themes, so anything themed by
+   the root colour scheme has to be pinned here. The z-index gives the
+   offset frame its own stacking context so it draws over the felt. */
+.draw-booking {
+  z-index: 0;
+  color-scheme: light;
+}
+
+.draw-booking h3 { color: #14343b; }
+
+/* Field rhythm: labels breathe, inputs clear the 44px tap target, and the
+   submit button spans the card as the single action on the paper. */
+#consultForm { gap: 1.05rem; }
+
+#consultForm label { gap: 0.4rem; }
+
+#consultForm input { padding: 0.7rem 0.8rem; }
+
+#consultForm button[type="submit"] {
+  justify-self: stretch;
+  background: #14545c;
+  color: #f3f0e7;
+}
+
+#consultForm button[type="submit"]:hover { background: #1b6670; }
+
+/* Status lines land in a quiet slip so they read as news, not as alarms. */
+.book-status:not(:empty) {
+  padding: 0.75rem 0.95rem;
+  border: 1px solid color-mix(in srgb, #14545c 30%, transparent);
+  border-radius: 4px;
+  background: color-mix(in srgb, #14545c 6%, #fbf9f2);
+}
+
+.draw-booking .book-status a {
+  color: #14545c;
+  text-underline-offset: 3px;
+}
+
+/* Once the request is sent the fields settle back instead of going grey. */
+#consultForm input:disabled,
+#consultForm button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Contact: the form card ---------- */
+
+/* Keyboard focus gets a hard ring; pointer focus keeps the soft glow. */
+.contact-form .form-field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.form-field { gap: 0.5rem; }
+
+.form-field > label { font-size: 0.9rem; }
+
+.form-field :is(input, textarea)::placeholder { color: var(--on-surface-variant); }
+
+/* Session type as two pills: 44px tap targets, checked state in teal. */
+.radio-row { gap: 0.7rem; flex-wrap: wrap; }
+
+.radio {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-full);
+  background: var(--surface-lowest);
+  transition: border-color var(--dur-state) var(--ease-state),
+              background var(--dur-state) var(--ease-state);
+}
+
+.radio:hover { border-color: var(--primary); }
+
+.radio:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface-lowest));
+}
+
+.radio:has(input:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.radio:has(input:focus-visible) input { outline: none; }
+
+/* Info list: glyphs on one column, links underlined in teal. */
+.contact-info { gap: 1rem; }
+
+.contact-info li > span {
+  min-width: 1.35rem;
+  flex: none;
+  text-align: center;
+}
+
+.contact-info a {
+  border-bottom-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* Socials keep their quiet text look but clear the 44px tap target. */
+.socials { gap: 0.2rem; }
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-full);
+  transition: color var(--dur-state) var(--ease-state),
+              background var(--dur-state) var(--ease-state);
+}
+
+.socials a:hover {
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+/* The post-submit note is an honest hand-written slip, not an alert. */
+.form-note:not(:empty) {
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+}
+
+/* ---------- 404: a quiet door, not a dead end ---------- */
+
+/* A soft teal aura behind the mark keeps the page from reading as blank. */
+.section.lost {
+  background: radial-gradient(
+    58% 46% at 50% 34%,
+    color-mix(in srgb, var(--primary) 7%, transparent),
+    transparent 72%
+  );
+}
+
+.lost-inner { gap: 1.3rem; padding: 4rem 0 5rem; }
+
+/* The asterisk sits in a tumbled-quartz roundel, the site's own shape. */
+.lost-mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.7rem;
+  border: 1px solid color-mix(in srgb, var(--olive) 55%, transparent);
+  border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
+  background: color-mix(in srgb, var(--olive) 8%, transparent);
+}
