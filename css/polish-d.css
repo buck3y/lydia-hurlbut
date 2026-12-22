@@ -23,8 +23,8 @@
 /* The felt is dark in both themes: keyboard rings take the dark-scheme
    teal so they stay visible on light-theme screens too. The paper consult
    card flips back to deep teal, where the ring sits on oat. */
-.section.draw :focus-visible { outline-color: #62b3ac; }
-.section.draw .draw-booking :focus-visible { outline-color: #14545c; }
+.section.draw :focus-visible { outline-color: #6ac3cd; }
+.section.draw .draw-booking :focus-visible { outline-color: #0f6e7c; }
 
 /* Intention rule-input: underline voice kept, but tall enough to tap and
    with a ring that actually shows on the felt. */
@@ -36,15 +36,15 @@
 }
 
 .draw-intention-row input:focus {
-  border-color: #62b3ac;
-  outline: 2px solid #62b3ac;
+  border-color: #6ac3cd;
+  outline: 2px solid #6ac3cd;
   outline-offset: 4px;
 }
 
 /* One unmistakable action on the felt: the deal button is filled, not outlined. */
 .section.draw .draw-btn {
-  background: #62b3ac;
-  border-color: #62b3ac;
+  background: #6ac3cd;
+  border-color: #6ac3cd;
   color: #0b2428;
 }
 
@@ -65,7 +65,7 @@
 }
 
 #drawToBooking:hover {
-  background: color-mix(in srgb, #62b3ac 12%, transparent);
+  background: color-mix(in srgb, #6ac3cd 12%, transparent);
   transform: none;
 }
 
@@ -91,7 +91,7 @@
 
 #consultForm button[type="submit"] {
   justify-self: stretch;
-  background: #14545c;
+  background: #0f6e7c;
   color: #f3f0e7;
 }
 
@@ -119,36 +119,36 @@
 
 /* The reservation card: ruled lines, not boxes. The paper stays oat in both
    themes, so its ink is pinned to the light-theme values — the same reason
-   styles.css pins #14545c here. --paper-olive is that pin for the olive
+   styles.css pins #0f6e7c here. --paper-accent is that pin for the lavender
    voice (the themed --olive turns pale sage in dark, unreadable on paper). */
 .draw-booking {
-  /* documented fixed-paper exception: light-theme olive, pinned because the
+  /* documented fixed-paper exception: light-theme lavender, pinned because the
      card's oat fill never follows the dark scheme */
-  --paper-olive: #5c6b3c;
+  --paper-accent: #5f5199;
 }
 
 .draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]) {
   background: transparent;
   border: none;
-  border-bottom: 1px solid color-mix(in srgb, #14545c 40%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #0f6e7c 40%, transparent);
   border-radius: 0;
   padding: 0.7rem 0.2rem;
 }
 
 .draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]):hover {
-  border-bottom-color: color-mix(in srgb, #14545c 70%, transparent);
+  border-bottom-color: color-mix(in srgb, #0f6e7c 70%, transparent);
 }
 
 .draw-booking #consultForm :is(input, select, textarea):not([type="hidden"]):focus {
-  border-bottom-color: #14545c;
-  box-shadow: 0 1px 0 0 #14545c;
-  outline-color: #14545c;
+  border-bottom-color: #0f6e7c;
+  box-shadow: 0 1px 0 0 #0f6e7c;
+  outline-color: #0f6e7c;
 }
 
 /* styles.css focuses these with var(--primary), which is bright teal on the
    dark scheme — weak on oat paper. The deep-teal ring rule wins here. */
 #consultForm :is(input, select, textarea):focus-visible {
-  outline: 2px solid #14545c;
+  outline: 2px solid #0f6e7c;
   outline-offset: 2px;
 }
 
@@ -166,10 +166,10 @@
   font-family: var(--font-hand);
   font-size: 1.2rem;
   line-height: 1;
-  color: var(--paper-olive);
-  border: 1.5px solid color-mix(in srgb, var(--paper-olive) 50%, transparent);
+  color: var(--paper-accent);
+  border: 1.5px solid color-mix(in srgb, var(--paper-accent) 50%, transparent);
   border-radius: 50%;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-olive) 14%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-accent) 14%, transparent);
   opacity: 0.8;
   transform: rotate(-11deg);
   pointer-events: none;
@@ -180,7 +180,7 @@
 /* The hint rides the page's --navy-soft, which turns pale sage in the dark
    scheme — washed out on the pinned oat paper. Pin it to the paper's teal
    ink instead, at hint strength. */
-.draw-booking .book-hint { color: color-mix(in srgb, #14545c 72%, transparent); }
+.draw-booking .book-hint { color: color-mix(in srgb, #0f6e7c 72%, transparent); }
 
 /* ---------- Contact: the form card as a writing-desk letterhead ---------- */
 
@@ -203,7 +203,7 @@
   font-size: 1.4rem;
   line-height: 1;
   color: var(--surface-lowest);
-  background: var(--olive);
+  background: var(--lavender);
   border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--surface-lowest) 45%, transparent),
               0 3px 10px color-mix(in srgb, #0b2428 22%, transparent);
@@ -282,7 +282,7 @@
   min-width: 3.6rem;
   flex: none;
   text-align: left;
-  color: var(--olive);
+  color: var(--lavender);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -336,7 +336,7 @@
   color: var(--primary);
   background: color-mix(in srgb, var(--primary) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
-  border-left: 3px solid color-mix(in srgb, var(--olive) 70%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--lavender) 70%, transparent);
   border-radius: var(--radius-md);
   padding: 0.8rem 1rem;
 }
@@ -368,7 +368,7 @@
   display: block;
   width: clamp(150px, 17vw, 195px);
   height: auto;
-  border: 1px solid color-mix(in srgb, var(--topaz) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lavender) 30%, transparent);
   border-radius: 10px;
   box-shadow: 0 22px 40px -16px color-mix(in srgb, #0b2428 45%, transparent);
   transform: rotate(-7deg);
@@ -400,9 +400,9 @@
   width: 3.5rem;
   height: 3.5rem;
   font-size: 1.7rem;
-  border: 1px solid color-mix(in srgb, var(--olive) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lavender) 55%, transparent);
   border-radius: 47% 53% 51% 49% / 55% 46% 54% 45%;
-  background: color-mix(in srgb, var(--olive) 8%, transparent);
+  background: color-mix(in srgb, var(--lavender) 8%, transparent);
 }
 
 /* ---------- Reduced motion: everything on these surfaces settles at once ---------- */

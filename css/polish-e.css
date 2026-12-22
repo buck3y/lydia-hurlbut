@@ -16,7 +16,7 @@
    hairline carries a whisper of olive so the edge feels warmed, not gray. */
 .nav.scrolled {
   background: color-mix(in srgb, var(--surface) 96%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--topaz) 24%, var(--outline-variant));
+  border-bottom-color: color-mix(in srgb, var(--lavender) 24%, var(--outline-variant));
 }
 
 /* The whisper: a 1px gradient sitting on the inner edge of the hairline,
@@ -34,7 +34,7 @@
     90deg,
     transparent 0%,
     color-mix(in srgb, var(--primary) 30%, transparent) 22%,
-    color-mix(in srgb, var(--topaz) 30%, transparent) 78%,
+    color-mix(in srgb, var(--lavender) 30%, transparent) 78%,
     transparent 100%
   );
 }
@@ -60,7 +60,7 @@
 }
 
 .brand-mark {
-  color: var(--olive);
+  color: var(--lavender);
   font-size: 1.2rem;
 }
 
@@ -79,7 +79,7 @@
   background: linear-gradient(
     90deg,
     var(--primary),
-    color-mix(in srgb, var(--topaz) 65%, var(--primary))
+    color-mix(in srgb, var(--lavender) 65%, var(--primary))
   );
 }
 
@@ -90,8 +90,8 @@
   height: 2.5px;
   background: linear-gradient(
     90deg,
-    var(--topaz),
-    color-mix(in srgb, var(--topaz) 40%, var(--primary))
+    var(--lavender),
+    color-mix(in srgb, var(--lavender) 40%, var(--primary))
   );
 }
 

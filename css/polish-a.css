@@ -87,7 +87,7 @@
 }
 /* The service tag carries the quiet olive; the name stays neutral. */
 .t-card footer span {
-  color: var(--olive);
+  color: var(--lavender);
 }
 @media (max-width: 700px) {
   .t-stack {
@@ -166,7 +166,7 @@
    (The footer is a dark surface in both themes, so the dark-mode
    olive is the right olive here.) */
 .footer-sign {
-  color: #a9b784;
+  color: #b9aae8;
 }
 .footer-fine {
   opacity: 0.8;
@@ -205,7 +205,7 @@
   font-weight: 600;
   font-size: 2rem;
   line-height: 1;
-  color: var(--olive);
+  color: var(--lavender);
   margin-bottom: 0.8rem;
 }
 
@@ -240,7 +240,7 @@
   font-family: var(--font-display);
   font-size: 2.4rem;
   line-height: 1;
-  color: var(--olive);
+  color: var(--lavender);
   font-variant-numeric: tabular-nums;
 }
 
@@ -272,7 +272,7 @@
   content: "";
   position: absolute;
   inset: -25%;
-  background: radial-gradient(ellipse 42% 38% at 50% 46%, color-mix(in srgb, var(--olive) 11%, transparent), transparent 66%);
+  background: radial-gradient(ellipse 42% 38% at 50% 46%, color-mix(in srgb, var(--lavender) 11%, transparent), transparent 66%);
   animation: closer-breath 16s ease-in-out infinite alternate;
   pointer-events: none;
 }

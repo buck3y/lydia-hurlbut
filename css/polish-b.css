@@ -99,7 +99,7 @@
   font-style: italic;
   font-weight: 500;
   font-size: 1rem;
-  color: var(--olive);
+  color: var(--lavender);
   margin-bottom: 0.55rem;
 }
 
@@ -339,8 +339,8 @@
   letter-spacing: 0.02em;
   text-transform: none;
   padding: 0.22rem 0.6rem;
-  background: color-mix(in srgb, var(--olive) 16%, var(--surface-lowest));
-  color: color-mix(in srgb, var(--olive) 72%, var(--on-surface));
+  background: color-mix(in srgb, var(--lavender) 16%, var(--surface-lowest));
+  color: color-mix(in srgb, var(--lavender) 72%, var(--on-surface));
 }
 
 /* Session counts read as plain facts, not tracked labels. */
