@@ -481,7 +481,7 @@ h1, h2 {
 
 .brand-mark {
   font-size: 1.3rem;
-  color: var(--gold);
+  color: var(--lavender);
   letter-spacing: 0;
   display: inline-block;
   transition: transform var(--dur-hover) var(--ease-hover);
@@ -2344,7 +2344,7 @@ p { text-wrap: pretty; }
   margin-right: 0.8rem;
 }
 /* the gold mark needs to lift on the navy footer */
-.footer .brand-mark { color: #6ac3cd; }
+.footer .brand-mark { color: var(--lavender); }
 
 /* hero portrait: same tarot-plate arch as the about frame */
 .hero-visual { position: relative; }
