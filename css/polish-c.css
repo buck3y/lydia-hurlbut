@@ -1,14 +1,38 @@
 /* ============================================================
    POLISH C — about.html + faq.html craft pass
    Teal family on oat paper, olive as the quiet accent.
-   Loaded after styles.css: refines the about hero, the deck
-   shelf, and the FAQ accordion. Never re-themes, no new hues.
+   Loaded after styles.css: the deck shelf reads as scattered
+   mounted prints, the portrait sits on the same plate as the
+   home hero, and the FAQ marks each question with an olive
+   asterisk. Nothing moves on hover; nothing new is invented
+   hue-wise. No hardcoded hex — only tokens and color-mix.
    ============================================================ */
 
-/* ---------- About: hero grid ---------- */
+/* ---------- About: portrait on the same plate as the home hero ---------- */
 
-/* Portrait mount: a second keyline inside the mat, like a framed
-   print. The offset arch echo behind the frame (styles.css) stays. */
+/* The home hero (styles.css + polish-a) mounts its photo on a paper
+   mat with a teal-tinted arch echo offset behind it. The about frame
+   already carries the same mat and arch from styles.css; these rules
+   finish the rhyme so the two pages read as one hand. */
+.portrait-frame::before {
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* In dark the mat went near-black and the mount vanished into the
+   page; lift it one surface step, exactly as polish-a does for the
+   hero, so the portrait still sits on paper. */
+[data-theme="dark"] .portrait-frame {
+  background: var(--surface-low);
+}
+
+/* The photo itself takes the hero's treatment: lifted off the mat
+   like a print under glass. */
+.portrait-frame img {
+  box-shadow: var(--shadow-lift);
+}
+
+/* A second keyline inside the mat — the double mat of a framed
+   print. The offset arch echo behind the frame stays. */
 .portrait-frame::after {
   content: "";
   position: absolute;
@@ -18,9 +42,12 @@
   pointer-events: none;
 }
 
-/* Approach: a hair of tilt, no lift — the portrait stays put. */
+/* Hover deepens the shadow only — the mount never tilts or lifts.
+   (styles.css and the previous pass both tilted here; both are
+   overridden: same specificity, later file wins.) */
 .about-visual:hover .portrait-frame {
-  transform: rotate(-0.6deg);
+  transform: none;
+  box-shadow: var(--shadow-lift);
 }
 
 /* Credential stamp: a quiet signature seal, not a tracked label. */
@@ -40,13 +67,13 @@
   color: var(--olive);
 }
 
-/* Bullet marks: small olive asterisks instead of loud teal ones. */
+/* Bullet marks: small olive asterisks instead of loud gold ones. */
 .about-points .spark::before {
   font-size: 1.05rem;
   color: var(--olive);
 }
 
-/* ---------- About: the deck library as a curated shelf ---------- */
+/* ---------- About: the deck library as scattered mounted prints ---------- */
 
 /* The intro follows the left-set headline instead of floating centered. */
 .decks-intro {
@@ -54,7 +81,74 @@
   margin-inline: 0;
 }
 
-/* Covers get a hairline mat so each deck reads as a picked item. */
+/* Each panel is a postcard laid on the desk: a hair of static tilt,
+   a paper shadow with a crisp deckle line under it, and one strip of
+   translucent oat tape holding the cover down. The tilt lives in a
+   custom property so the scatter pattern is one glanceable list.
+   The #deckLibrary id prefix out-weighs .js .reveal's transform, so
+   the tilt survives the entrance (panels fade in via the existing
+   staggered reveal-in keyframe; only the slide is given up). */
+#deckLibrary > .deck-panel {
+  position: relative;
+  transform: rotate(var(--scatter, 0deg));
+  box-shadow:
+    var(--shadow-ambient),
+    0 1px 0 color-mix(in srgb, var(--outline) 28%, transparent);
+  transition: box-shadow var(--dur-hover) var(--ease-hover);
+}
+#deckLibrary > .deck-panel:nth-child(1) { --scatter: -0.9deg; --tape-tilt: -42deg; }
+#deckLibrary > .deck-panel:nth-child(2) { --scatter: 0.7deg;  --tape-tilt: -33deg; }
+#deckLibrary > .deck-panel:nth-child(3) { --scatter: -0.6deg; --tape-tilt: -38deg; }
+
+/* Hover deepens the shadow only — the postcard never moves. */
+#deckLibrary > .deck-panel:hover {
+  box-shadow:
+    var(--shadow-lift),
+    0 1px 0 color-mix(in srgb, var(--outline) 28%, transparent);
+}
+
+/* The tape: one translucent strip across the cover's top-left corner,
+   edges trimmed slightly askew so it reads torn by hand, not cut.
+   It rides the panel's own tilt, sits above the cover, and never
+   takes pointer events. */
+#deckLibrary > .deck-panel::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(1.4rem, 3vw, 2.4rem) + 0.1rem);
+  left: calc(clamp(1.4rem, 3vw, 2.4rem) - 2.3rem);
+  width: 6.6rem;
+  height: 1.8rem;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(var(--tape-tilt, -38deg));
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--background) 55%, transparent) 0%,
+      color-mix(in srgb, var(--background) 80%, transparent) 45%,
+      color-mix(in srgb, var(--background) 60%, transparent) 100%
+    );
+  clip-path: polygon(
+    1.5% 12%, 98.5% 0%, 100% 84%, 96% 100%,
+    2% 92%, 0% 26%
+  );
+}
+
+/* Dark paper has no oat; the tape becomes a faint pale film that
+   still catches the light across the cover's corner. */
+[data-theme="dark"] #deckLibrary > .deck-panel::before {
+  background:
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--on-background) 7%, transparent) 0%,
+      color-mix(in srgb, var(--on-background) 14%, transparent) 45%,
+      color-mix(in srgb, var(--on-background) 8%, transparent) 100%
+    );
+}
+
+/* Covers get a paper mat so each deck reads as a picked item pinned
+   to the shelf. The existing hair of tilt from styles.css stays —
+   static, never a hover. */
 .deck-art {
   padding: 7px;
   background: var(--surface-lowest);
@@ -104,60 +198,78 @@
   text-transform: none;
 }
 
-/* Credit + paraphrase line: one quiet colophon size. */
+/* Credit + paraphrase line: the colophon under a print. One quiet
+   size, separated by a hairline; every word of the legal text stays. */
 .deck-credit {
+  margin-top: 1.4rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
   font-size: 0.85rem;
   line-height: 1.55;
 }
 
-/* ---------- FAQ: the +/− reads as a control ---------- */
+/* ---------- FAQ: an olive asterisk per question ---------- */
 
 .faq-list { gap: 0.9rem; }
 
 .faq .faq-list details {
   border-color: color-mix(in srgb, var(--primary) 12%, var(--outline-variant));
 }
+
+/* Open: a hairline tint change, nothing that bounces. */
 .faq .faq-list details[open] {
   border-color: color-mix(in srgb, var(--primary) 45%, var(--outline-variant));
   background: color-mix(in srgb, var(--primary) 3%, var(--surface-lowest));
 }
 
-/* The glyph becomes a round keyline control: + closed, − open. */
-.faq-list summary::after {
-  content: "+";
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--outline-variant));
-  border-radius: 50%;
-  font-family: var(--font-body);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--primary);
-  transition: border-color var(--dur-state) var(--ease-state),
-    background var(--dur-state) var(--ease-state);
-}
-.faq-list summary:hover::after {
-  transform: none;
-  border-color: var(--primary);
+/* The row's tap target: the summary alone owns at least 44px. */
+.faq-list summary {
+  min-height: 44px;
 }
 
-/* Open reads obviously: teal question, filled − circle, tinted row. */
-.faq-list details[open] summary { color: var(--primary); }
-.faq-list details[open] summary::after {
-  content: "\2212";
-  transform: none;
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
+/* The marker is a quiet six-spoke asterisk drawn in CSS — a masked
+   stencil filled with a token, never an emoji, never a font glyph.
+   Olive at rest; it takes the teal token when the row opens. The
+   mask stencil is geometry only (opaque black strokes); every
+   visible colour comes from background-color. */
+.faq-list summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  background-color: var(--olive);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M12 3v18' transform='rotate(60 12 12)'/%3E%3Cpath d='M12 3v18' transform='rotate(120 12 12)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3v18'/%3E%3Cpath d='M12 3v18' transform='rotate(60 12 12)'/%3E%3Cpath d='M12 3v18' transform='rotate(120 12 12)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background-color var(--dur-state) var(--ease-state);
 }
+
+/* Kill styles.css's hover scale and open-state rotate on the marker:
+   the asterisk holds still in every state. */
+.faq-list summary:hover::after,
+.faq-list details[open] summary::after,
 .faq-list details[open] summary:hover::after {
   transform: none;
+}
+
+/* Open reads obviously: teal question, teal asterisk, tinted row. */
+.faq-list details[open] summary { color: var(--primary); }
+.faq-list details[open] summary::after {
+  background-color: var(--primary);
 }
 
 .faq-list details p {
   margin-top: 1rem;
   max-width: 62ch;
+}
+
+/* ---------- Focus rings: guaranteed on both pages, both themes ---------- */
+
+/* styles.css's global ring already covers these; restated here so a
+   future override of the global can't silently swallow the only
+   affordance on the accordion and the page links. */
+.faq-list summary:focus-visible,
+.about a:focus-visible,
+.decks a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
