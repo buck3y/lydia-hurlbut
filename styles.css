@@ -565,10 +565,18 @@ h1, h2 {
   justify-content: center;
   gap: 5px;
   background: none;
-  border: none;
+  /* matched quiet ring so the two header controls read as one pair */
+  border: 1px solid color-mix(in srgb, var(--outline) 45%, var(--outline-variant));
+  border-radius: var(--radius-full);
+  transition: border-color var(--dur-state) var(--ease-state),
+              background var(--dur-state) var(--ease-state);
   cursor: pointer;
   width: 44px;
   height: 44px;
+}
+.nav-toggle:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--outline-variant));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
 }
 
 .nav-toggle:focus-visible {
