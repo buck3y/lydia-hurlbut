@@ -41,7 +41,7 @@
   min-height: 44px;
   padding: 0.6rem 1.4rem;
   border: 1px solid var(--outline-variant);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   color: var(--primary);
   text-decoration: none;

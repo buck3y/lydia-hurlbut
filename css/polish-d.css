@@ -32,7 +32,7 @@
 
 .draw-intention-row input {
   padding: 0.75rem 0.3rem;
-  caret-color: #62b3ac;
+  caret-color: var(--primary);
 }
 
 .draw-intention-row input:focus {
@@ -49,8 +49,8 @@
 }
 
 .section.draw .draw-btn:hover {
-  background: #8fd0d4;
-  border-color: #8fd0d4;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 /* ---------- Draw: the reading, and the paper card on it ---------- */
@@ -59,8 +59,8 @@
    felt-level link steps back to an outline and drops its lift. */
 #drawToBooking {
   background: transparent;
-  border-color: #62b3ac;
-  color: #62b3ac;
+  border-color: var(--primary);
+  color: var(--primary);
   box-shadow: none;
 }
 
@@ -95,18 +95,18 @@
   color: #f3f0e7;
 }
 
-#consultForm button[type="submit"]:hover { background: #1b6670; }
+#consultForm button[type="submit"]:hover { background: var(--topaz-ink); }
 
 /* Status lines land in a quiet slip so they read as news, not as alarms. */
 .book-status:not(:empty) {
   padding: 0.75rem 0.95rem;
-  border: 1px solid color-mix(in srgb, #14545c 30%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, #14545c 6%, #fbf9f2);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface-lowest));
 }
 
 .draw-booking .book-status a {
-  color: #14545c;
+  color: var(--primary);
   text-underline-offset: 3px;
 }
 
