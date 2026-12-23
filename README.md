@@ -8,8 +8,8 @@ Plain HTML / CSS / JS, no build step, served by GitHub Pages:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home: hero, statement, services teaser, testimonial stack |
-| `services.html` | The three readings and what a session looks like |
+| `index.html` | Home: opening, the path, one session in three parts, client notes, card pull |
+| `services.html` | The combined session, single-focus options, how a session goes |
 | `draw.html` | Free two-card pull (interactive) + free 20-minute consult booking |
 | `pricing.html` | Single sessions and bundles |
 | `about.html` | Lydia, credentials, and the deck library |
@@ -17,33 +17,52 @@ Plain HTML / CSS / JS, no build step, served by GitHub Pages:
 | `contact.html` | Contact form (composes a real mailto) and details |
 | `404.html` | Branded not-found page, `noindex` |
 
+## The path
+
+Everything points one step ahead, never two:
+
+1. Free two-card pull (`draw.html`): no email, no call, theirs to keep.
+2. Intro session: 20 minutes by phone, free. Offered after a reading, on
+   pricing, and as the default on `contact.html`.
+3. Deep Dive: 90 minutes, $275. Cards, psychic insight and energy healing in
+   one session. This is the offer; never sell the three as separate services.
+   Single Question ($165), Reiki Healing ($175) and bundles sit beside it.
+
+The free pull is the solid button. Links can preselect a session with
+`contact.html?service=intro|deep|oracle|reiki|read-restore|full-circle|season`.
+
 ## Structure
 
-- `styles.css` — the whole design system: tokens (light + dark), layout,
-  components. Type is Fraunces (display) + Hanken Grotesk (body).
-- `script.js` — theme toggle, mobile nav, scroll reveals, card pull,
-  consult form, testimonial stack, keyboard support.
-- `cards.js` — deck and card data (names, blurbs, attribution). Card
-  meanings are Lydia's paraphrases; keep the disclaimer line.
-- `images/` — WebP photography, card backs and deck covers.
+- `styles.css` — the whole design system, one file: tokens (light + dark),
+  layout, components.
+- `aura.js` — the slow light on the paper. Sections pick a colour with
+  `data-aura="oracle | clair | reiki | lydia | still | night"`.
+- `script.js` — theme, menu, booking form, card pull, deck library.
+- `cards.js` — deck and card data. Card meanings are Lydia's own; keep the
+  credits.
+- `images/logo.svg`, `favicon.svg` — the LH mark: shared stem, wave crossbar.
+- `images/engraving.svg` — the ornament from the card back, pressed into the
+  paper by day and drawn in rose gold at night.
 - `apps-script/Code.gs` + `BOOKING-SETUP.md` — the optional Google
-  Calendar booking backend. Until Lydia deploys it, `BOOKING_URL` in
-  `script.js` stays empty and the consult form falls back to mailto.
+  Calendar booking backend. Until `BOOKING_URL` in `script.js` is set, the
+  consult form writes a filled-in email instead.
 
 ## Design rules (do not regress)
 
-- One teal family + oat paper + quiet olive. No orange, brass, gold,
-  purple, blue or pink in any token, literal or image.
-- No tracked ALL-CAPS kickers, no middle-dot meta strings, no `→`
-  appended to links, no colored single word inside a headline, no
-  fade-slide-up on every section, no hover lift on every card.
-- Animations are simple; `prefers-reduced-motion` degrades motion,
-  never hides content.
+- Fine stationery: smooth ivory, mounted photographs, letters for forms.
+  Texture and ornament never sit behind words (NN/g on legibility).
+- One solid button per view. Five type sizes at most. Lines of 50 to 75 characters.
+- The headline is still on arrival; the light moves only on scroll.
+- Violet is the ink and rose gold is the thread. Neither is a flood.
+- Each practice keeps its own faint light: oracle lavender, clairvoyance
+  blue, Reiki rose.
+- Never re-hue the photographs; repeated passes ruined them once already.
+- Copy is Lydia talking: first person, plain, specific. No slogans, no
+  predictive claims, no medical advice.
+- Motion has a reason (focus, dealing, turning a card). No scroll-in fades.
+  `prefers-reduced-motion` stops all of it and hides nothing.
 - Body text 4.5:1, large text 3:1, tap targets 44px, visible focus rings.
-- One primary CTA per page; whitespace isolates it.
-- Forms never fake a submission. The contact form composes a mailto;
-  the consult form falls back to mailto until `BOOKING_URL` is live.
-- Copy stays trauma-informed: no predictive claims, no medical advice.
+- Forms never fake a submission.
 
 ## Local preview
 
@@ -54,5 +73,4 @@ directory. There is no build step; edits are live on refresh.
 
 Deck artwork belongs to its publishers (see the deck library on
 `about.html`); card meanings are Lydia's paraphrases, not the
-publishers' text. Paper texture from GraphicBurger's natural paper
-textures pack. Photography of Lydia used with her permission.
+publishers' text. Photography of Lydia used with her permission.

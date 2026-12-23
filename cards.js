@@ -7,8 +7,7 @@
        Hawkvard, Hay House, 2020, 44 cards
      • The Priestess Oracle — channeled by Earth Moon Magick,
        52 cards
-   The Angel Guide card titles & faces are shown with the
-   rights-holder's permission. Card meanings & "life" lines on
+   Card meanings & "life" lines on
    this site are Lydia's own readings, paraphrased in the spirit
    of each deck — they are NOT the publishers' guidebook text.
    Lydia: swap in licensed guidebook text or your own readings
@@ -93,11 +92,12 @@ window.LYDIA_CARDS = [
     blurb:
       "Quiet, luminous guidance from the angel side — messages of love, protection and steadiness for hard seasons.",
     credit:
-      "The Angel Guide Oracle © Kyle Gray, artwork by Jennifer Hawkvard, Hay House, 2020. Card faces shown with the rights-holder's permission.",
+      "The Angel Guide Oracle © Kyle Gray, artwork by Jennifer Hawkvard, Hay House, 2020.",
     cards: [
       {
         title: "Angelic Protection",
         art: "images/ag-angelic-protection.webp",
+        light: ["#e8994a", "#8a4a6a", "#2f3f8a", "#140f38"],
         meaning:
           "Protection has already arrived ahead of you. It does not always look like a wall — sometimes it is the door that did not open, the person who was not there.",
         life: "Name one thing that went right for you this week when it should not have. That is protection.",
@@ -108,6 +108,7 @@ window.LYDIA_CARDS = [
       {
         title: "Compassion",
         art: "images/ag-compassion.webp",
+        light: ["#6fc7a0", "#2f7f7a", "#1f4a6b", "#10163a"],
         meaning:
           "The kindness you keep offering everyone else is meant for the version of you that is struggling first. Compassion includes you.",
         life: "Speak to yourself today the way you would speak to a friend in the waiting room.",
@@ -118,6 +119,7 @@ window.LYDIA_CARDS = [
       {
         title: "Holy Love",
         art: "images/ag-holy-love.webp",
+        light: ["#f0b08a", "#b5527f", "#5a3590", "#1c1040"],
         meaning:
           "Love is not something you earn your way up to. It is the ground under the struggle, even in the seasons you cannot feel it.",
         life: "Let one person love you imperfectly this week. Stay anyway.",
@@ -128,6 +130,7 @@ window.LYDIA_CARDS = [
       {
         title: "Opportunity and Change",
         art: "images/ag-opportunity-and-change.webp",
+        light: ["#d98a9a", "#8a3a78", "#3a2a6a", "#10203a"],
         meaning:
           "Change is knocking in the disguise of uncertainty. What you fear losing is often the thing keeping you small.",
         life: "Say yes to one thing that frightens you a little. Growth rarely shouts.",
@@ -138,6 +141,7 @@ window.LYDIA_CARDS = [
       {
         title: "Signs and Reminders",
         art: "images/ag-signs-and-reminders.webp",
+        light: ["#f2a27a", "#b0508a", "#56349a", "#1d1248"],
         meaning:
           "You are being spoken to in the language of repetition. The song, the number, the stranger's words — they are not noise; they are addressed to you.",
         life: "Write down what keeps repeating. The third appearance is usually where the message lives.",
@@ -148,6 +152,7 @@ window.LYDIA_CARDS = [
       {
         title: "Surrender",
         art: "images/ag-surrender.webp",
+        light: ["#e59a7a", "#7a4a9a", "#2c3f9a", "#130f3c"],
         meaning:
           "Surrender is not giving up. It is putting down the exhaustion of controlling what was never yours to control.",
         life: "Choose one thing you have been gripping and set it down, consciously, for tonight.",
@@ -158,6 +163,7 @@ window.LYDIA_CARDS = [
       {
         title: "Take a Step Back",
         art: "images/ag-take-a-step-back.webp",
+        light: ["#c8a4ec", "#7a55c0", "#3f2c90", "#170f40"],
         meaning:
           "The view you need is not available from inside the storm. Stepping back is not stepping away from the people who love you.",
         life: "Sleep on it once before you answer. The view is clearer from a distance.",
@@ -168,6 +174,7 @@ window.LYDIA_CARDS = [
       {
         title: "Vulnerability and Freedom",
         art: "images/ag-vulnerability-and-freedom.webp",
+        light: ["#8fd08a", "#2f8570", "#2c2f7a", "#120f38"],
         meaning:
           "The wall you built to keep the pain out was also keeping the love out. Courage is not armor; it is an open hand.",
         life: "Tell one trusted person the true thing you have been editing. Freedom is on the other side.",

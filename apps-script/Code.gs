@@ -1,5 +1,5 @@
 /**
- * Lydia Hurlbut — free consult booking endpoint.
+ * Lydia Hurlbut — free intro session booking endpoint.
  *
  * Deploy: script.google.com > New project > paste this file >
  * Deploy > New deployment > Web app >
@@ -32,7 +32,7 @@ function doPost(e) {
     // 1. Hold the slot on Lydia's calendar
     var cal = CalendarApp.getDefaultCalendar();
     var ev = cal.createEvent(
-      '[hold] Free consult — ' + name,
+      '[hold] Intro session — ' + name,
       start,
       end,
       {
@@ -54,7 +54,7 @@ function doPost(e) {
     var sh = ss.getSheets()[0];
     sh.setName('Clients');
     if (sh.getLastRow() === 0) {
-      sh.appendRow(['Requested (UTC)', 'Name', 'Email', 'Consult time (PT)',
+      sh.appendRow(['Requested (UTC)', 'Name', 'Email', 'Session time (PT)',
                     'Cards drawn', 'Intention', 'Source', 'Status']);
     }
     sh.appendRow([
@@ -72,9 +72,9 @@ function doPost(e) {
     var local = Utilities.formatDate(start, TZ, 'EEEE, d MMMM yyyy \\a\\t h:mm a z');
     GmailApp.sendEmail(
       email,
-      'Your free 20-minute consult — request received',
+      'Your free intro session: request received',
       'Hi ' + name + ',\n\n' +
-      'Your free 20-minute consult request is in for ' + local + '.\n' +
+      'Your request for a free 20-minute intro session is in for ' + local + '.\n' +
       'Lydia will confirm by email shortly; until then the slot is a hold, ' +
       'not a confirmed booking.\n\n' +
       'What came up in your pull:\n' + (d.cards || '') + '\n\n' +

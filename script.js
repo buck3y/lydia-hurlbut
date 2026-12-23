@@ -1,736 +1,448 @@
-// Lydia Hurlbut — site interactions
-// Flag JS-enabled so reveal animations only hide content when JS can restore it
-document.documentElement.classList.add("js");
+// Lydia Hurlbut: site interactions. Plain JS, no build step.
 
-// Sticky nav shadow on scroll
-const nav = document.querySelector(".nav");
-const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-// Mobile menu toggle
-const toggle = document.getElementById("navToggle");
-const links = document.getElementById("navLinks");
-
-toggle.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
-  toggle.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-});
-
-// Close mobile menu when a link is clicked
-links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    links.classList.remove("open");
-    toggle.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
-
-// Escape closes the mobile menu and hands focus back to the toggle
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || !links.classList.contains("open")) return;
-  links.classList.remove("open");
-  toggle.classList.remove("open");
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.focus();
-});
-
-// Per-page active nav: the site is multi-page, so "current" is the file we're on
-(function activeNav() {
-  const page = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a[href]").forEach((a) => {
-    const href = a.getAttribute("href");
-    if (/^[a-z-]+\.html$/.test(href) && href === page) {
-      a.classList.add("is-active");
-      a.setAttribute("aria-current", "page");
-    }
-  });
-})();
-
-// Lumina Quartz light/dark theme toggle (initial theme is applied in <head>)
-const themeToggle = document.getElementById("themeToggle");
-const syncThemeLabel = () => {
-  const dark = document.documentElement.dataset.theme === "dark";
-  themeToggle.setAttribute(
-    "aria-label",
-    dark ? "Switch to light theme" : "Switch to dark theme"
-  );
-};
-syncThemeLabel();
-themeToggle.addEventListener("click", () => {
-  const next =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("lydia-theme", next); } catch (e) {}
-  syncThemeLabel();
-});
-
-// Reveal-on-scroll animations
-const revealables = document.querySelectorAll(".reveal");
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        io.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-revealables.forEach((el) => io.observe(el));
-
-// Animated counters in hero stats
-const counters = document.querySelectorAll(".stat-num[data-count]");
-const countIo = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      if (REDUCED_MOTION) {
-        // no count-up for reduced motion: the number is just there
-        el.textContent = target.toLocaleString();
-        countIo.unobserve(el);
-        return;
-      }
-      const duration = 1600;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min(Math.max((now - start) / duration, 0), 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString();
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      countIo.unobserve(el);
-    });
-  },
-  { threshold: 0.6 }
-);
-counters.forEach((el) => countIo.observe(el));
-
-// Booking form. No backend yet: submitting composes the request as an email
-// to Lydia rather than pretending it landed somewhere. Swap for a real
-// endpoint (the consult booking in apps-script/ is the pattern) when ready.
-const form = document.getElementById("bookingForm");
-const note = document.getElementById("formNote");
+const EMAIL = "lydiahurlbut@gmail.com";
+const root = document.documentElement;
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+const calm = () => motionQuery.matches;
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
 
-if (form) {
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+const mailto = (subject, lines) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 
-    if (!form.checkValidity()) {
-      // the browser bubble points at the field; the slip names the gap so
-      // the state is announced, not just flagged
-      form.reportValidity();
-      note.textContent =
-        "Almost — the fields Lydia needs in order to reply are marked by your browser above.";
-      return;
-    }
-
-    const name = form.name.value.trim().split(" ")[0] || "friend";
-    const service = form.service ? form.service.value : "";
-    const mode = form.querySelector('input[name="mode"]:checked');
-    const subject = `Session request${service ? " — " + service : ""}`;
-    const body = [
-      `Name: ${form.name.value.trim()}`,
-      `Email: ${form.email.value.trim()}`,
-      `Service: ${service || "not sure yet"}`,
-      `Mode: ${mode ? mode.value === "remote" ? "Remote" : "In person" : "—"}`,
-      "",
-      form.message ? form.message.value.trim() : "",
-    ].join("\n");
-    window.location.href =
-      "mailto:lydiahurlbut@gmail.com?subject=" +
-      encodeURIComponent(subject) +
-      "&body=" +
-      encodeURIComponent(body);
-    note.innerHTML = `Thank you, ${esc(name)}. Your email client should have opened with the request addressed to Lydia — if it didn't, write to her directly at <a href="mailto:lydiahurlbut@gmail.com">lydiahurlbut@gmail.com</a>.`;
-  });
-}
-
-// Pre-fill from the free card pull: draw.html hands over via query params
-(function prefillFromPull() {
-  if (!form) return;
-  const p = new URLSearchParams(location.search);
-  const cards = p.get("cards");
-  const intention = p.get("intention");
-  if (!cards && !intention) return;
-  const services = {
-    oracle: "Oracle Card Reading",
-    deep: "Deep Dive Session (combo)",
-    reiki: "Reiki Energy Healing",
-  };
-  const svc = services[p.get("service")];
-  const select = document.getElementById("service");
-  if (svc && select) select.value = svc;
-  const msg = document.getElementById("message");
-  if (msg) {
-    msg.value =
-      `From the free card pull I drew ${cards || "my two cards"}` +
-      (intention ? ` while holding the intention “${intention}”` : "") +
-      `. I’d like to talk about what they mean for me.`;
-  }
-  // Show what was drawn above the form too, so a skimmer never has to
-  // open the textarea to see that the cards came with them.
-  const formEl = document.getElementById("bookingForm");
-  if (formEl && cards) {
-    const xe = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const echo = document.createElement("p");
-    echo.className = "pull-echo";
-    echo.innerHTML =
-      `You drew ${xe(cards)}` +
-      (intention ? ` while holding &ldquo;${xe(intention)}&rdquo;` : "") +
-      ` &mdash; Lydia can see them below.`;
-    formEl.parentNode.insertBefore(echo, formEl);
-  }
-})();
-
-// Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ---- In-page navigation: eased, interruptible smooth scroll ----
-// Native smooth-scroll feels abrupt when you quick-click through the nav:
-// it can't re-target mid-flight. This eases with cubic in-out and
-// re-targets cleanly if another link is clicked while moving.
-// Live, not a load-time snapshot: flipping the OS setting mid-session
-// takes effect on the next interaction.
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-let REDUCED_MOTION = motionQuery.matches;
-motionQuery.addEventListener("change", (e) => {
-  REDUCED_MOTION = e.matches;
-});
-let scrollRaf = null;
+/* ---------- Header ---------- */
+const nav = document.querySelector(".nav");
+const onFelt = document.body.classList.contains("felt");
+const felts = document.querySelectorAll(".evening, .footer");
 
-function smoothScrollTo(targetY) {
-  if (scrollRaf) cancelAnimationFrame(scrollRaf);
-  if (REDUCED_MOTION) {
-    window.scrollTo(0, targetY);
-    return;
-  }
-  const startY = window.scrollY;
-  const dist = targetY - startY;
-  const dur = Math.min(900, Math.max(420, Math.abs(dist) * 0.55));
-  const t0 = performance.now();
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const step = (now) => {
-    const p = Math.min(1, (now - t0) / dur);
-    window.scrollTo(0, startY + dist * ease(p));
-    if (p < 1) scrollRaf = requestAnimationFrame(step);
-    else scrollRaf = null;
-  };
-  scrollRaf = requestAnimationFrame(step);
+function onScroll() {
+  nav.classList.toggle("scrolled", scrollY > 24);
+  if (onFelt) return;
+  // the links take evening ink while a felt is passing under them
+  const line = nav.offsetHeight / 2;
+  const over = [...felts].some((s) => {
+    const b = s.getBoundingClientRect();
+    return b.top <= line && b.bottom >= line;
+  });
+  nav.classList.toggle("felt", over);
 }
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-document.addEventListener("click", (e) => {
-  const link = e.target.closest('a[href^="#"]');
-  if (!link) return;
-  const href = link.getAttribute("href");
-  const id = href.slice(1);
-  // #top (the LYDIA brand) always returns to the very top
-  const target = id === "top" ? null : document.getElementById(id);
-  if (id !== "top" && !target) return;
-  e.preventDefault();
-  const y = id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - 84;
-  smoothScrollTo(y);
-  history.replaceState(null, "", href);
+const toggle = document.getElementById("navToggle");
+const links = document.getElementById("navLinks");
+function setMenu(open) {
+  links.classList.toggle("open", open);
+  root.classList.toggle("menu-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "Close" : "Menu";
+}
+toggle.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+links.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !links.classList.contains("open")) return;
+  setMenu(false);
+  toggle.focus();
 });
 
-// ---- Testimonial stack (home page) ----
-// Review cards sit in a dealt stack; the top one flies off to the side as
-// the next rises. Auto-cycles, pauses on hover/focus, dots jump anywhere.
-(function testimonialStack() {
-  const stack = document.getElementById("tStack");
-  if (!stack) return;
-  const cards = Array.from(stack.children);
-  const dotsBox = document.getElementById("tDots");
-  const prevBtn = document.getElementById("tPrev");
-  const nextBtn = document.getElementById("tNext");
-  const pauseBtn = document.getElementById("tPause");
-  const n = cards.length;
-  let current = 0;
-  let timer = null;
-  let userPaused = false;
+/* ---------- Theme ---------- */
+const themeToggle = document.getElementById("themeToggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+function syncTheme() {
+  const dark = root.dataset.theme === "dark";
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  themeColor.content = dark || onFelt ? "#1c1536" : "#f3efe5";
+}
+syncTheme();
+themeToggle.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("lydia-theme", root.dataset.theme); } catch (e) {}
+  syncTheme();
+});
+if (onFelt) themeToggle.hidden = true; // the pull is always after dark
 
-  const dots = cards.map((_, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "t-dot";
-    b.setAttribute("aria-label", `Show testimonial ${i + 1} of ${n}`);
-    b.addEventListener("click", () => {
-      go(i);
-      restart();
-    });
-    dotsBox.appendChild(b);
-    return b;
-  });
+/* ---------- The fan on the home page opens when you reach it ---------- */
+document.querySelectorAll("[data-fan]").forEach((fan) => {
+  new IntersectionObserver((entries, io) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    fan.classList.remove("closed");
+    io.disconnect();
+  }, { threshold: 0.45 }).observe(fan);
+});
 
-  function place() {
-    cards.forEach((card, i) => {
-      const pos = (i - current + n) % n;
-      card.style.zIndex = String(n - pos);
-      card.style.transform = `translateY(${pos * 16}px) scale(${(1 - pos * 0.05).toFixed(2)}) rotate(${pos % 2 ? 0.8 : -0.8}deg)`;
-      card.style.opacity = pos === 0 ? "1" : pos === 1 ? "0.55" : "0";
-      card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
-    });
-    dots.forEach((d, i) => {
-      d.classList.toggle("on", i === current);
-      d.setAttribute("aria-current", i === current ? "true" : "false");
-    });
+/* ---------- Booking form ----------
+   No backend: submitting writes the request as an email to Lydia, and says so.
+   Links can choose the session: contact.html?service=reiki */
+const SERVICES = {
+  intro: "Intro session (free, 20 minutes)",
+  deep: "Deep Dive (cards, psychic insight and energy)",
+  oracle: "Single Question",
+  reiki: "Reiki Healing",
+  "read-restore": "Read & Restore bundle",
+  "full-circle": "The Full Circle bundle",
+  season: "Held Through the Season bundle",
+};
+
+(function bookingForm() {
+  const form = document.getElementById("bookingForm");
+  if (!form) return;
+  const note = document.getElementById("formNote");
+  const params = new URLSearchParams(location.search);
+
+  const wanted = SERVICES[params.get("service")];
+  if (wanted) form.elements.service.value = wanted;
+  if (wanted && params.get("service") !== "intro") document.getElementById("bookTitle").textContent = "Book your session";
+
+  // the intro session is a phone call, so there is nowhere to choose
+  const where = form.querySelector("fieldset");
+  const isIntro = () => form.elements.service.value === SERVICES.intro;
+  const syncWhere = () => (where.hidden = isIntro());
+  form.elements.service.addEventListener("change", syncWhere);
+  syncWhere();
+
+  const cards = params.get("cards");
+  const intention = params.get("intention");
+  if (cards) {
+    form.elements.message.value =
+      `From the free card pull I drew ${cards}` +
+      (intention ? ` while holding the intention “${intention}”` : "") +
+      ". I’d like to talk about what they mean for me.";
+    const echo = document.createElement("p");
+    echo.className = "pull-echo";
+    echo.textContent = `You drew ${cards}${intention ? ` while holding “${intention}”` : ""}. I’ve added them to your message.`;
+    form.prepend(echo);
   }
 
-  function go(next) {
-    next = ((next % n) + n) % n;
-    if (next === current) return;
-    const outgoing = cards[current];
-    current = next;
-    if (!REDUCED_MOTION) {
-      const flight = outgoing.animate(
-        [
-          { transform: "translateY(0px) scale(1) rotate(0deg)", opacity: 1 },
-          { transform: "translate(-46vw, 8vh) rotate(-9deg) scale(0.9)", opacity: 0 },
-        ],
-        { duration: 430, easing: "cubic-bezier(0.4, 0.1, 0.6, 1)", fill: "forwards" }
-      );
-      // release the card to its invisible back slot once the fly-off lands,
-      // but only if this flight finished (a newer one may have taken over)
-      setTimeout(() => {
-        if (flight.playState === "finished") flight.cancel();
-      }, 470);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      note.textContent = "Almost. I need your name, a valid email, and what you’d like to book.";
+      form.reportValidity();
+      return;
     }
-    place();
-  }
-
-  function restart() {
-    if (timer) clearInterval(timer);
-    if (REDUCED_MOTION || userPaused) return;
-    timer = setInterval(() => go(current + 1), 6500);
-  }
-
-  prevBtn.addEventListener("click", () => {
-    go(current - 1);
-    restart();
+    const f = form.elements;
+    location.href = mailto(`Session request: ${f.service.value}`, [
+      `Name: ${f.name.value.trim()}`,
+      `Email: ${f.email.value.trim()}`,
+      `Session: ${f.service.value}`,
+      `Where: ${isIntro() ? "By phone" : f.mode.value === "remote" ? "Remote" : "In person"}`,
+      "",
+      f.message.value.trim(),
+    ]);
+    note.innerHTML = `Thank you, ${esc(f.name.value.trim().split(" ")[0])}. Your email app should have opened with everything filled in. Press send there and it’s on its way. If nothing opened, write to me at <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
   });
-  nextBtn.addEventListener("click", () => {
-    go(current + 1);
-    restart();
-  });
-
-  // Keyboard: arrows flip the stack while focus is on the stack or its controls
-  ;[stack, dotsBox, prevBtn, nextBtn].forEach((el) =>
-    el.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      go(e.key === "ArrowRight" ? current + 1 : current - 1);
-      restart();
-    })
-  );
-  const pause = () => {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  };
-
-  // WCAG 2.2.2 Pause, Stop, Hide: auto-advancing content needs a pause
-  // control reachable by mouse and keyboard, not just focus-in.
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", () => {
-      userPaused = !userPaused;
-      pauseBtn.setAttribute("aria-pressed", String(userPaused));
-      pauseBtn.textContent = userPaused ? "Play" : "Pause";
-      if (userPaused) pause();
-      else restart();
-    });
-  }
-  // Keyboard users get the same pause: focus inside the stack or its
-  // controls stops the auto-advance, focus leaving resumes it
-  document.addEventListener("focusin", (e) => {
-    const inside =
-      stack.contains(e.target) ||
-      dotsBox.contains(e.target) ||
-      e.target === prevBtn ||
-      e.target === nextBtn ||
-      e.target === pauseBtn;
-    if (inside) pause();
-    else restart();
-  });
-
-  [stack, prevBtn, nextBtn, pauseBtn].filter(Boolean).forEach((el) => {
-    el.addEventListener("mouseenter", pause);
-    el.addEventListener("mouseleave", restart);
-    el.addEventListener("focusin", pause);
-    el.addEventListener("focusout", restart);
-  });
-
-  place();
-  restart();
 })();
 
-// ---- Card pull ----
-// Data lives in cards.js (window.LYDIA_CARDS). The fan is dealt at random;
-// the visitor chooses two face-down cards; the reading ties back to their
-// intention and hands off to the booking form.
-const drawFan = document.getElementById("drawFan");
-const drawResult = document.getElementById("drawResult");
-const drawStartBtn = document.getElementById("drawStart");
-const intentionInput = document.getElementById("intentionInput");
+/* ---------- The free pull ----------
+   Card data lives in cards.js. The pull deals The Angel Guide Oracle. Each
+   card carries its own light, and the room takes on the colours of the two
+   you choose. */
+(function cardPull() {
+  const fan = document.getElementById("drawFan");
+  if (!fan || !window.LYDIA_CARDS) return;
+  const deck = window.LYDIA_CARDS.find((d) => d.id === "angels");
+  const result = document.getElementById("drawResult");
+  const says = document.getElementById("drawSays");
+  const setup = document.getElementById("pullSetup");
+  const form = document.getElementById("drawForm");
+  const input = document.getElementById("intentionInput");
+  let hand = [];
+  let picks = [];
+  let dealt = false;
 
-// The pull deals from The Angel Guide Oracle — the deck whose
-// card faces & titles are shown with the rights-holder's permission.
-// Guarded: cards.js only loads on draw.html.
-const PULL_DECK =
-  (window.LYDIA_CARDS || []).find((deck) => deck.id === "angels") ||
-  { cards: [] };
-const allCards = PULL_DECK.cards.map((card) => ({ ...card, deck: PULL_DECK }));
+  const shuffle = (a) => {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
 
-let hand = [];
-let picks = [];
-
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
+  function layOut() {
+    hand = shuffle(deck.cards);
+    picks = [];
+    dealt = false;
+    fan.className = "fan closed";
+    fan.innerHTML = hand
+      .map((_, i) => `<button type="button" style="--i:${i}" aria-label="Card ${i + 1} of ${hand.length}, face down" disabled><img src="images/card-back.webp" alt="" width="480" height="750" /></button>`)
+      .join("");
+    says.textContent = "";
   }
-  return a;
-}
 
-function dealHand() {
-  hand = shuffle(allCards).slice(0, 6);
-  picks = [];
-  drawFan.innerHTML = "";
-  hand.forEach((card, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "draw-card";
-    btn.dataset.deck = card.deck.id;
-    btn.setAttribute(
-      "aria-label",
-      `Face-down card ${i + 1} — choose this card`
-    );
-    btn.innerHTML = `
-      <span class="draw-card-inner">
-        <span class="draw-face draw-face-back">
-          <img src="images/oracle-card-back.webp" alt="" aria-hidden="true" />
-        </span>
-        <span class="draw-face draw-face-front">
-          <img src="${card.art}" alt="" aria-hidden="true" />
-          <span class="mini-deck">${card.deck.name}</span>
-        </span>
-      </span>`;
-    btn.addEventListener("click", () => pickCard(i, btn));
-    drawFan.appendChild(btn);
-  });
-  drawFan.hidden = false;
-  drawResult.hidden = true;
-  drawResult.innerHTML = "";
-
-  // cinematic entrance: swarm in, shuffle, then spread into the fan
-  const cards = Array.from(drawFan.children);
-  drawFan.classList.add("dealing");
-  drawFan.setAttribute("aria-busy", "true");
-  playSwoop(cards);
-  const settle = REDUCED_MOTION ? 0 : 1400;
-  setTimeout(() => {
-    drawFan.classList.remove("dealing");
-    drawFan.setAttribute("aria-busy", "false");
-  }, settle);
-}
-
-// The entrance: cards fly in horizontally from the left, in order.
-// Super simple — a straight slide with a stagger and a whisper of overshoot.
-function playSwoop(cards) {
-  if (REDUCED_MOTION || !cards.length) return;
-  cards.forEach((btn, i) => {
-    btn.animate(
-      [
-        { transform: "translate(-120vw, 0px) rotate(0deg) scale(1)", offset: 0 },
-        { transform: "translate(1.5vw, 0px) rotate(0deg) scale(1)", offset: 0.82 },
-        { transform: "translate(0px, 0px) rotate(0deg) scale(1)", offset: 1 },
-      ],
-      {
-        duration: 560,
-        delay: i * 120,
-        easing: "cubic-bezier(0.25, 0.8, 0.3, 1)",
-        fill: "backwards",
-      }
-    );
-  });
-}
-
-function pickCard(i, btn) {
-  if (picks.includes(i) || picks.length >= 2) return;
-  picks.push(i);
-  btn.classList.add("flipped");
-  btn.disabled = true;
-  if (picks.length === 2) {
-    drawFan.querySelectorAll(".draw-card").forEach((b) => (b.disabled = true));
-    setTimeout(showReading, 550);
+  function deal() {
+    if (dealt) return;
+    dealt = true;
+    fan.classList.remove("closed");
+    fan.querySelectorAll("button").forEach((b) => (b.disabled = false));
+    says.textContent = "Choose two.";
+    fan.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
   }
-}
 
-function tieText(a, b, intention) {
-  const opening = intention
-    ? `You came in carrying “${intention}” — and the cards came up ${a.title} and ${b.title}. `
-    : `The cards came up ${a.title} and ${b.title}, and they rhyme. `;
-  return `${opening}Both point at the same turning point in your story: ${a.title} names what you&rsquo;re carrying, and ${b.title} shows what waits on the other side of it. This draw is a mirror, not a verdict — and however it lands, you are not walking through it alone. A session is where we read it together, in your own words.`;
-}
+  fan.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.disabled || picks.length === 2) return;
+    const i = [...fan.children].indexOf(btn);
+    picks.push(i);
+    btn.disabled = true;
+    btn.classList.add("chosen");
+    btn.setAttribute("aria-label", `Card ${i + 1}, chosen`);
+    if (picks.length === 1) {
+      says.textContent = "And one more.";
+      return;
+    }
+    says.textContent = "";
+    fan.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    const wait = calm() ? 0 : 650;
+    setTimeout(() => fan.classList.add("leaving"), wait * 0.4);
+    setTimeout(read, wait + 250);
+  });
 
-function readCardHtml(card) {
-  return `
-    <article class="draw-read" data-deck="${card.deck.id}">
-      ${card.art ? `<img class="draw-read-art" src="${card.art}" alt="Card face: ${card.title}" />` : ""}
-      <span class="deck-chip">${card.deck.name}, ${card.deck.author}</span>
-      <h3 tabindex="-1">${card.title}</h3>
-      <p>${card.meaning}</p>
-      <p class="life">${card.life}</p>
+  const cardHtml = (card, n) => `
+    <article>
+      <div class="flip"><span class="flip-in" data-n="${n}">
+        <img class="front" src="${card.art}" alt="${esc(card.title)}" />
+        <img class="back" src="images/card-back.webp" alt="" />
+      </span></div>
+      <h2 tabindex="-1">${esc(card.title)}</h2>
+      <p>${esc(card.meaning)}</p>
+      <p class="life">${esc(card.life)}</p>
     </article>`;
-}
 
-function showReading() {
-  const [a, b] = picks.map((i) => hand[i]);
-  const intention = intentionInput.value.trim();
-  drawResult.innerHTML = `
-    <p class="draw-step">Step 1 of 2 &mdash; your cards</p>
-    ${readCardHtml(a)}
-    ${readCardHtml(b)}
-    <p class="draw-tie">${tieText(a, b, intention)}</p>
-    <div class="draw-booking" id="drawBooking">
-      <p class="draw-step">Step 2 of 2 &mdash; the free call</p>
-      <h3>Keep this going — a free 20-minute call</h3>
-      <p>Before you commit to a full session, sit with me for twenty minutes.
-      We talk about what came up in the pull and see if we&rsquo;re a good fit.
-      No card, no charge, no obligation.</p>
-      <form id="consultForm" novalidate>
-        <label>Name <input type="text" name="name" required autocomplete="name" /></label>
-        <label>Email <input type="email" name="email" required autocomplete="email" /></label>
-        <label>Preferred time <input type="datetime-local" name="when" required /></label>
-        <input type="hidden" name="cards" value="${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name})" />
-        <input type="hidden" name="intention" value="${intention.replace(/"/g, '&quot;')}" />
-        <button type="submit" class="btn btn-primary">Request my free consult</button>
-        <p class="book-hint">After you submit, I&rsquo;ll reply with two or three times &mdash; nothing is booked until you confirm.</p>
-        <p class="book-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="draw-actions">
-      <a href="contact.html" class="btn btn-ghost" id="drawToBooking">Bring these into a session</a>
-      <button type="button" class="draw-again" id="drawAgain">Shuffle &amp; draw again</button>
-    </div>`;
-  drawResult.hidden = false;
-  // Move focus to the first card heading so keyboard/screen-reader users
-  // land on the reading (tabindex="-1" is set in the readCardHtml template).
-  const firstHeading = drawResult.querySelector(".draw-read h3");
-  if (firstHeading) firstHeading.focus({ preventScroll: true });
-  drawResult.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
+  function read() {
+    const from = [...fan.querySelectorAll(".chosen")]
+      .sort((a, b) => picks.indexOf([...fan.children].indexOf(a)) - picks.indexOf([...fan.children].indexOf(b)))
+      .map((b) => b.getBoundingClientRect());
+    const [a, b] = picks.map((i) => hand[i]);
+    const intention = input.value.trim();
+    const cards = `${a.title} and ${b.title}`;
+    const book = "contact.html?" + new URLSearchParams({ service: "deep", cards, intention });
 
-  // Hand the two cards over to the booking page via query params
-  document.getElementById("drawToBooking").addEventListener("click", (e) => {
-    e.preventDefault();
-    const params = new URLSearchParams({
-      service: "oracle",
-      cards: `${a.title} (${a.deck.name}) and ${b.title} (${b.deck.name})`,
-      intention: intention,
+    result.innerHTML = `
+      <div class="reading-cards">${cardHtml(a, 0)}${cardHtml(b, 1)}</div>
+      <p class="tie">${intention ? `You came in carrying “${esc(intention)}”, and the cards came up` : "The cards came up"} ${esc(a.title)} and ${esc(b.title)}. Read the first as what you’re carrying, and the second as what’s on the other side of it. It’s a mirror, not a verdict. Keep what rings true and leave the rest.</p>
+      <div class="keep">
+        <h2>This one is yours to keep</h2>
+        <p>Sit with it for a day if you like. There’s nothing you need to do next.</p>
+        <div class="btns">
+          <button type="button" class="btn btn-line" id="copyReading">Copy this reading</button>
+          <button type="button" class="text-btn" id="drawAgain">Shuffle and draw again</button>
+        </div>
+        <p class="status" id="copyNote" role="status" aria-live="polite"></p>
+      </div>
+      <div class="when-ready">
+        <h2>If you’d like to talk about it</h2>
+        <p>An intro session is 20 minutes by phone, and it’s free. I’ll have your two cards in front of me.</p>
+        <button type="button" class="btn" id="openConsult" aria-expanded="false" aria-controls="consult">Book an intro session</button>
+      </div>
+      <div class="letter consult" id="consult" hidden>
+        <span class="letter-seal" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#lh"/></svg></span>
+        <h2 tabindex="-1">Your intro session</h2>
+        <p>Tell me how to reach you and when suits you. If you already know you’d like the full 90 minutes, you can <a href="${esc(book)}">book a Deep Dive</a> instead.</p>
+        <form id="consultForm" class="fields" novalidate>
+          <div class="two">
+            <div class="field"><label for="cName">Name</label><input id="cName" type="text" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" name="email" required autocomplete="email" /></div>
+          </div>
+          <div class="field"><label for="cWhen">A time that would suit you</label><input id="cWhen" type="datetime-local" name="when" required /></div>
+          <button type="submit" class="btn">Ask for this time</button>
+          <p class="hint">I’ll reply with two or three times. Nothing is booked until you confirm.</p>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>`;
+    setup.hidden = true;
+    fan.hidden = true;
+    says.hidden = true;
+    result.hidden = false;
+    scrollTo({ top: 0, behavior: "instant" });
+
+    const flips = [...result.querySelectorAll(".flip")];
+    if (window.Aura) window.Aura.set([dim(a.light[0], 0.52), dim(a.light[1], 0.4), dim(b.light[1], 0.6), "#1f1840"], result.querySelector(".reading-cards"));
+    if (!calm()) flips.forEach((el, n) => turnOver(el, from[n], n));
+    result.querySelector("h2").focus({ preventScroll: true });
+
+    document.getElementById("drawAgain").addEventListener("click", again);
+    wireConsult({ cards, intention });
+
+    document.getElementById("openConsult").addEventListener("click", (e) => {
+      const box = document.getElementById("consult");
+      box.hidden = false;
+      e.currentTarget.setAttribute("aria-expanded", "true");
+      e.currentTarget.hidden = true;
+      box.querySelector("h2").focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
     });
-    location.href = "contact.html?" + params.toString();
-  });
-  document.getElementById("drawAgain").addEventListener("click", dealHand);
-  wireConsultForm(a, b);
-}
+    document.getElementById("copyReading").addEventListener("click", async () => {
+      const note = document.getElementById("copyNote");
+      const text = [intention && `I asked about: ${intention}`, ...[a, b].map((c) => `${c.title}\n${c.meaning}\n${c.life}`), "From Lydia Hurlbut’s free card pull"].filter(Boolean).join("\n\n");
+      try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it anywhere you keep notes."; }
+      catch (err) { note.textContent = "Your browser wouldn’t let me copy that. You can select the text and copy it instead."; }
+    });
+  }
 
-/* ---------- Free consult booking ---------- */
-/* Lydia deploys apps-script/Code.gs under her own Google account and pastes
-   the /exec URL below. Until then the form falls back to email. */
+  // hold a card's colour back toward the felt, so the words stay easy to read
+  function dim(hex, k) {
+    const felt = [31, 24, 64];
+    return "#" + felt.map((v, i) => Math.round(parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) * (1 - k) + v * k).toString(16).padStart(2, "0")).join("");
+  }
+
+  // Each chosen card travels from its place in the fan, then turns over.
+  function turnOver(el, from, n) {
+    const to = el.getBoundingClientRect();
+    if (from) {
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = Math.min(from.top + from.height / 2, innerHeight) - (to.top + to.height / 2);
+      el.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }],
+        { duration: 950, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }
+      );
+    }
+    el.firstElementChild.animate(
+      [{ transform: "rotateY(180deg)" }, { transform: "rotateY(0deg)" }],
+      { duration: 1100, delay: 700 + n * 450, easing: "cubic-bezier(0.45, 0, 0.15, 1)", fill: "backwards" }
+    );
+    [...el.parentElement.children].slice(1).forEach((t) =>
+      t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 1500 + n * 450, fill: "backwards" })
+    );
+  }
+
+  function again() {
+    result.hidden = true;
+    result.innerHTML = "";
+    setup.hidden = fan.hidden = says.hidden = false;
+    if (window.Aura) window.Aura.clear();
+    layOut();
+    scrollTo({ top: 0, behavior: "instant" });
+    setTimeout(deal, calm() ? 0 : 350);
+    fan.querySelector("button").focus({ preventScroll: true });
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); deal(); });
+  layOut();
+})();
+
+/* ---------- Intro session ----------
+   Lydia deploys apps-script/Code.gs under her own Google account and pastes
+   the /exec URL here. Until then the form writes an email instead, with
+   everything the visitor typed already in it. */
 const BOOKING_URL = "";
 
-function wireConsultForm(a, b) {
+function wireConsult({ cards, intention }) {
   const form = document.getElementById("consultForm");
-  if (!form) return;
-  const when = form.elements.when;
-  const min = new Date(Date.now() + 60 * 60 * 1000);
-  const pad = (n) => String(n).padStart(2, "0");
-  when.min = `${min.getFullYear()}-${pad(min.getMonth() + 1)}-${pad(min.getDate())}T${pad(min.getHours())}:${pad(min.getMinutes())}`;
+  const status = form.querySelector(".status");
+  const f = form.elements;
+  const soon = new Date(Date.now() + 3600e3);
+  f.when.min = new Date(soon - soon.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const status = form.querySelector(".book-status");
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !when.value) {
-      status.textContent = "Please add your name, a valid email, and a preferred time \u2014 that's all I need.";
+    if (!form.checkValidity()) {
+      status.textContent = "Please add your name, a valid email, and a time that would suit you. That’s all I need.";
+      form.reportValidity();
       return;
     }
-    const payload = {
-      name, email,
-      datetime: new Date(when.value).toISOString(),
-      tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      cards: form.elements.cards.value,
-      intention: form.elements.intention.value,
-    };
-    status.textContent = "Sending…";
+    const name = f.name.value.trim();
+    const email = f.email.value.trim();
+    const local = new Date(f.when.value).toLocaleString([], { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const letter = mailto("Intro session", [
+      `Name: ${name}`, `Email: ${email}`, `A time that suits me: ${local} (${tz})`,
+      `Cards: ${cards}`, intention ? `Intention: ${intention}` : "",
+    ]);
+
     if (!BOOKING_URL) {
-      status.innerHTML =
-        'Online booking isn&rsquo;t switched on yet. Email Lydia directly and she&rsquo;ll hold the slot: <a href="mailto:lydiahurlbut@gmail.com?subject=Free%2020-minute%20consult">lydiahurlbut@gmail.com</a>.';
+      location.href = letter;
+      status.innerHTML = `Thank you, ${esc(name.split(" ")[0])}. Your email app should have opened with everything filled in. Press send there and it’s on its way. If nothing opened, write to me at <a href="mailto:${EMAIL}">${EMAIL}</a>.`;
       return;
     }
+    status.textContent = "Sending…";
     try {
       const res = await fetch(BOOKING_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ name, email, datetime: new Date(f.when.value).toISOString(), tz, cards, intention }),
       });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "failed");
-      const local = new Date(when.value).toLocaleString([], {
-        weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
-      });
-      status.innerHTML =
-        `You&rsquo;re pencilled in for <strong>${local}</strong>. Lydia will confirm by email.`;
-      form.querySelectorAll("input, button").forEach((el) => (el.disabled = true));
+      status.textContent = `You’re pencilled in for ${local}. I’ll confirm by email.`;
+      [...f].forEach((el) => (el.disabled = true));
     } catch (err) {
-      status.innerHTML =
-        'Something went wrong sending that. Email Lydia and she&rsquo;ll hold the slot: <a href="mailto:lydiahurlbut@gmail.com?subject=Free%2020-minute%20consult">lydiahurlbut@gmail.com</a>.';
+      status.innerHTML = `That didn’t send. <a href="${esc(letter)}">Email it to me instead</a> and I’ll hold the time.`;
     }
   });
 }
 
-if (drawStartBtn) {
-  drawStartBtn.addEventListener("click", () => {
-    dealHand();
-    drawFan.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "center" });
-  });
-}
-
-/* ---------- Deck library ---------- */
-(function renderDeckLibrary() {
+/* ---------- Deck library (about) ---------- */
+(function deckLibrary() {
   const lib = document.getElementById("deckLibrary");
   if (!lib || !window.LYDIA_CARDS) return;
-  const esc = (s) =>
-    String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+  // the deck whose faces we can show goes first
+  const decks = window.LYDIA_CARDS.slice().sort((a, b) => Number(!!b.cards[0].art) - Number(!!a.cards[0].art));
 
-  lib.innerHTML = LYDIA_CARDS.map((deck) => {
-    const meta = [
-      deck.author,
-      deck.artist && `artwork by ${deck.artist}`,
-      deck.publisher && deck.publisher !== deck.author && deck.publisher,
-      deck.year,
-      `${deck.count} cards`,
-    ]
-      .filter(Boolean)
-      .join(", ");
-    const art = deck.art || "images/oracle-card-back.webp";
-    const creditSep = deck.credit.trim().endsWith(".") ? " " : ". ";
+  lib.innerHTML = decks.map((deck) => {
+    const faces = !!deck.cards[0].art;
+    const by = [deck.author, deck.artist && `artwork by ${deck.artist}`, `${deck.count} cards`].filter(Boolean).join(", ");
     return `
-    <article class="deck-panel reveal" data-deck="${deck.id}">
+    <article class="deck" data-deck="${deck.id}">
       <div class="deck-head">
-        <img class="deck-art" src="${art}" alt="${esc(deck.name)} — deck cover" loading="lazy" />
-        <div class="deck-meta">
+        <img class="deck-cover" src="${deck.art}" alt="" width="96" height="138" loading="lazy" />
+        <div>
           <h3>${esc(deck.name)}</h3>
-          <p class="deck-by">${esc(meta)}</p>
+          <p class="deck-by">${esc(by)}</p>
           <p class="deck-blurb">${esc(deck.blurb)}</p>
-          <a class="btn btn-ghost" href="${deck.buy}" target="_blank" rel="noopener">Get the real deck</a>
         </div>
+        <a class="btn btn-line" href="${esc(deck.buy)}" target="_blank" rel="noopener">Get the deck</a>
       </div>
-      <div class="deck-cards">
-        ${deck.cards
-          .map(
-            (c, i) => `
-          <button class="deck-card" type="button" data-deck="${deck.id}" data-card="${i}">
-            ${c.art ? `<img src="${c.art}" alt="" loading="lazy" />` : ""}
-            <span>${esc(c.title)}</span>
-          </button>`
-          )
-          .join("")}
+      <div class="${faces ? "faces" : "titles"}">
+        ${deck.cards.map((c, i) => `<button type="button" data-card="${i}" aria-expanded="false"${faces ? ` aria-label="${esc(c.title)}"` : ""}>${faces ? `<img src="${c.art}" alt="" width="350" height="500" loading="lazy" />` : esc(c.title)}</button>`).join("")}
       </div>
-      <div class="deck-break" id="break-${deck.id}" hidden aria-live="polite"></div>
-      <p class="deck-credit">${esc(deck.credit)}${creditSep}Card meanings on this site are Lydia&rsquo;s own readings, paraphrased in the spirit of the deck.</p>
+      <div class="opened" hidden></div>
+      <p class="deck-credit">${esc(deck.credit)}</p>
     </article>`;
   }).join("");
 
-  // Panels are injected after the page's reveal observer ran — observe them too
-  lib.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  const close = (article, refocus) => {
+    const open = article.querySelector('[aria-expanded="true"]');
+    article.querySelector(".opened").hidden = true;
+    if (!open) return;
+    open.setAttribute("aria-expanded", "false");
+    if (refocus) open.focus();
+  };
 
   lib.addEventListener("click", (e) => {
-    const closeBtn = e.target.closest(".deck-break-close");
-    if (closeBtn) {
-      closeBtn.closest(".deck-break").hidden = true;
-      const panel = closeBtn.closest(".deck-panel");
-      panel.querySelectorAll(".deck-card.sel").forEach((b) => b.classList.remove("sel"));
-      return;
-    }
-    const btn = e.target.closest(".deck-card");
+    const article = e.target.closest(".deck");
+    if (e.target.closest("[data-close]")) return close(article, true);
+    const btn = e.target.closest("[data-card]");
     if (!btn) return;
-    const deck = LYDIA_CARDS.find((d) => d.id === btn.dataset.deck);
+    if (btn.getAttribute("aria-expanded") === "true") return close(article, false);
+    close(article, false);
+    const deck = decks.find((d) => d.id === article.dataset.deck);
     const card = deck.cards[Number(btn.dataset.card)];
-    const panel = btn.closest(".deck-panel");
-    const box = panel.querySelector(".deck-break");
-    panel.querySelectorAll(".deck-card").forEach((b) =>
-      b.classList.toggle("sel", b === btn)
-    );
+    const box = article.querySelector(".opened");
+    btn.setAttribute("aria-expanded", "true");
     box.innerHTML = `
-      <div class="deck-break-grid">
-        <img class="deck-break-art" src="${card.art || "images/oracle-card-back.webp"}" alt="${card.art ? "Card face: " + esc(card.title) : ""}" />
-        <div class="deck-break-text">
-          <p class="deck-break-deck">${esc(deck.name)}</p>
-          <h4>${esc(card.title)}</h4>
-          <p class="deck-break-meaning">${esc(card.meaning)}</p>
-          <p class="deck-break-life"><span>where this meets you</span>${esc(card.life)}</p>
-          <div class="draw-actions">
-            <a class="btn btn-invert" href="contact.html">Bring this card into a session</a>
-            <button class="btn btn-ghost deck-break-close" type="button">Close</button>
-          </div>
+      ${card.art ? `<img src="${card.art}" alt="" width="350" height="500" />` : ""}
+      <div>
+        <h3 tabindex="-1">${esc(card.title)}</h3>
+        <p>${esc(card.meaning)}</p>
+        <p class="life">${esc(card.life)}</p>
+        <div class="btns">
+          <a class="btn" href="contact.html?${esc(new URLSearchParams({ service: "oracle", cards: card.title }))}">Bring this card into a session</a>
+          <button class="text-btn" type="button" data-close>Close</button>
         </div>
       </div>`;
     box.hidden = false;
-    box.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
+    box.querySelector("h3").focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
   });
-})();
 
-// Escape closes any open card-breakdown panel (same cleanup as its Close button)
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  document.querySelectorAll(".deck-break:not([hidden])").forEach((box) => {
-    box.hidden = true;
-    const panel = box.closest(".deck-panel");
-    if (panel) {
-      panel
-        .querySelectorAll(".deck-card.sel")
-        .forEach((b) => b.classList.remove("sel"));
-    }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    lib.querySelectorAll(".deck").forEach((a) => close(a, a.contains(document.activeElement)));
   });
-});
-// The stat band counts up once when it first enters the view. Reduced
-// motion keeps the printed figures with no animation at all.
-(() => {
-  const vals = document.querySelectorAll(".number-val");
-  if (!vals.length || REDUCED_MOTION) return;
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      io.unobserve(entry.target);
-      const el = entry.target;
-      const target = parseInt(el.textContent, 10);
-      if (Number.isNaN(target)) continue;
-      const start = performance.now();
-      const dur = 900;
-      const step = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  }, { threshold: 0.6 });
-  vals.forEach((v) => io.observe(v));
 })();
