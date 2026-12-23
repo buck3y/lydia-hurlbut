@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lydia Space Hurlbut: Oracle Readings, Reiki Healing &amp; Intuitive Clarity</title>
+  <title>Lydia Space Hurlbut — Oracle Readings, Reiki Healing & Intuitive Clarity</title>
   <link rel="canonical" href="https://buck3y.github.io/lydia-hurlbut/index.html" />
-  <meta name="description" content="Lydia Space Hurlbut offers oracle readings, Reiki healing, and intuitive clarity, in person and remote. A quiet, sacred space to pause and listen." />
-  <meta property="og:title" content="Lydia Space Hurlbut: Oracle Readings &amp; Reiki Healing" />
-  <meta property="og:description" content="Lydia Space Hurlbut offers oracle readings, Reiki healing, and intuitive clarity, in person and remote. A quiet, sacred space to pause and listen." />
+  <meta name="description" content="Lydia Space Hurlbut offers oracle readings, Reiki healing, and intuitive clarity — in person and remote. A quiet, sacred space to pause and listen." />
+  <meta property="og:title" content="Lydia Space Hurlbut — Oracle Readings &amp; Reiki Healing" />
+  <meta property="og:description" content="Clarity when you&rsquo;re too close to see it. Oracle readings and Reiki healing for body, emotions, mind, and spirit." />
   <meta property="og:site_name" content="Lydia Space Hurlbut" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buck3y.github.io/lydia-hurlbut/index.html" />
@@ -15,184 +15,270 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#e5d3ff" />
+  <meta name="theme-color" content="#f3f0e7" />
   <script>
-    // Theme before first paint. A saved choice wins, then the OS preference.
+    // Lumina Quartz theme — apply before first paint (no flash).
+    // Saved choice wins; otherwise follow the OS preference; light is the default.
     (function () {
       var t = null;
       try { t = localStorage.getItem("lydia-theme"); } catch (e) {}
       if (t !== "dark" && t !== "light") {
-        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
       }
       document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
     })();
   </script>
-  <link rel="preload" href="fonts/sorts-mill-goudy.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="images/lydia-light.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/polish-a.css" />
+  <link rel="stylesheet" href="css/polish-e.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
 </head>
-<body class="">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ================= NAV ================= -->
   <header class="nav" id="top">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Lydia Hurlbut</a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">☾</span>
+        <span class="brand-name">Lydia Hurlbut</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
         <a href="draw.html">Free card pull</a>
         <a href="services.html">Services</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
-        <a href="contact.html" class="btn">Book a session</a>
+        <a href="contact.html" class="btn btn-small btn-primary">Book a session</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+        <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
       </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="hero" data-aura="lydia">
-      <figure class="hero-portrait" data-aura-from="52 25">
-        <img src="images/lydia-light.webp" alt="Lydia Space Hurlbut, Reiki Master and intuitive reader" width="853" height="1066" fetchpriority="high" />
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-glow glow-1" aria-hidden="true"></div>
+    <div class="hero-glow glow-2" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+      <h1 class="hero-title">
+        <span class="line"><span class="line-in">Clarity when you&rsquo;re</span></span>
+        <span class="line"><span class="line-in"><span class="accent">too close</span></span></span>
+        <span class="line"><span class="line-in">to see it.</span></span>
+      </h1>
+      <svg class="hero-flourish" viewBox="0 0 220 14" aria-hidden="true" focusable="false">
+        <path d="M3 9c34-6 78-7 118-3 30 3 62 2 96-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M28 12c40-4 96-5 150-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <p class="hero-sub reveal">
+        We are physical, emotional, mental, and spiritual beings. Through
+        oracle readings and Reiki healing, I offer a quiet, sacred space to
+        pause and listen&mdash;especially when you&rsquo;re in the thick of it:
+        a diagnosis, a crossroads, a grief that won&rsquo;t lift.
+      </p>
+      <p class="hero-sub reveal">
+        What this space offers: fresh perspective, steadier energy, and the
+        unconditional self-love to take your next step.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="contact.html" class="btn btn-primary">Book an oracle reading</a>
+        <a href="services.html" class="btn btn-ghost">Explore services</a>
+      </div>
+      </div>
+      <figure class="hero-visual reveal">
+        <span class="hero-peek" aria-hidden="true"></span>
+        <img src="images/lydia-portrait.webp" alt="Lydia Space Hurlbut, Reiki Master and intuitive reader" width="853" height="1066" fetchpriority="high" />
+        <figcaption class="hand-note">Lydia Space Hurlbut — she listens first</figcaption>
+        <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="sealArc" d="M60 60 m -42 0 a 42 42 0 1 1 84 0 a 42 42 0 1 1 -84 0" />
+          </defs>
+          <circle cx="60" cy="60" r="57" fill="var(--background)" />
+          <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1" />
+          <text class="seal-text">
+            <textPath href="#sealArc">ORACLE · REIKI · THOUSAND OAKS · </textPath>
+          </text>
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M60 47v26M49 53.5l22 13M71 53.5l-22 13" />
+          </g>
+        </svg>
       </figure>
-      <div class="wrap hero-copy">
-        <h1>Clarity when you&rsquo;re <span class="sharpen">too close</span> to&nbsp;see&nbsp;it.</h1>
-        <p class="lead">Through oracle readings and Reiki healing, I offer a quiet, sacred space to pause and listen, especially when you&rsquo;re in the thick of it: a diagnosis, a crossroads, a grief that won&rsquo;t lift.</p>
-        <div class="btn-row">
-          <a href="contact.html" class="btn">Book a reading</a>
-          <a href="draw.html" class="btn btn-line">Pull two free cards</a>
-        </div>
-        <p class="hero-note">In Thousand Oaks, California, and wherever you are.</p>
-      </div>
-    </section>
+    </div>
 
-    <section class="section statement" data-aura="still">
-      <div class="wrap">
-        <p>
-          <span>I help you see what you can&rsquo;t</span>
-          <span>see for yourself, and finally hear</span>
-          <span>what your body, emotions, mind,</span>
-          <span>and spirit are trying to tell you.</span>
-        </p>
-      </div>
-    </section>
+    <span class="hero-edge" aria-hidden="true">Thousand Oaks, California &mdash; and wherever you are</span>
 
-    <section class="section" aria-labelledby="work">
-      <div class="wrap">
-        <h2 id="work">Where we can work together</h2>
-        <div class="practices">
-          <a class="practice" href="services.html#oracle" data-aura="oracle">
-            <span class="light" data-aura-from="50 50"><img src="images/card-pull-flatlay.webp" alt="Amethyst-backed oracle cards fanned on ivory linen" width="1400" height="933" loading="lazy" style="object-position:47% 50%" /></span>
-            <div>
-              <h3>Oracle card readings</h3>
-              <p>Two cards, or one focused question. A mirror for what you can&rsquo;t see from inside your own life.</p>
-              <span class="more">How a reading works</span>
-            </div>
-          </a>
-          <a class="practice" href="services.html#clairvoyance" data-aura="clair">
-            <span class="light" data-aura-from="50 45"><img src="images/service-clairvoyance.webp" alt="A clear quartz point with a soft violet glow behind it" width="1100" height="825" loading="lazy" /></span>
-            <div>
-              <h3>Clairvoyant insight</h3>
-              <p>What&rsquo;s moving toward you, and what it&rsquo;s asking of you. Received, not researched.</p>
-              <span class="more">What comes through</span>
-            </div>
-          </a>
-          <a class="practice" href="services.html#reiki" data-aura="reiki">
-            <span class="light" data-aura-from="50 50"><img src="images/service-reiki.webp" alt="Rose quartz stones and a selenite wand on ivory linen" width="1100" height="825" loading="lazy" style="object-position:62% 50%" /></span>
-            <div>
-              <h3>Reiki healing</h3>
-              <p>Hands-on rest for a body that has carried everything. In person, or at a distance.</p>
-              <span class="more">What Reiki feels like</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" data-aura="still" aria-labelledby="how">
-      <div class="wrap">
-        <h2 id="how">How the work goes</h2>
-        <p class="lead steps-intro">Nothing is rushed and nothing is performed. You set the pace and we stay there.</p>
-        <ol class="steps">
-          <li><h3>Sit</h3><p>You arrive as you are. Heavy day or bright day, we start where you are, not where a schedule says you should be.</p></li>
-          <li><h3>Read</h3><p>Oracle cards and Reiki, one or both. The cards give us something to look at together; the healing moves on the body&rsquo;s own timing.</p></li>
-          <li><h3>Carry</h3><p>You leave with what surfaced and no homework. If something wants following up, the door stays open.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" data-aura="lydia" aria-labelledby="words">
-      <div class="wrap">
-        <h2 id="words">Held, in their words</h2>
-        <div class="quotes">
-          <blockquote>
-            <p>&ldquo;I came in with one question and left with three answers I didn&rsquo;t know I needed. Lydia&rsquo;s accuracy is unmatched — she described my late mother in a way only my mother could have.&rdquo;</p>
-            <footer>Sarah M., clairvoyant reading</footer>
-          </blockquote>
-          <blockquote>
-            <p>&ldquo;The Reiki session was the deepest rest I&rsquo;ve had in years. I floated out of there. My anxiety is measurably lower two weeks later — I keep booking monthly.&rdquo;</p>
-            <footer>Daniel R., Reiki healing</footer>
-          </blockquote>
-          <blockquote>
-            <p>&ldquo;Booked a reading during a career crossroads. Six months on, I&rsquo;m in the exact role the cards pointed me toward. I still don&rsquo;t quite know how she did it.&rdquo;</p>
-            <footer>Priya K., oracle card reading</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <div class="dusk" aria-hidden="true"></div>
-    <section class="night night-scene" aria-label="Free card pull">
-      <div class="glow" aria-hidden="true"></div>
-      <div class="wrap waiting">
-        <a class="fan-link" href="draw.html" tabindex="-1" aria-hidden="true">
-          <span class="fan closed" data-fan style="display:block">
-            <span style="--i:0"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:1"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:2"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:3"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:4"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:5"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:6"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-            <span style="--i:7"><img src="images/card-back.webp" alt="" width="480" height="750" loading="lazy" /></span>
-          </span>
+    <div class="scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+  <!-- ================= BRAND STATEMENT ================= -->
+  <section class="statement">
+    <div class="container statement-grid">
+      <p class="statement-quote reveal">
+        I help you see what you can&rsquo;t see for yourself&mdash;and finally
+        hear what your body, emotions, mind, and spirit are trying to tell you.
+      </p>
+      <figure class="statement-visual reveal">
+        <img src="images/card-pull-flatlay.webp" alt="Face-down oracle cards with violet crystal-facet backs fanned on ivory linen beside tumbled quartz stones" width="1400" height="933" loading="lazy" />
+        <figcaption class="hand-note">the deck, face down — waiting for your question</figcaption>
+      </figure>
+    </div>
+  </section>
+  <!-- ================= OFFERS ================= -->
+  <section class="section offers" id="offers">
+    <div class="container">
+      <h2 class="center reveal">Where we can work together</h2>
+      <div class="offers-grid">
+        <a class="offer-card reveal" href="services.html">
+          <h3>Oracle card readings</h3>
+          <p>Two cards, or one focused question &mdash; a mirror for what you can&rsquo;t see from inside your own life.</p>
         </a>
-        <p>The cards are already waiting, face down, for the question you haven&rsquo;t said out loud yet.</p>
-        <a href="draw.html" class="btn">Pull two free cards</a>
+        <a class="offer-card reveal" href="services.html">
+          <h3>Clairvoyant insight</h3>
+          <p>What&rsquo;s moving toward you, and what it&rsquo;s asking of you &mdash; received, not researched.</p>
+        </a>
+        <a class="offer-card reveal" href="services.html">
+          <h3>Reiki healing</h3>
+          <p>Hands-on rest for a body that has carried everything. In person, or at a distance.</p>
+        </a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section numbers" aria-label="The practice in numbers">
+    <div class="container numbers-grid">
+      <div class="number reveal">
+        <span class="number-val">3</span>
+        <p>decks in the library, each credited in full to its artist and publisher</p>
+      </div>
+      <div class="number reveal">
+        <span class="number-val">2</span>
+        <p>free pulls a day, every day — no email, no card, no catch</p>
+      </div>
+      <div class="number reveal">
+        <span class="number-val">15</span>
+        <p>years walked alongside people standing at crossroads</p>
+      </div>
+    </div>
+  </section>
 
-  <footer class="footer night">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Lydia Hurlbut</p>
-        <p>Oracle readings, Reiki healing, and intuitive clarity.</p>
+  <section class="section ritual" id="ritual">
+    <div class="container ritual-grid">
+      <div class="ritual-head">
+        <p class="ritual-mark" aria-hidden="true">*</p>
+        <h2>How the work goes</h2>
+        <p class="ritual-intro">Three quiet movements. Nothing is rushed and nothing is performed — you set the pace and we stay there.</p>
+      </div>
+      <ol class="ritual-steps">
+        <li class="ritual-step reveal">
+          <div>
+            <h3>Sit</h3>
+            <p>You arrive as you are. Heavy day or bright day, we start where you are, not where a schedule says you should be.</p>
+          </div>
+        </li>
+        <li class="ritual-step reveal">
+          <div>
+            <h3>Read</h3>
+            <p>Oracle cards and Reiki, one or both. The cards give us something to look at together; the healing moves on the body&rsquo;s own timing.</p>
+          </div>
+        </li>
+        <li class="ritual-step reveal">
+          <div>
+            <h3>Carry</h3>
+            <p>You leave with what surfaced and no homework. If something wants following up, the door stays open.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="center reveal">Held, in their <span class="accent">words</span></h2>
+
+      <div class="t-stack reveal" id="tStack" aria-roledescription="carousel" aria-label="Client testimonials">
+        <blockquote class="t-card">
+          <p>&ldquo;I came in with one question and left with three answers I didn&rsquo;t know I needed. Lydia&rsquo;s accuracy is unmatched — she described my late mother in a way only my mother could have.&rdquo;</p>
+          <footer>&mdash; Sarah M. <span>Clairvoyant Reading</span></footer>
+        </blockquote>
+        <blockquote class="t-card">
+          <p>&ldquo;The Reiki session was the deepest rest I&rsquo;ve had in years. I floated out of there. My anxiety is measurably lower two weeks later — I keep booking monthly.&rdquo;</p>
+          <footer>&mdash; Daniel R. <span>Reiki Healing</span></footer>
+        </blockquote>
+        <blockquote class="t-card">
+          <p>&ldquo;Booked a reading during a career crossroads. Six months on, I&rsquo;m in the exact role the cards pointed me toward. I still don&rsquo;t quite know how she did it.&rdquo;</p>
+          <footer>&mdash; Priya K. <span>Oracle Card Reading</span></footer>
+        </blockquote>
+      </div>
+
+      <div class="t-controls">
+        <button type="button" class="t-arrow" id="tPrev" aria-label="Previous testimonial">&larr;</button>
+        <div class="t-dots" id="tDots" aria-label="Choose a testimonial"></div>
+        <button type="button" class="t-arrow" id="tNext" aria-label="Next testimonial">&rarr;</button>
+        <button type="button" class="t-pause" id="tPause" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSER ================= -->
+  <section class="interlude" aria-label="The deck library">
+    <div class="container">
+      <h2 class="reveal">Three decks, <span class="accent">credited in full.</span></h2>
+      <p class="reveal">Sacred Rebels, The Angel Guide, and The Priestess — every artist and publisher named on the card itself, not buried in a footer.</p>
+      <a class="btn btn-ghost interlude-cta reveal" href="about.html#deckLibrary">See the deck library</a>
+    </div>
+  </section>
+
+  <section class="section draw closer">
+    <div class="container closer-inner">
+      <svg class="closer-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <p class="closer-line reveal">The cards are already waiting, face down, for the question you haven&rsquo;t said out loud yet.</p>
+      <a href="draw.html" class="btn btn-ghost closer-btn reveal">Pull two free cards</a>
+    </div>
+  </section>
+
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">☾</span> Lydia Hurlbut
+        <p class="footer-tag"><em>Oracle readings, Reiki healing, and intuitive clarity.</em></p>
+        <p class="hand-note footer-sign">with intention, Lydia</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="about.html#decks">Decks</a>
         <a href="draw.html">Free card pull</a>
-        <a href="about.html">About</a>
-        <a href="faq.html">Questions</a>
-        <a href="about.html#decks">The decks</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
         <a href="contact.html">Book</a>
+        <a href="about.html">About</a>
       </nav>
-      <div>
+      <div class="footer-contact">
         <p><a href="mailto:lydiahurlbut@gmail.com">lydiahurlbut@gmail.com</a></p>
         <p><a href="tel:+16262524493">(626) 252-4493</a></p>
-        <p class="soft">Thousand Oaks, California, and remote worldwide. Tuesday to Saturday, 10am to 6pm.</p>
+        <p>Thousand Oaks, California, and remote worldwide</p>
+        <p>Tue–Sat, 10am–6pm</p>
       </div>
     </div>
-    <div class="wrap">
-      <p class="footer-fine">© <span id="year">2026</span> Lydia Space Hurlbut. Readings are for entertainment and guidance, and are not a substitute for professional advice.</p>
+    <div class="container">
+      <p class="footer-fine">© <span id="year"></span> Lydia Space Hurlbut. All rights reserved. Paper texture: Alien Valley via GraphicBurger. Readings are for entertainment &amp; guidance and are not a substitute for professional advice.</p>
     </div>
   </footer>
-  <script src="aura.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="script.js"></script>
 </body>
 </html>

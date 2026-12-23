@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Two-Card Pull: Lydia Space Hurlbut</title>
+  <title>Card Pull — Lydia Space Hurlbut</title>
   <link rel="canonical" href="https://buck3y.github.io/lydia-hurlbut/draw.html" />
-  <meta name="description" content="Set an intention, choose two oracle cards, and read what comes back. Free, with a 20-minute consult if you want to keep going." />
-  <meta property="og:title" content="Free Two-Card Pull: Lydia Space Hurlbut" />
-  <meta property="og:description" content="Set an intention, choose two oracle cards, and read what comes back. Free, with a 20-minute consult if you want to keep going." />
+  <meta name="description" content="A free two-card pull from The Angel Guide Oracle — a quiet pause for where you are today." />
+  <meta property="og:title" content="A free two-card pull — Lydia Space Hurlbut" />
+  <meta property="og:description" content="Clarity when you&rsquo;re too close to see it. Oracle readings and Reiki healing for body, emotions, mind, and spirit." />
   <meta property="og:site_name" content="Lydia Space Hurlbut" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buck3y.github.io/lydia-hurlbut/draw.html" />
@@ -15,93 +15,128 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#e5d3ff" />
+  <meta name="theme-color" content="#f3f0e7" />
   <script>
-    // Theme before first paint. A saved choice wins, then the OS preference.
+    // Lumina Quartz theme — apply before first paint (no flash).
+    // Saved choice wins; otherwise follow the OS preference; light is the default.
     (function () {
       var t = null;
       try { t = localStorage.getItem("lydia-theme"); } catch (e) {}
       if (t !== "dark" && t !== "light") {
-        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
       }
       document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
     })();
   </script>
-  <link rel="preload" href="fonts/sorts-mill-goudy.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/polish-d.css" />
+  <link rel="stylesheet" href="css/polish-e.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
 </head>
-<body class="night">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav night" id="top">
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Lydia Hurlbut</a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
-        <a href="draw.html" aria-current="page">Free card pull</a>
+      <a href="index.html" class="brand">
+        <span class="brand-mark">☾</span>
+        <span class="brand-name">Lydia Hurlbut</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="draw.html" class="is-active" aria-current="page">Free card pull</a>
         <a href="services.html">Services</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
-        <a href="contact.html" class="btn">Book a session</a>
+        <a href="contact.html" class="btn btn-small btn-primary">Book a session</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+        <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
       </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="pull" data-aura="night">
-      <div class="wrap" id="pullSetup">
-        <h1>Two cards for where you&nbsp;are</h1>
-        <p class="lead">However your day is, bright or heavy, this is a quiet place to pause.</p>
-        <form class="intention" id="drawForm">
-          <div class="field">
-            <label for="intentionInput">Your intention: a name, a question, a word</label>
-            <input type="text" id="intentionInput" maxlength="200" autocomplete="off" />
-          </div>
-          <button type="submit" class="btn" id="drawStart">Deal my cards</button>
-        </form>
-      </div>
-      <div class="fan closed" id="drawFan" data-aura-from="50 40" role="group" aria-label="Face-down cards"></div>
-      <p class="fan-says" id="drawSays" role="status" aria-live="polite"></p>
-      <div class="wrap reading" id="drawResult" hidden></div>
-      <div class="wrap">
-        <p class="deck-note" id="deckNote">These are cards from The Angel Guide Oracle by Kyle Gray, with artwork by Jennifer Hawkvard, shown with the rights-holder&rsquo;s permission. The meanings are Lydia&rsquo;s own.</p>
-      </div>
-    </section>
-  </main>
+  <!-- ================= ENVIRONMENT BAND ================= -->
+  <section class="env-hero draw-env" aria-label="Free card pull">
+    <div class="container env-hero-inner">
+      <h1 class="hero-title">
+        <span class="line"><span class="line-in">Two cards for</span></span>
+        <span class="line"><span class="line-in">where you are</span></span>
+      </h1>
+      <p class="env-hero-sub">However your day is — bright or heavy — this is a quiet place to pause.</p>
+    </div>
+  </section>
 
-  <footer class="footer night">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Lydia Hurlbut</p>
-        <p>Oracle readings, Reiki healing, and intuitive clarity.</p>
+  <!-- ================= CARD PULL ================= -->
+  <section class="section draw" id="draw">
+    <div class="container draw-grid">
+      <div class="draw-copy">
+        <p class="draw-intro reveal">
+          Set an intention, choose two cards from the fan, and read what
+          comes back for you.
+        </p>
+
+        <div class="draw-intention reveal">
+          <label class="draw-label" for="intentionInput">Your intention — a name, a question, a word</label>
+          <div class="draw-intention-row">
+            <input type="text" id="intentionInput" maxlength="200" placeholder="Set your intention…" />
+            <button type="button" class="btn draw-btn" id="drawStart">Deal my cards</button>
+          </div>
+        </div>
+
+        <p class="hand-note draw-credit reveal">
+          The Angel Guide Oracle — Kyle Gray&rsquo;s deck of guardian-angel
+          messages. Sessions are for the full picture.
+        </p>
+      </div>
+
+      <div class="draw-stage">
+        <div class="draw-fan reveal" id="drawFan" hidden aria-label="Face-down cards — choose two"></div>
+        <div class="draw-deck-stand" aria-hidden="true">
+          <img src="images/oracle-card-back.webp" alt="" width="800" height="1000" />
+        </div>
+        <div class="draw-result" id="drawResult" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">☾</span> Lydia Hurlbut
+        <p class="footer-tag"><em>Oracle readings, Reiki healing, and intuitive clarity.</em></p>
+        <p class="hand-note footer-sign">with intention, Lydia</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="about.html#decks">Decks</a>
         <a href="draw.html">Free card pull</a>
-        <a href="about.html">About</a>
-        <a href="faq.html">Questions</a>
-        <a href="about.html#decks">The decks</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
         <a href="contact.html">Book</a>
+        <a href="about.html">About</a>
       </nav>
-      <div>
+      <div class="footer-contact">
         <p><a href="mailto:lydiahurlbut@gmail.com">lydiahurlbut@gmail.com</a></p>
         <p><a href="tel:+16262524493">(626) 252-4493</a></p>
-        <p class="soft">Thousand Oaks, California, and remote worldwide. Tuesday to Saturday, 10am to 6pm.</p>
+        <p>Thousand Oaks, California, and remote worldwide</p>
+        <p>Tue–Sat, 10am–6pm</p>
       </div>
     </div>
-    <div class="wrap">
-      <p class="footer-fine">© <span id="year">2026</span> Lydia Space Hurlbut. Readings are for entertainment and guidance, and are not a substitute for professional advice.</p>
+    <div class="container">
+      <p class="footer-fine">© <span id="year"></span> Lydia Space Hurlbut. All rights reserved. Paper texture: Alien Valley via GraphicBurger. Readings are for entertainment &amp; guidance and are not a substitute for professional advice.</p>
     </div>
   </footer>
-  <script src="aura.js?v=20"></script>
-  <script src="cards.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="cards.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

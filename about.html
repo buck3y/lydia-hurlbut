@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Lydia Space Hurlbut</title>
+  <title>About — Lydia Space Hurlbut</title>
   <link rel="canonical" href="https://buck3y.github.io/lydia-hurlbut/about.html" />
-  <meta name="description" content="Reiki Master and certified reader Lydia Space Hurlbut, her approach, and the oracle decks she works with." />
+  <meta name="description" content="Meet Lydia Space Hurlbut: Reiki Master and intuitive reader walking alongside people at crossroads, in grief, and in treatment." />
   <meta property="og:title" content="About Lydia Space Hurlbut" />
-  <meta property="og:description" content="Reiki Master and certified reader Lydia Space Hurlbut, her approach, and the oracle decks she works with." />
+  <meta property="og:description" content="Clarity when you&rsquo;re too close to see it. Oracle readings and Reiki healing for body, emotions, mind, and spirit." />
   <meta property="og:site_name" content="Lydia Space Hurlbut" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buck3y.github.io/lydia-hurlbut/about.html" />
@@ -15,103 +15,136 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#e5d3ff" />
+  <meta name="theme-color" content="#f3f0e7" />
   <script>
-    // Theme before first paint. A saved choice wins, then the OS preference.
+    // Lumina Quartz theme — apply before first paint (no flash).
+    // Saved choice wins; otherwise follow the OS preference; light is the default.
     (function () {
       var t = null;
       try { t = localStorage.getItem("lydia-theme"); } catch (e) {}
       if (t !== "dark" && t !== "light") {
-        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
       }
       document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
     })();
   </script>
-  <link rel="preload" href="fonts/sorts-mill-goudy.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/polish-c.css" />
+  <link rel="stylesheet" href="css/polish-e.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
 </head>
-<body class="">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- ================= NAV ================= -->
   <header class="nav" id="top">
     <div class="nav-inner">
-      <a href="index.html" class="brand">Lydia Hurlbut</a>
-      <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">☾</span>
+        <span class="brand-name">Lydia Hurlbut</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
         <a href="draw.html">Free card pull</a>
         <a href="services.html">Services</a>
         <a href="pricing.html">Pricing</a>
-        <a href="about.html" aria-current="page">About</a>
-        <a href="contact.html" class="btn">Book a session</a>
+        <a href="about.html" class="is-active" aria-current="page">About</a>
+        <a href="contact.html" class="btn btn-small btn-primary">Book a session</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+        <span class="theme-icon icon-moon" aria-hidden="true">☾</span>
+        <span class="theme-icon icon-sun" aria-hidden="true">☀</span>
       </button>
-      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
-
   <main id="main" tabindex="-1">
-    <section class="about-top" data-aura="reiki">
-      <div class="wrap about-grid">
-        <figure class="about-portrait" data-aura-from="50 25">
-          <img src="images/lydia-smile-light.webp" alt="Lydia Space Hurlbut, smiling" width="853" height="1066" fetchpriority="high" />
-        </figure>
-        <div class="about-copy">
-          <h1>A conduit for clarity and healing</h1>
-          <p class="lead">For over fifteen years, I&rsquo;ve walked alongside people standing at crossroads: the heartbroken, the newly diagnosed, the dreamers, the ones carrying a grief or a treatment no one else can see.</p>
-          <p>My work is simple. I listen closely, I tune in, and I bring back what you need to hear. Every reading begins with stillness and ends with direction. Whether it&rsquo;s the cards, clairvoyant insight, or hands-on Reiki, the goal is the same: room to breathe, a clearer view, and a steadier connection to yourself.</p>
-          <p>And when your energy is running low, from illness, grief, or carrying it all alone, a session is a place to rest and let it return.</p>
-          <ul class="plain-list" data-hue="reiki">
-            <li>Reiki Master and certified reader</li>
-            <li>Readings grounded in intuition, not scripts</li>
-            <li>Care for serious illness, grief and crossroads seasons</li>
-            <li>A safe, judgment-free space for all questions</li>
-          </ul>
-          <a href="contact.html" class="btn">Work with me</a>
+  <!-- ================= ABOUT ================= -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="portrait-frame">
+          <img src="images/about-blacktop.webp" alt="Lydia Space Hurlbut, Reiki Master and intuitive reader" width="853" height="1066" />
+        </div>
+        <div class="about-badge">
+          <span class="badge-icon" aria-hidden="true"></span>
+          <span>Reiki Master &amp;<br />Certified Reader</span>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="decks" data-aura="still">
-      <div class="wrap">
-        <h2>The decks I work with</h2>
-        <p class="lead decks-intro">Open any card for its reading. The meanings here are my own, paraphrased in the spirit of each deck and not taken from the publishers&rsquo; guidebooks. If a deck speaks to you, get the real one from the people who made it.</p>
-        <div id="deckLibrary"></div>
+      <div class="about-copy">
+        <h1 class="reveal">A conduit for <span class="accent">clarity</span> and <span class="accent-warm">healing</span>.</h1>
+        <p class="reveal">
+          For over fifteen years, I&rsquo;ve walked alongside people standing at
+          crossroads — the heartbroken, the newly diagnosed, the dreamers, the
+          ones carrying a grief or a treatment no one else can see. My work is
+          simple: I listen closely, I tune in, and I bring back what you need
+          to hear.
+        </p>
+        <p class="reveal">
+          Every reading begins with stillness and ends with direction. Whether
+          it&rsquo;s the cards, clairvoyant insight, or hands-on Reiki, the goal is
+          the same — room to breathe, a clearer view, and a steadier connection
+          to yourself. And when your energy is running low — from illness,
+          grief, or carrying it all alone — a session is a place to rest and
+          let it return.
+        </p>
+        <ul class="about-points reveal">
+          <li><span class="spark" aria-hidden="true"></span> Readings grounded in intuition, not scripts</li>
+          <li><span class="spark" aria-hidden="true"></span> Remote sessions available worldwide</li>
+          <li><span class="spark" aria-hidden="true"></span> Care for serious illness, grief &amp; crossroads seasons</li>
+          <li><span class="spark" aria-hidden="true"></span> A safe, judgment-free space for all questions</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary reveal">Work with me</a>
       </div>
-    </section>
-    <div class="dusk" aria-hidden="true"></div>
+    </div>
+  </section>
+<section class="section decks" id="decks">
+    <div class="container">
+      <h2 class="reveal">The decks I <span class="accent">work with</span></h2>
+      <p class="decks-intro reveal">
+        Every reading Lydia gives is drawn from decks she respects and credits in
+        full. Browse a deck, tap any card for its reading, and get the real deck
+        from its publisher. Card meanings here are Lydia&rsquo;s own readings,
+        paraphrased in the spirit of each deck — not the publishers&rsquo; guidebook text.
+      </p>
+      <div id="deckLibrary"></div>
+    </div>
+  </section>
   </main>
-
-  <footer class="footer night">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Lydia Hurlbut</p>
-        <p>Oracle readings, Reiki healing, and intuitive clarity.</p>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">☾</span> Lydia Hurlbut
+        <p class="footer-tag"><em>Oracle readings, Reiki healing, and intuitive clarity.</em></p>
+        <p class="hand-note footer-sign">with intention, Lydia</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
         <a href="services.html">Services</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="about.html#decks">Decks</a>
         <a href="draw.html">Free card pull</a>
-        <a href="about.html">About</a>
-        <a href="faq.html">Questions</a>
-        <a href="about.html#decks">The decks</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
         <a href="contact.html">Book</a>
+        <a href="about.html">About</a>
       </nav>
-      <div>
+      <div class="footer-contact">
         <p><a href="mailto:lydiahurlbut@gmail.com">lydiahurlbut@gmail.com</a></p>
         <p><a href="tel:+16262524493">(626) 252-4493</a></p>
-        <p class="soft">Thousand Oaks, California, and remote worldwide. Tuesday to Saturday, 10am to 6pm.</p>
+        <p>Thousand Oaks, California, and remote worldwide</p>
+        <p>Tue–Sat, 10am–6pm</p>
       </div>
     </div>
-    <div class="wrap">
-      <p class="footer-fine">© <span id="year">2026</span> Lydia Space Hurlbut. Readings are for entertainment and guidance, and are not a substitute for professional advice.</p>
+    <div class="container">
+      <p class="footer-fine">© <span id="year"></span> Lydia Space Hurlbut. All rights reserved. Paper texture: Alien Valley via GraphicBurger. Readings are for entertainment &amp; guidance and are not a substitute for professional advice.</p>
     </div>
   </footer>
-  <script src="aura.js?v=20"></script>
-  <script src="cards.js?v=20"></script>
-  <script src="script.js?v=20"></script>
+  <script src="cards.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
