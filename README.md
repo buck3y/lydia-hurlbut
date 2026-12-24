@@ -22,6 +22,9 @@ Plain HTML / CSS / JS, no build step, served by GitHub Pages:
 Everything points one step ahead, never two:
 
 1. Free two-card pull (`draw.html`): no email, no call, theirs to keep.
+   One reading a day. The third card can be saved, face down, for the intro
+   call; Lydia gets its number (key in `BOOKING-SETUP.md`). Keep the order of
+   `LYDIA_PULL` fixed, and add new cards at the end, or the numbers change.
 2. Intro session: 20 minutes by phone, free. Offered after a reading, on
    pricing, and as the default on `contact.html`.
 3. Deep Dive: 90 minutes, $275. Cards, intuition and energy healing in

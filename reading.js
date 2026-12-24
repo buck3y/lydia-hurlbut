@@ -477,6 +477,9 @@
       };
     },
     remember,
+    // mark the third card as saved, by number only
+    seal(no) { const all = recall(); if (all[0]) { all[0].s = no; try { localStorage.setItem(STORE, JSON.stringify(all)); } catch (e) {} } },
+    latest: () => recall().find((p) => new Date(p.d).toDateString() === new Date().toDateString()),
     // cards already drawn today stay out of the deck
     today: () => recall().filter((p) => new Date(p.d).toDateString() === new Date().toDateString()).flatMap((p) => p.t),
   };

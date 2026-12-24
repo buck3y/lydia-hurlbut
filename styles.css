@@ -655,3 +655,13 @@ main > .horizon:last-child .ground { fill: #1b1534; }
 .brand strong { font-weight: 600 !important; color: var(--head); }
 .signature h2 { color: #fdf9f3; }
 .pull .intention { margin-top: 2.4rem; }
+
+/* the third card: turn it now, or keep it for the call */
+.save { margin-top: var(--s3); }
+.save p { margin: 0 auto var(--s2); max-width: 27em; }
+.save .btns { justify-content: center; }
+.nearly .saved, .saved { margin: var(--s4) auto 0; max-width: 24em; font: 600 1.7rem/1.25 var(--hand); }
+.saved:focus { outline: none; }
+.again-today .reading-cards { margin-top: var(--s5); }
+.again-today .lead { margin-inline: auto; }
+.again-today .btns { justify-content: center; margin-top: var(--s4); }

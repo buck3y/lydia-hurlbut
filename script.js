@@ -314,8 +314,9 @@ const SERVICES = {
     window.Reading.remember(titles, new Date());
     const third = nearly();
     const near = hand[third.i];
-    const cards = `${a.title} and ${b.title}`;
-    const book = "contact.html?" + new URLSearchParams({ service: "deep", cards });
+    // shared with the booking form, and added to if they save the third card
+    const pull = { cards: `${a.title} and ${b.title}`, intention };
+    const book = "contact.html?" + new URLSearchParams({ service: "deep", cards: pull.cards });
 
     result.innerHTML = `
       <div class="reading-cards">${face(a, "Where you are", told.says[0])}${face(b, "Where this could go", told.says[1])}</div>
@@ -323,21 +324,24 @@ const SERVICES = {
       <div class="nearly">
         <p>${quiet ? "There’s one more here if you’d like it." : third.why}</p>
         <button type="button" class="turn" id="turnThird" aria-label="Turn over the third card">${flip(near).replace(/<div/, "<span").replace(/<\/div>/, "</span>")}</button>
+        ${quiet ? "" : `<div class="save"><p>Turn it over now, or leave it closed and we’ll open it together on a free intro call.</p>
+        <div class="btns"><button type="button" class="btn btn-line" id="turnNow">Turn it over</button><button type="button" class="btn" id="saveThird">Save it for our call</button></div></div>`}
+        <p class="saved" id="savedNote" tabindex="-1" hidden></p>
         <div class="nearly-says" hidden><h2 tabindex="-1">${esc(near.title)}</h2><p class="life">${esc(told.about(near.title))}</p></div>
       </div>
       <div class="keep">
         <h2>This one is yours to keep</h2>
-        <p>Sit with it for a day if you like. There’s nothing you need to do next.</p>
+        <p>Sit with it for a day if you like. There’s nothing you need to do next, and the deck will be ready again tomorrow.</p>
         <div class="btns">
           <button type="button" class="btn btn-line" id="copyReading">Copy this reading</button>
-          <button type="button" class="text-btn" id="drawAgain">Shuffle again</button>
+          <button type="button" class="text-btn" id="drawAgain">Draw for someone else</button>
         </div>
         <p class="status" id="copyNote" role="status" aria-live="polite"></p>
         <details class="how"><summary>How did it know that?</summary><p>It paid attention. The cards are shuffled by the moment you let go, and what you’ve drawn today stays out of the deck until tomorrow. The reading is put together from your words, how you chose, and the time where you are. It all happens on your own device, so nothing you typed is sent or saved unless you choose to book. The page only remembers which cards you drew, in case one comes back.</p></details>
       </div>
       <div class="when-ready">
         <h2>If you’d like to talk about it</h2>
-        <p>An intro session is 20 minutes by phone, and it’s free. I’ll have your two cards in front of me.</p>
+        <p id="readyNote">An intro session is 20 minutes by phone, and it’s free. I’ll have your two cards in front of me.</p>
         <button type="button" class="btn" id="openConsult" aria-expanded="false" aria-controls="consult">Book an intro session</button>
       </div>
       <div class="letter consult" id="consult" hidden>
@@ -375,7 +379,27 @@ const SERVICES = {
     result.querySelector("h2").focus({ preventScroll: true });
 
     const turn = document.getElementById("turnThird");
+    const save = result.querySelector(".save");
+    if (save) {
+      document.getElementById("turnNow").addEventListener("click", () => turn.click());
+      document.getElementById("saveThird").addEventListener("click", () => {
+        // Lydia gets the number and looks it up. The name never appears on screen.
+        const no = window.LYDIA_PULL.indexOf(near) + 1;
+        pull.cards += `, plus card number ${no}, still face down`;
+        window.Reading.seal(no);
+        result.querySelectorAll('a[href^="contact.html"]').forEach((l) => { const u = new URL(l.href); u.searchParams.set("cards", pull.cards); l.href = u; });
+        save.hidden = true;
+        turn.disabled = true;
+        turn.setAttribute("aria-label", `Card number ${no}, saved face down`);
+        const note = document.getElementById("savedNote");
+        note.textContent = `Saved. It’s card number ${no}, so I’ll know which one it is. No peeking.`;
+        note.hidden = false;
+        document.getElementById("readyNote").textContent = "An intro session is 20 minutes by phone, and it’s free. I’ll have your cards in front of me, and we’ll open the last one together.";
+        note.focus({ preventScroll: true });
+      });
+    }
     turn.addEventListener("click", () => {
+      if (save) save.hidden = true;
       const words = result.querySelector(".nearly-says");
       turn.disabled = true;
       turn.classList.add("turned");
@@ -393,7 +417,7 @@ const SERVICES = {
     result.querySelectorAll('a[href^="contact.html"]').forEach((l) => l.addEventListener("click", () => {
       try { sessionStorage.setItem("lydia-intention", intention); } catch (e) {}
     }));
-    wireConsult({ cards, intention });
+    wireConsult(pull);
     document.getElementById("openConsult").addEventListener("click", (e) => {
       const box = document.getElementById("consult");
       box.hidden = false;
@@ -447,7 +471,34 @@ const SERVICES = {
     );
   }
 
+  // One reading a day. Coming back shows today's cards, not a fresh deck.
+  function returning(today) {
+    const [a, b] = today.t.map((t) => window.LYDIA_PULL.find((c) => c.title === t));
+    if (!a || !b) return false;
+    const cards = `${a.title} and ${b.title}` + (today.s ? `, plus card number ${today.s}, still face down` : "");
+    const card = (c) => `<article>${flip(c)}<h2>${esc(c.title)}</h2><p>${esc(c.meaning)}</p></article>`;
+    result.innerHTML = `
+      <h1>Today’s cards</h1>
+      <p class="lead">You’ve had your reading for today. The deck will be ready again tomorrow.</p>
+      <div class="reading-cards">${card(a)}${card(b)}</div>
+      ${today.s ? `<p class="saved">Card number ${today.s} is still face down. We’ll open it together on your intro call.</p>` : ""}
+      <div class="btns">
+        <a class="btn" href="contact.html?${esc(new URLSearchParams({ service: "intro", cards }))}">Book a free intro session</a>
+        <button type="button" class="text-btn" id="drawAgain">Draw for someone else</button>
+      </div>`;
+    setup.hidden = fan.hidden = says.hidden = true;
+    result.hidden = false;
+    result.classList.add("again-today");
+    if (window.Aura) window.Aura.set([dim(a.light[0], 0.52), dim(a.light[1], 0.4), dim(b.light[1], 0.6), "#1f1840"], result.querySelector(".reading-cards"));
+    document.getElementById("drawAgain").addEventListener("click", again);
+    return true;
+  }
+
   function again() {
+    input.value = "";
+    erased = asked = quiet = false;
+    longest = 0;
+    result.classList.remove("again-today");
     result.hidden = true;
     result.innerHTML = "";
     setup.hidden = fan.hidden = says.hidden = false;
@@ -458,6 +509,8 @@ const SERVICES = {
   }
 
   layOut();
+  const last = window.Reading.latest();
+  if (last) returning(last);
 })();
 
 /* ---------- Intro session ----------
@@ -466,7 +519,7 @@ const SERVICES = {
    everything the visitor typed already in it. */
 const BOOKING_URL = "";
 
-function wireConsult({ cards, intention }) {
+function wireConsult(pull) {
   const form = document.getElementById("consultForm");
   const status = form.querySelector(".status");
   const f = form.elements;
@@ -480,6 +533,7 @@ function wireConsult({ cards, intention }) {
       form.reportValidity();
       return;
     }
+    const { cards, intention } = pull;
     const name = f.name.value.trim();
     const email = f.email.value.trim();
     const local = new Date(f.when.value).toLocaleString([], { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
