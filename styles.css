@@ -2,23 +2,24 @@
    LYDIA HURLBUT
 
    Fine stationery. Smooth ivory stock, violet ink, a rose-gold
-   thread, and one ornament: the engraving from the back of her own
-   cards, pressed blind into the paper or drawn in gold at night.
+   thread, and one pen: oak leaves for Thousand Oaks, a few stars after
+   dark. Kept to the edges, never behind words.
    Texture never sits behind words.
 
    Type sizes: display, heading, quote, title, body.
    Space comes from one scale: 8 16 24 32 48 64 96 128.
    ============================================================ */
 
-/* Futura, by way of Jost: the open redrawing of the 1920s original */
-@font-face { font-family: Jost; src: url("fonts/Jost.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+/* Inter for everything, Caveat for the few things written by hand */
+@font-face { font-family: Inter; src: url("fonts/Inter.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: Caveat; src: url("fonts/Caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
   color-scheme: light;
   --paper: #f6f2ea;
   --sheet: #fffdf9;
-  --ink: #221c36;
-  --ink-2: #4f4864;
+  --ink: #332a4f; --head: #54467f;
+  --ink-2: #5a5273;
   --violet: #4c3d86;
   --violet-hover: #3b2e6e;
   --on-violet: #fdf9f3;
@@ -31,14 +32,15 @@
   --press-light: rgb(255 255 255 / 0.95);
   --press-dark: rgb(70 50 90 / 0.17);
 
-  --display: Jost, Futura, "Century Gothic", sans-serif;
-  --text: Jost, Futura, "Century Gothic", sans-serif;
+  --display: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand: Caveat, "Bradley Hand", cursive;
+  --text: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --display-size: clamp(2.6rem, 5.4vw, 4.8rem);
-  --heading: clamp(2rem, 3.3vw, 2.9rem);
-  --title: clamp(1.3rem, 1.6vw, 1.5rem);
-  --body: 1.125rem;
-  --measure: 32em;                 /* about 68 characters */
+  --display-size: clamp(2.5rem, 5.1vw, 4.5rem);
+  --heading: clamp(1.8rem, 2.9vw, 2.55rem);
+  --title: clamp(1.2rem, 1.45vw, 1.35rem);
+  --body: 1.0625rem;
+  --measure: 34em;                 /* about 68 characters */
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 3rem; --s6: 4rem; --s7: 6rem; --s8: 8rem;
   --gap: clamp(6rem, 11vw, 10rem);
   --nav-h: 80px;
@@ -50,7 +52,7 @@
   color-scheme: dark;
   --paper: #17122a;
   --sheet: #241d3d;
-  --ink: #f4eee4;
+  --ink: #f4eee4; --head: #ece2ee;
   --ink-2: #cbc3da;
   --violet: #efcfbf;          /* after dark the ink is rose gold, like the card backs */
   --violet-hover: #f8e2d7;
@@ -69,7 +71,7 @@
 .letter {
   color-scheme: light;
   --sheet: #fdfaf3;
-  --ink: #241f38;
+  --ink: #332a4f; --head: #54467f;
   --ink-2: #514a66;
   --violet: #54448c;
   --violet-hover: #43357a;
@@ -105,10 +107,10 @@ button { background: none; border: 0; cursor: pointer; }
 fieldset { border: 0; min-width: 0; }
 [hidden] { display: none !important; }
 
-h1, h2, h3 { font-synthesis: none; font-family: var(--display); font-weight: 400;  text-wrap: balance; }
-h1 { font-size: var(--display-size); line-height: 1.06; letter-spacing: -0.028em; margin-left: -0.04em; }
-h2 { font-size: var(--heading); line-height: 1.12; letter-spacing: -0.02em; }
-h3 { font-size: var(--title); line-height: 1.2; font-weight: 450;  }
+h1, h2, h3 { color: var(--head); font-family: var(--display); font-weight: 500;  text-wrap: balance; }
+h1 { font-size: var(--display-size); line-height: 1.08; letter-spacing: -0.038em; margin-left: -0.05em; }
+h2 { font-size: var(--heading); line-height: 1.12; letter-spacing: -0.03em; }
+h3 { font-size: var(--title); line-height: 1.2; font-weight: 450; font-weight: 550; letter-spacing: -0.018em; }
 p { text-wrap: pretty; max-width: var(--measure); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { color: var(--violet); }
@@ -121,15 +123,6 @@ a:hover { color: var(--violet); }
 .lead { color: var(--ink-2); }
 h1 + .lead { margin-top: var(--s3); }
 h2 + .lead, .lead + .lead { margin-top: var(--s2); }
-
-/* ---------- The engraving ----------
-   Two passes of the same plate, half a pixel apart, read as pressed paper.
-   After dark there is no shadow to press, so it is drawn in the thread. */
-.engraved { position: absolute; aspect-ratio: 1; pointer-events: none; z-index: -1; }
-.engraved::before, .engraved::after { content: ""; position: absolute; inset: 0; -webkit-mask: url("images/engraving.svg") center / contain no-repeat; mask: url("images/engraving.svg") center / contain no-repeat; }
-.engraved::before { background: var(--press-dark); }
-.engraved::after { background: var(--press-light); translate: -0.8px -1px; }
-.has-engraving { position: relative; isolation: isolate; }
 
 .sprite { position: absolute; width: 0; height: 0; }
 
@@ -223,7 +216,6 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 .close path { fill: currentColor; }
 .hero .lead { margin: var(--s5) 0 var(--s4); max-width: 30em; }
 .hero-side { position: relative; z-index: 0; justify-self: end; width: min(100%, 32rem); }
-.hero-side .engraved { width: 49rem; left: 50%; top: 47%; translate: -50% -50%; z-index: -2; }
 .hero-print > img { aspect-ratio: 4 / 4.9; object-position: 50% 0; }
 .hero-print figcaption { padding-left: 5rem; }
 .peek { position: absolute; z-index: -1; top: -1.5rem; right: -2.3rem; width: 34%; rotate: 7deg; border-radius: 8px; box-shadow: var(--lift-low); }
@@ -241,7 +233,6 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
   .hero-grid { grid-template-columns: 1fr; gap: var(--s6); }
   .hero h1 { font-size: clamp(2.2rem, 10.7vw, 4.4rem); }
   .hero-side { justify-self: center; width: min(90%, 27rem); }
-  .hero-side .engraved { width: 40rem; }
   .peek { right: -1.3rem; top: -1.2rem; }
   .seal { left: -0.8rem; bottom: -1.5rem; }
   .hero-print figcaption { padding-left: 4.6rem; }
@@ -304,7 +295,6 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
   box-shadow: var(--lift);
   --ink-2: #ddd5ec; --violet: #efcfbf; --violet-hover: #f8e2d7; --on-violet: #2a1d4a; --press-light: rgb(239 207 191 / 0.42); --press-dark: transparent;
 }
-.signature .engraved { width: 44rem; right: -13rem; top: 0; translate: 0 -58%; -webkit-mask: linear-gradient(#000 60%, transparent 77%); mask: linear-gradient(#000 60%, transparent 77%); }
 .signature p { color: var(--ink-2); }
 .signature h2 + p { margin-top: var(--s2); }
 .signature .dashes { margin-top: var(--s3); }
@@ -316,7 +306,7 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 .intro-card + .signature .btn:not(:hover) { background: transparent; color: var(--violet); }
 .signature + .prices { margin-top: var(--s3); }
 .also { margin-top: var(--s7); }
-@media (max-width: 760px) { .signature { grid-template-columns: 1fr; } .signature .engraved { display: none; } }
+@media (max-width: 760px) { .signature { grid-template-columns: 1fr; } }
 
 /* ---------- Ways to work: a menu with its photographs ---------- */
 .ways { margin-top: var(--s5); border-top: 1px solid var(--line); }
@@ -369,8 +359,6 @@ main > .horizon:last-child .ground { fill: #1b1534; }
 .horizon .thread { fill: none; stroke: var(--thread); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
 .felt-bg { background: radial-gradient(56rem 20rem at 50% 20rem, rgb(104 82 170 / 0.4), transparent), linear-gradient(#2b2350, #1b1534); }
 .table { overflow: hidden; padding: var(--s6) 0 var(--s7); text-align: center; }
-/* the plate shows around the cards and is gone before the words start */
-.table .engraved { width: 60rem; left: 50%; top: 9rem; translate: -50% -50%; z-index: 0; -webkit-mask: linear-gradient(transparent 36%, #000 52%, #000 62%, transparent 78%); mask: linear-gradient(transparent 36%, #000 52%, #000 62%, transparent 78%); }
 .table .wrap { position: relative; }
 .table h2 { max-width: 15em; margin: var(--s4) auto 0; }
 .table .lead { margin-inline: auto; }
@@ -537,8 +525,6 @@ main > .horizon:last-child .ground { fill: #1b1534; }
 
 /* ---------- The free pull ---------- */
 .pull { min-height: calc(100svh - 4rem); padding: calc(var(--nav-h) + clamp(1.4rem, 4.5vh, 3rem)) 0 4rem; text-align: center; position: relative; overflow: hidden; background: linear-gradient(transparent calc(100% - 15rem), #1b1534 99.5%); }
-.pull .engraved { width: 60rem; left: 50%; top: 36rem; translate: -50% -50%; -webkit-mask: linear-gradient(transparent 34%, #000 46%, #000 56%, transparent 68%); mask: linear-gradient(transparent 34%, #000 46%, #000 56%, transparent 68%); }
-.pull:has(.reading:not([hidden])) .engraved { display: none; }
 .pull .lead { margin-inline: auto; }
 .intention { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 1rem 1.4rem; max-width: 44rem; margin: 1.8rem auto 0; }
 .intention .field { flex: 1 1 18rem; text-align: left; }
@@ -635,5 +621,37 @@ main > .horizon:last-child .ground { fill: #1b1534; }
   @view-transition { navigation: none; }
 }
 
-/* on a phone there is no margin for the engraving to live in, so it steps out */
-@media (max-width: 700px) { .pull .engraved, .table .engraved { display: none; } }
+/* on a phone there is no margin for the sprig to live in, so it steps out */
+
+/* ---------- Oak, for Thousand Oaks ----------
+   One sprig tucked behind the photograph, one in the corner of the Deep Dive. */
+.sprig { position: absolute; aspect-ratio: 290 / 280; pointer-events: none; background: currentColor; -webkit-mask: url("images/ink/branch.svg") center / contain no-repeat; mask: url("images/ink/branch.svg") center / contain no-repeat; }
+.hero-side .sprig { z-index: -2; width: 12rem; right: -5.9rem; bottom: 7rem; rotate: 8deg; color: var(--violet); opacity: 0.62; }
+.signature .sprig { z-index: -1; width: 15rem; right: -1.6rem; top: -3.6rem; rotate: 118deg; color: var(--thread); opacity: 0.6; }
+@media (max-width: 1400px) { .hero-side .sprig { display: none; } }
+@media (max-width: 760px) { .signature .sprig { display: none; } }
+/* stars keep to the sides, so nothing twinkles behind a sentence */
+.stars { --m: url("images/ink/stars.svg") 50% 0 / 1200px 600px repeat-x, linear-gradient(90deg, #000 8%, transparent 24%, transparent 76%, #000 92%); position: absolute; inset: 0 0 auto; height: 37rem; z-index: 0; pointer-events: none; background: #f6dccd; opacity: 0.6; -webkit-mask: var(--m); -webkit-mask-composite: source-in; mask: var(--m); mask-composite: intersect; }
+.pull .stars { z-index: -1; }
+@media (max-width: 1000px) { .stars { display: none; } }
+
+/* ---------- The cards themselves ---------- */
+.pull .flip { aspect-ratio: 16 / 25; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; padding: 9% 8% 7%; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #2a1b55; background: radial-gradient(75% 48% at 50% 42%, color-mix(in srgb, var(--wash) 72%, #fbf5ec), transparent), #fbf5ec; box-shadow: inset 0 0 0 5px #fbf5ec, inset 0 0 0 6.5px color-mix(in srgb, var(--ink-c) 65%, #fbf5ec), 0 22px 44px -18px rgb(0 0 0 / 0.75); }
+.face .sym { width: 82%; aspect-ratio: 1; background: var(--ink-c); -webkit-mask: var(--sym) center / contain no-repeat; mask: var(--sym) center / contain no-repeat; }
+.face .name { min-height: 2.3em; display: grid; place-items: center; font: 700 clamp(1.25rem, 1.9vw, 1.6rem)/1.05 var(--hand); text-align: center; text-wrap: balance; }
+.turn .face .name { font-size: 1.15rem; }
+@media (min-width: 701px) { .pull .fan { height: calc(var(--w) * 2.62); transition: height 0.7s var(--settle); } .pull .fan.closed { height: calc(var(--w) * 2); } }
+
+/* by hand */
+.print figcaption { font: 600 1.75rem/1.1 var(--hand); }
+.says { font: 600 1.8rem/1.2 var(--hand); }
+
+/* one weight for everything that should land */
+.amount, .signature .amount, .told .asks, .brand strong { font-weight: 500 !important; letter-spacing: -0.035em; }
+.brand strong { font-size: 1.2rem; letter-spacing: -0.02em; }
+.cost strong { font-weight: 500; }
+.statement p, .quotes p { font-weight: 400; letter-spacing: -0.02em; color: var(--head); }
+.brand strong { font-weight: 600 !important; color: var(--head); }
+.signature h2 { color: #fdf9f3; }
+.pull .intention { margin-top: 2.4rem; }

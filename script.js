@@ -142,19 +142,17 @@ const SERVICES = {
 /* ---------- The free pull ----------
    Hold the deck, let go when it feels right: the instant of letting go (and how
    you moved while you held it) sets the order of the cards. Then choose two.
-   reading.js does the noticing. Card data is in cards.js. */
+   reading.js does the noticing. The cards are LYDIA_PULL in cards.js. */
 (function cardPull() {
   const fan = document.getElementById("drawFan");
-  if (!fan || !window.LYDIA_CARDS || !window.Reading) return;
-  const deck = window.LYDIA_CARDS.find((d) => d.id === "angels");
+  if (!fan || !window.LYDIA_PULL || !window.Reading) return;
   const result = document.getElementById("drawResult");
   const says = document.getElementById("drawSays");
   const setup = document.getElementById("pullSetup");
   const care = document.getElementById("drawCare");
   const holdBtn = document.getElementById("drawStart");
   const input = document.getElementById("intentionInput");
-  const N = deck.cards.length;
-  let hand, picks, stage, seed, looks, t0, t1, first, second, longest = 0, erased = false, quiet = false;
+  let N, pool, hand, picks, stage, seed, looks, t0, t1, first, second, longest = 0, erased = false, quiet = false;
 
   // Did they write something and take it back?
   input.addEventListener("input", () => {
@@ -171,7 +169,17 @@ const SERVICES = {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
+  // Someone who has just been shown a helpline gets the gentlest cards only
+  const GENTLE = ["Angelic Protection", "Compassion", "Holy Love", "Earth and Ground", "Self-Acceptance", "Strength and Guidance"];
   function layOut() {
+    // what you've already drawn today is out of the deck, as it would be on a table
+    const drawn = window.Reading.today();
+    pool = window.LYDIA_PULL.filter((c) => (quiet ? GENTLE.includes(c.title) : !drawn.includes(c.title)));
+    if (!quiet && pool.length < 9) pool = window.LYDIA_PULL;
+    const small = matchMedia("(max-width: 700px)").matches;
+    N = small ? Math.min(9, pool.length) : pool.length;
+    fan.style.setProperty("--n", N);
+    fan.style.setProperty("--step", (small ? 4 : Math.min(8.4, 66 / (N - 1))) + "deg");
     hand = null; picks = []; stage = "deck"; seed = 1; looks = {};
     fan.className = "fan closed";
     fan.innerHTML = Array.from({ length: N }, (_, i) =>
@@ -211,8 +219,8 @@ const SERVICES = {
       clearInterval(riffle);
       holdBtn.classList.remove("held");
       holdBtn.disabled = true;
-      hand = deck.cards.slice();
-      for (let i = N - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [hand[i], hand[j]] = [hand[j], hand[i]]; }
+      hand = pool.slice(); // the whole deck is shuffled, then spread
+      for (let i = hand.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [hand[i], hand[j]] = [hand[j], hand[i]]; }
       deal();
     }, Math.max(0, (calm() ? 0 : 750) - (now - heldAt)));
   }
@@ -244,7 +252,7 @@ const SERVICES = {
       `<button type="button" class="text-btn">Carry on with the cards</button>`;
     care.hidden = false;
     care.querySelector("h2").focus();
-    care.querySelector("button").addEventListener("click", () => { quiet = true; care.hidden = true; holdBtn.focus(); });
+    care.querySelector("button").addEventListener("click", () => { quiet = true; care.hidden = true; layOut(); holdBtn.focus(); });
   }
 
   /* -- choosing: notice which cards they linger on -- */
@@ -287,7 +295,7 @@ const SERVICES = {
     return { i: side, why: "This was lying next to the first card you took." };
   }
 
-  const flip = (card) => `<div class="flip"><span class="flip-in"><img class="front" src="${card.art}" alt="${esc(card.title)}" /><img class="back" src="images/card-back.webp" alt="" /></span></div>`;
+  const flip = (card) => `<div class="flip"><span class="flip-in"><span class="front face" style="--sym: url(images/cards/${card.sym}.svg); --wash: ${card.light[0]}; --ink-c: ${card.light[2]}"><span class="sym"></span><span class="name">${esc(card.title)}</span></span><img class="back" src="images/card-back.webp" alt="" /></span></div>`;
   const face = (card, place, line) => `
     <article>
       ${flip(card)}
@@ -325,7 +333,7 @@ const SERVICES = {
           <button type="button" class="text-btn" id="drawAgain">Shuffle again</button>
         </div>
         <p class="status" id="copyNote" role="status" aria-live="polite"></p>
-        <details class="how"><summary>How did it know that?</summary><p>It paid attention. The cards are shuffled by the moment you let go. The reading is put together from your words, how you chose, and the time where you are. It all happens on your own device, so nothing you typed is sent or saved unless you choose to book. The page only remembers which cards you drew, in case one comes back.</p></details>
+        <details class="how"><summary>How did it know that?</summary><p>It paid attention. The cards are shuffled by the moment you let go, and what you’ve drawn today stays out of the deck until tomorrow. The reading is put together from your words, how you chose, and the time where you are. It all happens on your own device, so nothing you typed is sent or saved unless you choose to book. The page only remembers which cards you drew, in case one comes back.</p></details>
       </div>
       <div class="when-ready">
         <h2>If you’d like to talk about it</h2>
@@ -495,7 +503,7 @@ function wireConsult({ cards, intention }) {
       });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "failed");
-      status.textContent = `You’re pencilled in for ${local}. I’ll confirm by email.`;
+      status.textContent = `You’re penciled in for ${local}. I’ll confirm by email.`;
       [...f].forEach((el) => (el.disabled = true));
     } catch (err) {
       status.innerHTML = `That didn’t send. <a href="${esc(letter)}">Email it to me instead</a> and I’ll hold the time.`;

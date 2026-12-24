@@ -45,14 +45,15 @@ The free pull is the solid button. Links can preselect a session with
   in crisis is shown 988 or the DV hotline before any cards.
 - `cards.js` — deck and card data. Card meanings are Lydia's own; keep the
   credits.
-- `fonts/` — Jost, the open redrawing of Futura (SIL OFL, self-hosted). One
-  family for everything. To use Futura itself, buy a web licence and swap the file.
+- `fonts/` — Inter for everything, Caveat for the few handwritten bits. Both
+  SIL OFL, self-hosted.
 - `images/logo.svg`, `favicon.svg` — the LH mark: shared stem, wave crossbar.
 - `images/ink/` — everything drawn by the pen: the three sketches (cards, eye,
   hands), ruled lines, rings, ticks. Used as CSS masks so the ink follows the
   theme. One pen, one hand: add to this set, don't mix in icon packs.
-- `images/engraving.svg` — the ornament from the card back, pressed into the
-  paper by day and drawn in rose gold at night.
+- `images/cards/` — our own drawings for the pull's 25 cards (`LYDIA_PULL` in
+  `cards.js`). Names follow The Angel Guide Oracle; its artwork is not ours to
+  copy. To complete the 44, add the missing names, a drawing, and lines.
 - `apps-script/Code.gs` + `BOOKING-SETUP.md` — the optional Google
   Calendar booking backend. Until `BOOKING_URL` in `script.js` is set, the
   consult form writes a filled-in email instead.
