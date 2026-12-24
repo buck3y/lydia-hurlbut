@@ -80,7 +80,7 @@ document.querySelectorAll("[data-fan]").forEach((fan) => {
    Links can choose the session: contact.html?service=reiki */
 const SERVICES = {
   intro: "Intro session (free, 20 minutes)",
-  deep: "Deep Dive (cards, psychic insight and energy)",
+  deep: "Deep Dive (cards, intuition and energy healing)",
   oracle: "Single Question",
   reiki: "Reiki Healing",
   "read-restore": "Read & Restore bundle",
@@ -106,7 +106,8 @@ const SERVICES = {
   syncWhere();
 
   const cards = params.get("cards");
-  const intention = params.get("intention");
+  let intention = "";
+  try { intention = (cards && sessionStorage.getItem("lydia-intention")) || ""; sessionStorage.removeItem("lydia-intention"); } catch (e) {}
   if (cards) {
     form.elements.message.value =
       `From the free card pull I drew ${cards}` +
@@ -139,101 +140,192 @@ const SERVICES = {
 })();
 
 /* ---------- The free pull ----------
-   Card data lives in cards.js. The pull deals The Angel Guide Oracle. Each
-   card carries its own light, and the room takes on the colours of the two
-   you choose. */
+   Hold the deck, let go when it feels right: the instant of letting go (and how
+   you moved while you held it) sets the order of the cards. Then choose two.
+   reading.js does the noticing. Card data is in cards.js. */
 (function cardPull() {
   const fan = document.getElementById("drawFan");
-  if (!fan || !window.LYDIA_CARDS) return;
+  if (!fan || !window.LYDIA_CARDS || !window.Reading) return;
   const deck = window.LYDIA_CARDS.find((d) => d.id === "angels");
   const result = document.getElementById("drawResult");
   const says = document.getElementById("drawSays");
   const setup = document.getElementById("pullSetup");
-  const form = document.getElementById("drawForm");
+  const care = document.getElementById("drawCare");
+  const holdBtn = document.getElementById("drawStart");
   const input = document.getElementById("intentionInput");
-  let hand = [];
-  let picks = [];
-  let dealt = false;
+  const N = deck.cards.length;
+  let hand, picks, stage, seed, looks, t0, t1, first, second, longest = 0, erased = false, quiet = false;
 
-  const shuffle = (a) => {
-    a = a.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
+  // Did they write something and take it back?
+  input.addEventListener("input", () => {
+    longest = Math.max(longest, input.value.length);
+    if (longest >= 4 && input.value.length <= longest * 0.45) { erased = true; longest = input.value.length; }
+  });
+
+  const stir = (n) => { seed = Math.imul(seed ^ Math.round(n * 1000), 2654435761) >>> 0; };
+  function random() { // mulberry32
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
 
   function layOut() {
-    hand = shuffle(deck.cards);
-    picks = [];
-    dealt = false;
+    hand = null; picks = []; stage = "deck"; seed = 1; looks = {};
     fan.className = "fan closed";
-    fan.innerHTML = hand
-      .map((_, i) => `<button type="button" style="--i:${i}" aria-label="Card ${i + 1} of ${hand.length}, face down" disabled><img src="images/card-back.webp" alt="" width="480" height="750" /></button>`)
-      .join("");
-    says.textContent = "";
+    fan.innerHTML = Array.from({ length: N }, (_, i) =>
+      `<button type="button" style="--i:${i}" aria-label="Card ${i + 1} of ${N}, face down" disabled><img src="images/card-back.webp" alt="" width="480" height="750" draggable="false" /></button>`).join("");
+    says.textContent = "Hold the deck. Let go when it feels right.";
+    holdBtn.disabled = false;
   }
 
+  /* -- shuffling -- */
+  let heldAt = 0, riffle = 0, asked = false;
+  function hold() {
+    if (stage !== "deck") return;
+    const need = !asked && window.Reading.careFor(input.value);
+    if (need) return showCare(need);
+    stage = "shuffling";
+    heldAt = performance.now();
+    stir(Date.now() % 1e7);
+    says.textContent = "Keep holding…";
+    holdBtn.classList.add("held");
+    if (calm()) return;
+    const cards = [...fan.children];
+    let n = 0;
+    const cut = () => {
+      const c = cards[n++ % cards.length], side = n % 2 ? 1 : -1;
+      c.animate([{ translate: "0 0" }, { translate: `${side * 46}% ${-6 + (n % 3) * 5}%`, rotate: `${side * 7}deg`, offset: 0.45 }, { translate: "0 0" }], { duration: 330, easing: "ease-in-out" });
+    };
+    cut();
+    riffle = setInterval(cut, 95);
+  }
+  function letGo() {
+    if (stage !== "shuffling") return;
+    stage = "settling";
+    const now = performance.now();
+    stir(now); // this is the moment that decides it
+    for (const ch of input.value) stir(ch.codePointAt(0));
+    setTimeout(() => {
+      clearInterval(riffle);
+      holdBtn.classList.remove("held");
+      holdBtn.disabled = true;
+      hand = deck.cards.slice();
+      for (let i = N - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [hand[i], hand[j]] = [hand[j], hand[i]]; }
+      deal();
+    }, Math.max(0, (calm() ? 0 : 750) - (now - heldAt)));
+  }
   function deal() {
-    if (dealt) return;
-    dealt = true;
+    stage = "choosing";
     fan.classList.remove("closed");
     fan.querySelectorAll("button").forEach((b) => (b.disabled = false));
-    says.textContent = "Choose two.";
+    says.textContent = "Take two.";
     fan.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+    t0 = performance.now() + (calm() ? 0 : 700);
   }
+
+  holdBtn.addEventListener("pointerdown", (e) => { if (e.button === 0) { try { holdBtn.setPointerCapture(e.pointerId); } catch (err) {} hold(); } });
+  holdBtn.addEventListener("pointermove", (e) => { if (stage === "shuffling") stir(e.clientX * 31 + e.clientY + performance.now()); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => holdBtn.addEventListener(t, letGo));
+  holdBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+  holdBtn.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); hold(); } });
+  holdBtn.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); letGo(); } });
+  holdBtn.addEventListener("blur", letGo);
+  // switch and voice control send a bare click; Enter in the field submits
+  holdBtn.addEventListener("click", (e) => { if (e.detail === 0 && stage === "deck") { hold(); setTimeout(letGo, 900); } });
+  document.getElementById("drawForm").addEventListener("submit", (e) => { e.preventDefault(); if (stage === "deck") { hold(); setTimeout(letGo, 900); } });
+
+  function showCare(kind) {
+    asked = true;
+    care.innerHTML = (kind === "crisis"
+      ? `<h2 tabindex="-1">That’s a lot to be holding</h2><p>A card isn’t enough for this. If you’re in the US you can call or text 988 at any hour, for free, and talk to a real person. Anywhere else, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> will show you who to call.</p><div class="btns"><a class="btn" href="tel:988">Call 988</a><a class="btn btn-line" href="sms:988">Text 988</a></div>`
+      : `<h2 tabindex="-1">You deserve to be safe</h2><p>In the US, the National Domestic Violence Hotline is free and open at any hour, and they can help you think it through quietly. If you’re in danger right now, call 911.</p><div class="btns"><a class="btn" href="tel:18007997233">Call 1-800-799-7233</a></div>`) +
+      `<button type="button" class="text-btn">Carry on with the cards</button>`;
+    care.hidden = false;
+    care.querySelector("h2").focus();
+    care.querySelector("button").addEventListener("click", () => { quiet = true; care.hidden = true; holdBtn.focus(); });
+  }
+
+  /* -- choosing: notice which cards they linger on -- */
+  let over = null;
+  const leave = () => { if (over) { const l = (looks[over.i] ||= { ms: 0, n: 0 }), ms = performance.now() - over.t; l.ms += ms; if (ms > 140) l.n++; over = null; } };
+  fan.addEventListener("pointerover", (e) => {
+    const b = e.target.closest("button");
+    const i = b ? [...fan.children].indexOf(b) : -1;
+    if (over && over.i === i) return;
+    leave();
+    if (b && e.pointerType === "mouse" && stage === "choosing") over = { i, t: performance.now() };
+  });
+  fan.addEventListener("pointerleave", leave);
 
   fan.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
-    if (!btn || btn.disabled || picks.length === 2) return;
-    const i = [...fan.children].indexOf(btn);
+    if (!btn || btn.disabled || stage !== "choosing") return;
+    leave();
+    const i = [...fan.children].indexOf(btn), now = performance.now();
     picks.push(i);
     btn.disabled = true;
     btn.classList.add("chosen");
     btn.setAttribute("aria-label", `Card ${i + 1}, chosen`);
-    if (picks.length === 1) {
-      says.textContent = "And one more.";
-      return;
-    }
+    if (picks.length === 1) { t1 = now; first = Math.max(0, now - t0); says.textContent = "And one more."; return; }
+    second = now - t1;
+    stage = "reading";
     says.textContent = "";
     fan.querySelectorAll("button").forEach((b) => (b.disabled = true));
-    const wait = calm() ? 0 : 650;
-    setTimeout(() => fan.classList.add("leaving"), wait * 0.4);
-    setTimeout(read, wait + 250);
+    const wait = calm() ? 0 : 1;
+    setTimeout(() => fan.classList.add("leaving"), wait * 450);
+    setTimeout(read, wait * 1000);
   });
 
-  const cardHtml = (card, n) => `
+  // The third card: the one they nearly took
+  function nearly() {
+    const rest = Object.entries(looks).map(([i, l]) => ({ i: +i, ...l })).filter((l) => !picks.includes(l.i) && l.ms > 350).sort((x, y) => y.n - x.n || y.ms - x.ms);
+    if (rest[0] && rest[0].n >= 2) return { i: rest[0].i, why: "You kept going back to this one." };
+    if (rest[0]) return { i: rest[0].i, why: "You stopped on this one, then moved on." };
+    const side = [picks[0] + 1, picks[0] - 1].find((i) => i >= 0 && i < N && !picks.includes(i)) ?? [...Array(N).keys()].find((i) => !picks.includes(i));
+    return { i: side, why: "This was lying next to the first card you took." };
+  }
+
+  const flip = (card) => `<div class="flip"><span class="flip-in"><img class="front" src="${card.art}" alt="${esc(card.title)}" /><img class="back" src="images/card-back.webp" alt="" /></span></div>`;
+  const face = (card, place, line) => `
     <article>
-      <div class="flip"><span class="flip-in" data-n="${n}">
-        <img class="front" src="${card.art}" alt="${esc(card.title)}" />
-        <img class="back" src="images/card-back.webp" alt="" />
-      </span></div>
+      ${flip(card)}
+      <p class="place">${place}</p>
       <h2 tabindex="-1">${esc(card.title)}</h2>
       <p>${esc(card.meaning)}</p>
-      <p class="life">${esc(card.life)}</p>
+      <p class="life">${esc(line)}</p>
     </article>`;
 
   function read() {
-    const from = [...fan.querySelectorAll(".chosen")]
-      .sort((a, b) => picks.indexOf([...fan.children].indexOf(a)) - picks.indexOf([...fan.children].indexOf(b)))
-      .map((b) => b.getBoundingClientRect());
+    const from = picks.map((i) => fan.children[i].getBoundingClientRect());
     const [a, b] = picks.map((i) => hand[i]);
-    const intention = input.value.trim();
+    const titles = [a.title, b.title];
+    const intention = quiet ? "" : input.value.trim();
+    const told = window.Reading.compose({ text: input.value, erased, titles, quiet, hands: { first, second, picks, total: N } });
+    window.Reading.remember(titles, new Date());
+    const third = nearly();
+    const near = hand[third.i];
     const cards = `${a.title} and ${b.title}`;
-    const book = "contact.html?" + new URLSearchParams({ service: "deep", cards, intention });
+    const book = "contact.html?" + new URLSearchParams({ service: "deep", cards });
 
     result.innerHTML = `
-      <div class="reading-cards">${cardHtml(a, 0)}${cardHtml(b, 1)}</div>
-      <p class="tie">${intention ? `You came in carrying “${esc(intention)}”, and the cards came up` : "The cards came up"} ${esc(a.title)} and ${esc(b.title)}. Read the first as what you’re carrying, and the second as what’s on the other side of it. It’s a mirror, not a verdict. Keep what rings true and leave the rest.</p>
+      <div class="reading-cards">${face(a, "Where you are", told.says[0])}${face(b, "Where this could go", told.says[1])}</div>
+      <div class="told">${told.lines.map((l) => `<p>${esc(l)}</p>`).join("")}<p class="asks">${esc(told.ask)}</p></div>
+      <div class="nearly">
+        <p>${quiet ? "There’s one more here if you’d like it." : third.why}</p>
+        <button type="button" class="turn" id="turnThird" aria-label="Turn over the third card">${flip(near).replace(/<div/, "<span").replace(/<\/div>/, "</span>")}</button>
+        <div class="nearly-says" hidden><h2 tabindex="-1">${esc(near.title)}</h2><p class="life">${esc(told.about(near.title))}</p></div>
+      </div>
       <div class="keep">
         <h2>This one is yours to keep</h2>
         <p>Sit with it for a day if you like. There’s nothing you need to do next.</p>
         <div class="btns">
           <button type="button" class="btn btn-line" id="copyReading">Copy this reading</button>
-          <button type="button" class="text-btn" id="drawAgain">Shuffle and draw again</button>
+          <button type="button" class="text-btn" id="drawAgain">Shuffle again</button>
         </div>
         <p class="status" id="copyNote" role="status" aria-live="polite"></p>
+        <details class="how"><summary>How did it know that?</summary><p>It paid attention. The cards are shuffled by the moment you let go. The reading is put together from your words, how you chose, and the time where you are. It all happens on your own device, so nothing you typed is sent or saved unless you choose to book. The page only remembers which cards you drew, in case one comes back.</p></details>
       </div>
       <div class="when-ready">
         <h2>If you’d like to talk about it</h2>
@@ -254,21 +346,46 @@ const SERVICES = {
           <p class="hint">I’ll reply with two or three times. Nothing is booked until you confirm.</p>
           <p class="status" role="status" aria-live="polite"></p>
         </form>
-      </div>`;
-    setup.hidden = true;
-    fan.hidden = true;
-    says.hidden = true;
+      </div>
+`;
+    setup.hidden = fan.hidden = says.hidden = true;
     result.hidden = false;
     scrollTo({ top: 0, behavior: "instant" });
 
-    const flips = [...result.querySelectorAll(".flip")];
-    if (window.Aura) window.Aura.set([dim(a.light[0], 0.52), dim(a.light[1], 0.4), dim(b.light[1], 0.6), "#1f1840"], result.querySelector(".reading-cards"));
-    if (!calm()) flips.forEach((el, n) => turnOver(el, from[n], n));
+    const flips = [...result.querySelectorAll(".reading-cards .flip")];
+    const lit = result.querySelector(".reading-cards");
+    const room = (...c) => window.Aura && window.Aura.set(c, lit);
+    const [la, lb] = [a.light, b.light];
+    const both = [dim(la[0], 0.52), dim(la[1], 0.4), dim(lb[1], 0.6), "#1f1840"];
+    if (calm()) room(...both);
+    else {
+      flips.forEach((el, n) => turnOver(el, from[n], n));
+      setTimeout(() => room(dim(la[0], 0.45), dim(la[1], 0.35), dim(la[2], 0.4), "#1f1840"), 900);
+      setTimeout(() => room(...both), 2400);
+      unfold(result.querySelector(".told"));
+    }
     result.querySelector("h2").focus({ preventScroll: true });
 
-    document.getElementById("drawAgain").addEventListener("click", again);
-    wireConsult({ cards, intention });
+    const turn = document.getElementById("turnThird");
+    turn.addEventListener("click", () => {
+      const words = result.querySelector(".nearly-says");
+      turn.disabled = true;
+      turn.classList.add("turned");
+      setTimeout(() => {
+        words.hidden = false;
+        if (!calm()) words.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
+        words.querySelector("h2").focus({ preventScroll: true });
+        room(dim(near.light[0], 0.5), dim(near.light[1], 0.4), dim(lb[1], 0.6), "#1f1840");
+      }, calm() ? 0 : 900);
+    });
 
+    document.getElementById("drawAgain").addEventListener("click", again);
+    // What they wrote travels in this tab only, never in a web address, and only
+    // if they choose to go and book.
+    result.querySelectorAll('a[href^="contact.html"]').forEach((l) => l.addEventListener("click", () => {
+      try { sessionStorage.setItem("lydia-intention", intention); } catch (e) {}
+    }));
+    wireConsult({ cards, intention });
     document.getElementById("openConsult").addEventListener("click", (e) => {
       const box = document.getElementById("consult");
       box.hidden = false;
@@ -279,10 +396,21 @@ const SERVICES = {
     });
     document.getElementById("copyReading").addEventListener("click", async () => {
       const note = document.getElementById("copyNote");
-      const text = [intention && `I asked about: ${intention}`, ...[a, b].map((c) => `${c.title}\n${c.meaning}\n${c.life}`), "From Lydia Hurlbut’s free card pull"].filter(Boolean).join("\n\n");
+      const text = [intention && `I asked about: ${intention}`, ...[a, b].map((c, n) => `${c.title}\n${c.meaning}\n${told.says[n]}`), told.lines.join("\n"), told.ask, "From Lydia Hurlbut’s free card pull"].filter(Boolean).join("\n\n");
       try { await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste it anywhere you keep notes."; }
       catch (err) { note.textContent = "Your browser wouldn’t let me copy that. You can select the text and copy it instead."; }
     });
+  }
+
+  // What it noticed arrives a line at a time, once you've scrolled to it
+  function unfold(box) {
+    const lines = [...box.children];
+    lines.forEach((p) => p.classList.add("waiting"));
+    new IntersectionObserver((seen, io) => {
+      if (!seen.some((s) => s.isIntersecting)) return;
+      io.disconnect();
+      lines.forEach((p, i) => setTimeout(() => p.classList.remove("waiting"), 350 + i * 1300));
+    }, { threshold: 0, rootMargin: "0px 0px -18% 0px" }).observe(box);
   }
 
   // hold a card's colour back toward the felt, so the words stay easy to read
@@ -318,11 +446,9 @@ const SERVICES = {
     if (window.Aura) window.Aura.clear();
     layOut();
     scrollTo({ top: 0, behavior: "instant" });
-    setTimeout(deal, calm() ? 0 : 350);
-    fan.querySelector("button").focus({ preventScroll: true });
+    holdBtn.focus({ preventScroll: true });
   }
 
-  form.addEventListener("submit", (e) => { e.preventDefault(); deal(); });
   layOut();
 })();
 
@@ -382,10 +508,10 @@ function wireConsult({ cards, intention }) {
   const lib = document.getElementById("deckLibrary");
   if (!lib || !window.LYDIA_CARDS) return;
   // the deck whose faces we can show goes first
-  const decks = window.LYDIA_CARDS.slice().sort((a, b) => Number(!!b.cards[0].art) - Number(!!a.cards[0].art));
+  const decks = window.LYDIA_CARDS.slice().sort((a, b) => b.cards.length - a.cards.length);
 
   lib.innerHTML = decks.map((deck) => {
-    const faces = !!deck.cards[0].art;
+    const faces = deck.cards.some((c) => c.art);
     const by = [deck.author, deck.artist && `artwork by ${deck.artist}`, `${deck.count} cards`].filter(Boolean).join(", ");
     return `
     <article class="deck" data-deck="${deck.id}">
@@ -398,17 +524,20 @@ function wireConsult({ cards, intention }) {
         </div>
         <a class="btn btn-line" href="${esc(deck.buy)}" target="_blank" rel="noopener">Get the deck</a>
       </div>
-      <div class="${faces ? "faces" : "titles"}">
+      ${!deck.cards.length ? "" : `<div class="${faces ? "faces" : "titles"}">
         ${deck.cards.map((c, i) => `<button type="button" data-card="${i}" aria-expanded="false"${faces ? ` aria-label="${esc(c.title)}"` : ""}>${faces ? `<img src="${c.art}" alt="" width="350" height="500" loading="lazy" />` : esc(c.title)}</button>`).join("")}
       </div>
-      <div class="opened" hidden></div>
+      
+      <div class="opened" hidden></div>`}
       <p class="deck-credit">${esc(deck.credit)}</p>
     </article>`;
   }).join("");
 
   const close = (article, refocus) => {
+    const box = article.querySelector(".opened");
+    if (!box) return; // a deck with no cards listed
     const open = article.querySelector('[aria-expanded="true"]');
-    article.querySelector(".opened").hidden = true;
+    box.hidden = true;
     if (!open) return;
     open.setAttribute("aria-expanded", "false");
     if (refocus) open.focus();

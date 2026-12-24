@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Lydia Space Hurlbut" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buck3y.github.io/lydia-hurlbut/draw.html" />
-  <meta property="og:image" content="https://buck3y.github.io/lydia-hurlbut/images/og-image.png" />
+  <meta property="og:image" content="https://buck3y.github.io/lydia-hurlbut/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -28,10 +28,9 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=60" />
+  <link rel="preload" href="fonts/Basteleur-Moonlight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/alegreya-sans-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=80" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 </head>
 <body class="felt">
@@ -60,14 +59,15 @@
       <span class="engraved" aria-hidden="true"></span>
       <div class="wrap" id="pullSetup">
         <h1>Two cards for where you&nbsp;are</h1>
-        <p class="lead">Think of a question, a person, or just the day you&rsquo;re having.</p>
         <form class="intention" id="drawForm">
           <div class="field">
-            <label for="intentionInput">Write it down if it helps</label>
-            <input type="text" id="intentionInput" maxlength="200" autocomplete="off" />
+            <label for="intentionInput">What&rsquo;s on your mind?</label>
+            <input type="text" id="intentionInput" maxlength="200" autocomplete="off" aria-describedby="private" />
           </div>
-          <button type="submit" class="btn" id="drawStart">Deal the cards</button>
+          <button type="button" class="btn" id="drawStart">Hold to shuffle</button>
         </form>
+        <p class="private" id="private">Only you can see this. It stays on your device.</p>
+        <div class="care letter" id="drawCare" hidden></div>
       </div>
       <div class="fan closed" id="drawFan" data-aura-from="50 40" role="group" aria-label="Face-down cards"></div>
       <p class="says" id="drawSays" role="status" aria-live="polite"></p>
@@ -104,8 +104,9 @@
       <p class="fine">© <span id="year">2026</span> Lydia Space Hurlbut. Readings are for entertainment and guidance, and are not a substitute for professional advice.</p>
     </div>
   </footer>
-  <script src="aura.js?v=60"></script>
-  <script src="cards.js?v=60"></script>
-  <script src="script.js?v=60"></script>
+  <script src="aura.js?v=80"></script>
+  <script src="cards.js?v=80"></script>
+  <script src="reading.js?v=80"></script>
+  <script src="script.js?v=80"></script>
 </body>
 </html>

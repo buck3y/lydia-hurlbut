@@ -24,7 +24,7 @@ Everything points one step ahead, never two:
 1. Free two-card pull (`draw.html`): no email, no call, theirs to keep.
 2. Intro session: 20 minutes by phone, free. Offered after a reading, on
    pricing, and as the default on `contact.html`.
-3. Deep Dive: 90 minutes, $275. Cards, psychic insight and energy healing in
+3. Deep Dive: 90 minutes, $275. Cards, intuition and energy healing in
    one session. This is the offer; never sell the three as separate services.
    Single Question ($165), Reiki Healing ($175) and bundles sit beside it.
 
@@ -38,9 +38,20 @@ The free pull is the solid button. Links can preselect a session with
 - `aura.js` — the slow light on the paper. Sections pick a colour with
   `data-aura="oracle | clair | reiki | lydia | still | night"`.
 - `script.js` — theme, menu, booking form, card pull, deck library.
+- `reading.js` — the card pull's reading. It only states things that really
+  happened (their words, what they deleted, how long they took, the card they
+  went back to, the hour, a returning card); anything it can't know, it asks.
+  No predictions, no medical advice. Nothing typed is sent or stored. Someone
+  in crisis is shown 988 or the DV hotline before any cards.
 - `cards.js` — deck and card data. Card meanings are Lydia's own; keep the
   credits.
+- `fonts/` — Basteleur Moonlight (Keussel, Velvetyne; drawn from tarot-card
+  lettering) and Alegreya Sans (Huerta Tipográfica). Both SIL OFL, self-hosted.
+  Basteleur has no italic, so don't fake one.
 - `images/logo.svg`, `favicon.svg` — the LH mark: shared stem, wave crossbar.
+- `images/ink/` — everything drawn by the pen: the three sketches (cards, eye,
+  hands), ruled lines, rings, ticks. Used as CSS masks so the ink follows the
+  theme. One pen, one hand: add to this set, don't mix in icon packs.
 - `images/engraving.svg` — the ornament from the card back, pressed into the
   paper by day and drawn in rose gold at night.
 - `apps-script/Code.gs` + `BOOKING-SETUP.md` — the optional Google
@@ -56,7 +67,9 @@ The free pull is the solid button. Links can preselect a session with
 - Violet is the ink and rose gold is the thread. Neither is a flood.
 - Each practice keeps its own faint light: oracle lavender, clairvoyance
   blue, Reiki rose.
+- Only list cards that exist, with the titles printed on them.
 - Never re-hue the photographs; repeated passes ruined them once already.
+- Lydia is intuitive. Never call her psychic.
 - Copy is Lydia talking: first person, plain, specific. No slogans, no
   predictive claims, no medical advice.
 - Motion has a reason (focus, dealing, turning a card). No scroll-in fades.
