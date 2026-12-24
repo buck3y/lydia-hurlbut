@@ -10,10 +10,8 @@
    Space comes from one scale: 8 16 24 32 48 64 96 128.
    ============================================================ */
 
-@font-face { font-family: Basteleur; src: url("fonts/Basteleur-Moonlight.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-400i.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-500.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-700.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+/* Futura, by way of Jost: the open redrawing of the 1920s original */
+@font-face { font-family: Jost; src: url("fonts/Jost.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -33,14 +31,14 @@
   --press-light: rgb(255 255 255 / 0.95);
   --press-dark: rgb(70 50 90 / 0.17);
 
-  --display: Basteleur, "Goudy Old Style", Palatino, Georgia, serif;
-  --text: "Alegreya Sans", Optima, Candara, "Gill Sans", sans-serif;
+  --display: Jost, Futura, "Century Gothic", sans-serif;
+  --text: Jost, Futura, "Century Gothic", sans-serif;
 
-  --display-size: clamp(2.5rem, 5vw, 4.5rem);
-  --heading: clamp(1.95rem, 3.2vw, 2.75rem);
-  --title: clamp(1.3rem, 1.6vw, 1.45rem);
-  --body: 1.25rem;
-  --measure: 28em;                 /* about 72 characters */
+  --display-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  --heading: clamp(2rem, 3.3vw, 2.9rem);
+  --title: clamp(1.3rem, 1.6vw, 1.5rem);
+  --body: 1.125rem;
+  --measure: 32em;                 /* about 68 characters */
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 3rem; --s6: 4rem; --s7: 6rem; --s8: 8rem;
   --gap: clamp(6rem, 11vw, 10rem);
   --nav-h: 80px;
@@ -89,7 +87,7 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
-  font: 500 var(--body)/1.58 var(--text);
+  font: 400 var(--body)/1.62 var(--text);
   color: var(--ink);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -108,8 +106,8 @@ fieldset { border: 0; min-width: 0; }
 [hidden] { display: none !important; }
 
 h1, h2, h3 { font-synthesis: none; font-family: var(--display); font-weight: 400;  text-wrap: balance; }
-h1 { font-size: var(--display-size); line-height: 1.02;  margin-left: -0.035em; } /* round capitals hang, so the edge looks straight */
-h2 { font-size: var(--heading); line-height: 1.1; }
+h1 { font-size: var(--display-size); line-height: 1.06; letter-spacing: -0.028em; margin-left: -0.04em; }
+h2 { font-size: var(--heading); line-height: 1.12; letter-spacing: -0.02em; }
 h3 { font-size: var(--title); line-height: 1.2; font-weight: 450;  }
 p { text-wrap: pretty; max-width: var(--measure); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
@@ -218,7 +216,7 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 /* ---------- Home: opening ---------- */
 .hero { padding: calc(var(--nav-h) + clamp(1.5rem, 3.4vw, 3rem)) 0 var(--s6); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-.hero h1 { line-height: 1.2; }
+.hero h1 { line-height: 1.12; }
 .hero h1 > span { display: block; white-space: nowrap; }
 .close { position: relative; display: inline-block; }
 .close svg { position: absolute; left: -2%; bottom: -0.02em; width: 104%; max-width: none; height: 0.17em; overflow: visible; color: var(--thread); }
@@ -287,26 +285,6 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 /* ringed by hand, because it matters */
 .circled { position: relative; }
 .circled::after { content: ""; position: absolute; inset: -0.42em -0.5em -0.36em; background: var(--thread); -webkit-mask: url("images/ink/lasso.svg") center / 100% 100% no-repeat; mask: url("images/ink/lasso.svg") center / 100% 100% no-repeat; rotate: -3deg; }
-
-/* ---------- The path: free, then a short call, then the long session ----------
-   The line is the wave from the logo; the stops are where you can rest. */
-.path-line { position: relative; height: 7.5rem; margin-top: var(--s4); }
-.path-line { background: var(--thread); -webkit-mask: url("images/ink/path.svg") center / 100% 100% no-repeat; mask: url("images/ink/path.svg") center / 100% 100% no-repeat; }
-.steps { --rise: 7.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: stop; }
-.steps li { position: relative; padding: var(--s2) clamp(1.5rem, 3.4vw, 3.5rem) 0 0; counter-increment: stop; }
-.steps li::before { content: counter(stop); position: absolute; left: 0; top: calc(var(--rise) * (var(--y) - 1)); translate: 0 -50%; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: radial-gradient(closest-side, var(--paper) 88%, transparent); color: var(--violet); padding: 0.28rem 0 0 0.05rem; font: 400 1.6rem/1 var(--display); }
-.steps li::after { content: ""; position: absolute; left: 0; top: calc(var(--rise) * (var(--y) - 1)); translate: 0 -50%; width: 3.5rem; height: 3.5rem; background: var(--violet); -webkit-mask: url("images/ink/ring.svg") center / contain no-repeat; mask: url("images/ink/ring.svg") center / contain no-repeat; }
-.steps li:nth-child(2)::after { rotate: 70deg; }
-.steps li:nth-child(3)::after { rotate: 200deg; scale: -1 1; }
-.steps .terms { margin-top: 0.3rem; font-weight: 600; color: var(--violet); }
-.steps p:not(.terms) { margin-top: var(--s1); color: var(--ink-2); }
-.steps a { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s1); font-weight: 600; text-decoration-color: var(--thread); text-decoration-thickness: 1.5px; }
-@media (max-width: 860px) {
-  .path-line { display: none; }
-  .steps { grid-template-columns: 1fr; margin-top: var(--s5); }
-  .steps li { padding: 0 0 var(--s5) 5rem; border-left: 0; }
-  .steps li::before, .steps li::after { top: 0; translate: 0 0; }
-}
 
 /* ---------- The triptych: one mount, three windows, one session ---------- */
 .triptych { margin-top: var(--s5); }

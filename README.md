@@ -8,7 +8,7 @@ Plain HTML / CSS / JS, no build step, served by GitHub Pages:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home: opening, the path, one session in three parts, client notes, card pull |
+| `index.html` | Home: opening, one session in three parts, client notes, card pull |
 | `services.html` | The combined session, single-focus options, how a session goes |
 | `draw.html` | Free two-card pull (interactive) + free 20-minute consult booking |
 | `pricing.html` | Single sessions and bundles |
@@ -45,9 +45,8 @@ The free pull is the solid button. Links can preselect a session with
   in crisis is shown 988 or the DV hotline before any cards.
 - `cards.js` — deck and card data. Card meanings are Lydia's own; keep the
   credits.
-- `fonts/` — Basteleur Moonlight (Keussel, Velvetyne; drawn from tarot-card
-  lettering) and Alegreya Sans (Huerta Tipográfica). Both SIL OFL, self-hosted.
-  Basteleur has no italic, so don't fake one.
+- `fonts/` — Jost, the open redrawing of Futura (SIL OFL, self-hosted). One
+  family for everything. To use Futura itself, buy a web licence and swap the file.
 - `images/logo.svg`, `favicon.svg` — the LH mark: shared stem, wave crossbar.
 - `images/ink/` — everything drawn by the pen: the three sketches (cards, eye,
   hands), ruled lines, rings, ticks. Used as CSS masks so the ink follows the

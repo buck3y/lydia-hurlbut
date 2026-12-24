@@ -27,7 +27,7 @@ window.LYDIA_CARDS = [
     id: "angels",
     name: "The Angel Guide Oracle",
     author: "Kyle Gray",
-    artist: "Jennifer Hawkvard",
+    artist: "Jennifer Hawkyard",
     publisher: "Hay House",
     year: 2020,
     count: 44,
@@ -35,7 +35,7 @@ window.LYDIA_CARDS = [
     buy: "https://www.hayhouse.com/the-angel-guide-oracle-card-deck",
     blurb: "Gentle, and more direct than you’d expect. The free pull on this site uses these eight.",
     credit:
-      "The Angel Guide Oracle © Kyle Gray, artwork by Jennifer Hawkvard, Hay House, 2020.",
+      "The Angel Guide Oracle © Kyle Gray, artwork by Jennifer Hawkyard, Hay House, 2020.",
     cards: [
       {
         title: "Angelic Protection",
