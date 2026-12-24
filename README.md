@@ -15,7 +15,7 @@ Plain HTML / CSS / JS, no build step, served by GitHub Pages:
 | `about.html` | Lydia, credentials, and the deck library |
 | `faq.html` | Questions people actually ask |
 | `contact.html` | Contact form (composes a real mailto) and details |
-| `404.html` | Branded not-found page, `noindex` |
+| `404.html` | Branded not-found page, `noindex`. Uses full `/lydia-hurlbut/` paths so it works at any depth; change them if the site moves to its own domain |
 
 ## The path
 
