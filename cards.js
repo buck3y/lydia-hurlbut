@@ -10,6 +10,7 @@
 window.LYDIA_CARDS = [
   {
     id: "rebels",
+    by: "© 2014 Alana Fairchild & Autumn Skye Morrison, Blue Angel Publishing. 44 cards.",
     name: "Sacred Rebels Oracle",
     author: "Alana Fairchild & Autumn Skye Morrison",
     publisher: "Blue Angel Publishing",
@@ -96,6 +97,7 @@ window.LYDIA_CARDS = [
   },
   {
     id: "priestess",
+    by: "Channeled by Earth Moon Magick. 52 cards.",
     name: "The Priestess Oracle",
     author: "Earth Moon Magick",
     publisher: "Earth Moon Magick",

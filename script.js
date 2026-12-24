@@ -576,12 +576,12 @@ function wireConsult(pull) {
     const faces = deck.cards.some((c) => c.art);
     const by = [deck.author, deck.artist && `artwork by ${deck.artist}`, `${deck.count} cards`].filter(Boolean).join(", ");
     return `
-    <article class="deck" data-deck="${deck.id}">
+    <article class="deck${deck.cards.length ? "" : " small"}" data-deck="${deck.id}">
       <div class="deck-head">
         <img class="deck-cover" src="${deck.art}" alt="" width="96" height="138" loading="lazy" />
         <div>
           <h3>${esc(deck.name)}</h3>
-          <p class="deck-by">${esc(by)}</p>
+          <p class="deck-by">${esc(deck.by || by)}</p>
           <p class="deck-blurb">${esc(deck.blurb)}</p>
         </div>
         <a class="btn btn-line" href="${esc(deck.buy)}" target="_blank" rel="noopener">Get the deck</a>
@@ -591,7 +591,7 @@ function wireConsult(pull) {
       </div>
       
       <div class="opened" hidden></div>`}
-      <p class="deck-credit">${esc(deck.credit)}</p>
+      ${deck.by ? "" : `<p class="deck-credit">${esc(deck.credit)}</p>`}
     </article>`;
   }).join("");
 

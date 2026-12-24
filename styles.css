@@ -238,11 +238,17 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
   .hero-print figcaption { padding-left: 4.6rem; }
 }
 
-/* ---------- Statement: one photograph, given room ---------- */
-.statement { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-right: max(clamp(1.25rem, 5vw, 4rem), (100vw - 1200px) / 2); }
-.statement img { width: 100%; height: clamp(22rem, 44vw, 40rem); object-fit: cover; object-position: 42% 50%; }
-.statement p { font: 400 clamp(1.625rem, 2.7vw, 2.375rem)/1.32 var(--display);  max-width: 17em; }
-@media (max-width: 860px) { .statement { grid-template-columns: 1fr; padding-right: 0; } .statement p { padding-inline: clamp(1.25rem, 5vw, 4rem); } .statement img { height: 68vw; } }
+/* ---------- Statement, with three cards from the pull ---------- */
+.statement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(3rem, 6vw, 6rem); }
+.statement p { font: 400 clamp(1.5rem, 2.5vw, 2.2rem)/1.34 var(--display); max-width: 17em; }
+.spread { position: relative; display: block; height: clamp(19rem, 32vw, 28rem); }
+.mini { position: absolute; left: 50%; top: 50%; width: clamp(8rem, 13vw, 11.75rem); aspect-ratio: 16 / 25; translate: calc(-50% + var(--x)) calc(-50% + var(--y)); rotate: var(--r); transition: translate 0.7s var(--settle), rotate 0.7s var(--settle); }
+.mini .face { border-radius: 12px; box-shadow: inset 0 0 0 5px #fbf5ec, inset 0 0 0 6.5px color-mix(in srgb, var(--ink-c) 65%, #fbf5ec), 0 1px 2px rgb(36 31 56 / 0.12), 0 30px 46px -26px rgb(36 31 56 / 0.55); }
+.mini:nth-child(1) { --x: -91%; --y: 7%; --r: -8deg; }
+.mini:nth-child(2) { --x: 0%; --y: -4%; --r: 1deg; z-index: 1; }
+.mini:nth-child(3) { --x: 91%; --y: 8%; --r: 9deg; }
+@media (hover: hover) { .spread:hover .mini:nth-child(1) { --x: -97%; --r: -10deg; } .spread:hover .mini:nth-child(3) { --x: 97%; --r: 11deg; } }
+@media (max-width: 860px) { .statement { grid-template-columns: 1fr; gap: var(--s5); } .spread { height: 14rem; } .mini { width: min(7.1rem, 29vw); } .mini .face .name { font-size: 1.12rem; } }
 
 /* ---------- The pen ----------
    Everything drawn on this site is drawn with one pen: the sketches, the
@@ -282,6 +288,7 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 .windows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); }
 .windows > img { height: clamp(11rem, 33vw, 27rem); }
 .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) clamp(1.5rem, 3.2vw, 3rem); margin-top: var(--s4); padding-inline: clamp(10px, 1.1vw, 16px); }
+.parts h2 { font-size: var(--title); line-height: 1.2; font-weight: 550; letter-spacing: -0.018em; }
 .parts p { margin-top: var(--s1); color: var(--ink-2); }
 .after-parts { margin-top: var(--s5); }
 @media (max-width: 760px) { .parts { grid-template-columns: 1fr; gap: var(--s3); padding: 0; } }
@@ -346,7 +353,7 @@ h2 + .lead, .lead + .lead { margin-top: var(--s2); }
 .quotes { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s5) clamp(2.5rem, 7vw, 7rem); margin-top: var(--s5); }
 .quotes blockquote:first-child { grid-row: span 2; }
 .quotes p { font: 400 var(--title)/1.45 var(--display);  }
-.quotes blockquote:first-child p { font-size: clamp(1.625rem, 2.7vw, 2.375rem); line-height: 1.34;  }
+.quotes blockquote:first-child p { font-size: clamp(1.75rem, 3.4vw, 2.9rem); line-height: 1.24;  }
 .quotes blockquote + blockquote { padding-left: var(--s4); border-left: 1px solid var(--thread); }
 .quotes footer { margin-top: var(--s2); color: var(--ink-2); }
 @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } .quotes blockquote:first-child { grid-row: auto; } }
@@ -599,7 +606,7 @@ main > .horizon:last-child .ground { fill: #1b1534; }
 @media (max-width: 620px) { .lost-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Footer: the same evening ---------- */
-.footer { background: #1b1534; padding: var(--s7) 0 var(--s4); }
+.footer { background: rgb(27 21 52 / 0.995); /* a hair under solid, or Chrome drops the light above it */ padding: var(--s7) 0 var(--s4); }
 .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.1fr; gap: 2.4rem clamp(2rem, 6vw, 5rem); }
 .footer-mark { display: flex; align-items: center; gap: 1.1rem; }
 .footer-mark svg { width: 74px; height: 74px; color: var(--thread); flex: none; }
@@ -665,3 +672,32 @@ main > .horizon:last-child .ground { fill: #1b1534; }
 .again-today .reading-cards { margin-top: var(--s5); }
 .again-today .lead { margin-inline: auto; }
 .again-today .btns { justify-content: center; margin-top: var(--s4); }
+
+/* ---------- Details ---------- */
+.ask-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; gap: var(--s4) clamp(2rem, 8vw, 8rem); }
+.ask-grid .ink { width: clamp(12rem, 22vw, 18rem); aspect-ratio: 1; margin-right: clamp(0rem, 4vw, 4rem); opacity: 0.85; }
+.how li { grid-template-columns: 3.4rem 5.2rem minmax(0, 1fr); align-items: center; }
+.how li .ink { width: 3.4rem; aspect-ratio: 1; }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: clamp(2.5rem, 7vw, 7rem); align-items: start; margin-top: clamp(2.2rem, 4vw, 3.2rem); }
+.faq-grid .faq { margin-top: 0; max-width: none; }
+.ask-me { position: sticky; top: calc(var(--nav-h) + 2rem); }
+.ask-me img { aspect-ratio: 1; object-position: 50% 0; }
+.ask-me h2 { margin-top: var(--s3); font-size: var(--title); }
+.ask-me p { margin: var(--s1) 0 var(--s2); color: var(--ink-2); }
+#deckLibrary { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.6rem; }
+.deck { grid-column: 1 / -1; margin-top: 0; }
+.deck.small { grid-column: auto; }
+.deck.small .deck-head { grid-template-columns: 84px minmax(0, 1fr); align-items: start; }
+.deck.small .deck-cover { width: 84px; }
+.deck.small .btn { grid-column: 2; justify-self: start; margin-top: var(--s2); }
+.intro-card .amount { justify-self: start; }
+@media (max-width: 860px) {
+  .faq-grid, #deckLibrary { grid-template-columns: 1fr; }
+  .ask-me { position: static; max-width: 17rem; }
+  .deck.small { grid-column: 1; }
+  .ask-grid { grid-template-columns: 1fr; }
+  .ask-grid .ink { display: none; }
+  .intro-card .amount { margin: 0.6rem 0 0.8rem 0.6rem; }
+}
+/* stacked buttons line up instead of making a ragged edge */
+@media (max-width: 560px) { .btns > .btn { flex: 1 1 100%; } .how li { grid-template-columns: 3.4rem minmax(0, 1fr); } .how li p { grid-column: 2; } }
