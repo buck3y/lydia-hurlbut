@@ -8,7 +8,7 @@ step, served by GitHub Pages: <https://buck3y.github.io/lydia-hurlbut/>
 | File | Purpose |
 | --- | --- |
 | `index.html` | Who she is, what a session is, prices, her story, client notes |
-| `services.html` | Every session and bundle with its price, then questions |
+| `services.html` | What a reading and Reiki are, each service with its price, questions |
 | `about.html` | Her path from nursing to Reiki, interviews, the decks she uses |
 | `contact.html` | Booking form (writes a filled-in email) |
 | `cards.html` | Free two-card pull |
@@ -40,6 +40,8 @@ earlier design. No page uses them.
 - One solid button per section. "Book a free intro call" is the main action.
 - Lydia talking: first person, plain, specific. No slogans, no predictions, no
   medical advice. She is intuitive; never call her psychic.
+- Name services for what they are ("Card reading"), with the older name beside
+  it. Say what it is, who it is good for, and what it costs.
 - Say only what is true of her. She has coached since 2008 and learned Reiki in
   2020. She is a former nurse.
 - Dark mode follows the device until someone uses the button.

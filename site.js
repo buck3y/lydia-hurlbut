@@ -7,13 +7,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
    No backend: submitting writes the request as an email to Lydia, and says so.
    Links can choose the session: contact.html?service=reiki */
 const SERVICES = {
-  intro: "Intro call (free, 20 minutes)",
-  deep: "Deep Dive (cards, intuition and energy healing)",
-  oracle: "Single Question",
-  reiki: "Reiki Healing",
-  "read-restore": "Read & Restore bundle",
-  "full-circle": "The Full Circle bundle",
-  season: "Held Through the Season bundle",
+  "intro": "Free intro call (20 minutes)",
+  "deep": "Reading and Reiki together (90 minutes, $275)",
+  "oracle": "Card reading (60 minutes, $165)",
+  "reiki": "Reiki (75 minutes, $175)",
+  "read-restore": "Bundle: card reading, then Reiki (2 visits, $295)",
+  "full-circle": "Bundle: reading and Reiki together, then Reiki (2 visits, $395)",
+  "season": "Bundle: two readings and Reiki over six weeks (3 visits, $435)",
 };
 
 (function bookingForm() {
